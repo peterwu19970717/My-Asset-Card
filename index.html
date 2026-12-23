@@ -1,0 +1,3750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>个人资产</title>
+
+  <!-- iOS Standalone PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="个人资产">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+
+  <!-- Inline Warm Editorial SVG Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2333312E'/%3E%3Crect x='20' y='20' width='140' height='140' rx='26' fill='none' stroke='%238E7F70' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='78' font-weight='500' fill='%23F5F3EE'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+
+  <!-- Inline Dynamic Web App Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22short_name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5F3EE%22%2C%22theme_color%22%3A%22%23F5F3EE%22%7D">
+
+  <style>
+    /* =========================================================
+       1. Warm Editorial Design Tokens (Light + Dark)
+       ========================================================= */
+    :root {
+      --bg-page: #F5F3EE;
+      --surface-bright: #FFFFFF;
+      --surface-dim: #F2EFE9;
+      --on-surface: #2B2926;
+      --on-surface-variant: #7A756C;
+      --accent-charcoal: #33312E;
+      --accent-taupe: #8E7F70;
+      --accent-stone: #C8C3B9;
+      --border-soft: rgba(130, 124, 112, 0.18);
+      --border-hairline: rgba(130, 124, 112, 0.14);
+      --c-up: #CF3030;
+      --c-dn: #118C52;
+      --c-flat: #8E7F70;
+      --c-up-soft: rgba(207, 48, 48, 0.09);
+      --c-dn-soft: rgba(17, 140, 82, 0.09);
+      --c-flat-soft: rgba(142, 127, 112, 0.12);
+      --seg-shadow: 0 1px 3px rgba(43, 41, 38, 0.08);
+      --modal-backdrop: rgba(20, 20, 19, 0.45);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #141413;
+        --surface-bright: #1E1D1B;
+        --surface-dim: #272522;
+        --on-surface: #EBE7DF;
+        --on-surface-variant: #9E988E;
+        --accent-charcoal: #DDD8CE;
+        --accent-taupe: #9C8E7E;
+        --accent-stone: #5E5B55;
+        --border-soft: rgba(210, 200, 185, 0.14);
+        --border-hairline: rgba(210, 200, 185, 0.10);
+        --c-up: #F25555;
+        --c-dn: #28C27A;
+        --c-flat: #9C8E7E;
+        --c-up-soft: rgba(242, 85, 85, 0.15);
+        --c-dn-soft: rgba(40, 194, 122, 0.15);
+        --c-flat-soft: rgba(156, 142, 126, 0.16);
+        --seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        --modal-backdrop: rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #141413;
+      --surface-bright: #1E1D1B;
+      --surface-dim: #272522;
+      --on-surface: #EBE7DF;
+      --on-surface-variant: #9E988E;
+      --accent-charcoal: #DDD8CE;
+      --accent-taupe: #9C8E7E;
+      --accent-stone: #5E5B55;
+      --border-soft: rgba(210, 200, 185, 0.14);
+      --border-hairline: rgba(210, 200, 185, 0.10);
+      --c-up: #F25555;
+      --c-dn: #28C27A;
+      --c-flat: #9C8E7E;
+      --c-up-soft: rgba(242, 85, 85, 0.15);
+      --c-dn-soft: rgba(40, 194, 122, 0.15);
+      --c-flat-soft: rgba(156, 142, 126, 0.16);
+      --seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: calc(10px + env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Typography Rules */
+    .serif-num {
+      font-family: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .num {
+      font-family: 'Helvetica Neue', -apple-system, 'SF Pro Text', sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .c-up { color: var(--c-up); }
+    .c-dn { color: var(--c-dn); }
+    .c-flat { color: var(--c-flat); }
+    .is-hidden { display: none !important; }
+
+    /* =========================================================
+       2. Privacy Vault Lock / Setup Screen
+       ========================================================= */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 372px;
+      background-color: var(--surface-bright);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lock-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .lock-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--accent-charcoal);
+      color: var(--surface-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .lock-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .lock-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-err {
+      font-size: 12px;
+      color: var(--c-up);
+      min-height: 16px;
+      text-align: center;
+    }
+
+    .lock-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .crypto-badge {
+      font-size: 11px;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-dim);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .text-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      padding: 4px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.34s ease;
+    }
+
+    /* =========================================================
+       3. Main App Shell (iPhone 17: max-width 402px)
+       ========================================================= */
+    .widget-container {
+      width: 100%;
+      max-width: 402px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-x: hidden;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 2px 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-bright);
+      color: var(--on-surface);
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .tool-btn:active {
+      background-color: var(--surface-dim);
+      transform: scale(0.96);
+    }
+
+    .tool-btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .tool-btn.is-active-tool {
+      background-color: var(--accent-charcoal);
+      color: var(--surface-bright);
+      border-color: var(--accent-charcoal);
+    }
+
+    .tool-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Segmented 3-Tab Switcher */
+    .segmented-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--surface-dim);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    .segmented-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .segmented-btn.is-active {
+      background-color: var(--surface-bright);
+      color: var(--on-surface);
+      font-weight: 600;
+      box-shadow: var(--seg-shadow);
+    }
+
+    /* Pure CSS Tab Visibility (Prevents initial height stretch) */
+    .tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-pane.hidden {
+      display: none;
+    }
+
+    /* =========================================================
+       4. Warm Editorial Cards & Dual Time Anchor
+       ========================================================= */
+    .card {
+      background-color: var(--surface-bright);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-compact {
+      padding: 13px 15px;
+      gap: 10px;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.01em;
+    }
+
+    .stamp-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .stamp {
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-dim);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Dual Time Anchor Bar (Editorial Micro-Split) */
+    .time-anchor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background-color: var(--surface-dim);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .ta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .ta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ta-dot-settled { background-color: var(--accent-charcoal); }
+    .ta-dot-live { background-color: var(--accent-taupe); }
+
+    .ta-val {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .ta-sep {
+      width: 1px;
+      height: 12px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* Tab 1: Hero Asset */
+    .hero-main {
+      display: flex;
+      align-items: baseline;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+
+    .hero-ccy {
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin-right: 4px;
+    }
+
+    .hero-int {
+      font-size: 35px;
+      font-weight: 500;
+    }
+
+    .hero-dec {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 0.85fr);
+      gap: 12px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .v-div {
+      width: 1px;
+      height: 40px;
+      background-color: var(--border-soft);
+    }
+
+    .stat-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .stat-k {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-v-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .stat-v {
+      font-size: 15.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--on-surface-variant);
+    }
+
+    .count-pill {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-dim);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      margin-top: 1px;
+    }
+
+    /* Allocation Bar (3 Warm Gray Shades) */
+    .seg-bar {
+      display: flex;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+      background-color: var(--surface-dim);
+    }
+
+    .seg-1 { background-color: var(--accent-charcoal); height: 100%; }
+    .seg-2 { background-color: var(--accent-taupe); height: 100%; }
+    .seg-3 { background-color: var(--accent-stone); height: 100%; }
+
+    .alloc-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .a-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .a-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--on-surface);
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .a-right {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .a-pct {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .a-amt {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface);
+      min-width: 86px;
+      text-align: right;
+    }
+
+    .cash-strip {
+      background-color: var(--surface-dim);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      flex-wrap: wrap;
+    }
+
+    .cash-strip strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Daily P&L Distribution */
+    .attr-bar {
+      display: flex;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+      background-color: var(--surface-dim);
+    }
+
+    .attr-seg-up { background-color: var(--c-up); height: 100%; }
+    .attr-seg-dn { background-color: var(--c-dn); height: 100%; }
+    .attr-seg-flat { background-color: var(--accent-stone); height: 100%; }
+
+    .attr-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .attr-pill {
+      background-color: var(--surface-dim);
+      border-radius: 9px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .ap-v {
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Tab 2: Goal & Simulator */
+    .goal-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .goal-pct {
+      font-size: 31px;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+
+    .goal-gap {
+      text-align: right;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .goal-gap strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .goal-rail {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--surface-dim);
+      overflow: hidden;
+    }
+
+    .goal-bar {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--accent-charcoal);
+      transition: width 0.25s ease;
+    }
+
+    .flow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .flow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .flow-row.total {
+      padding-top: 7px;
+      border-top: 1px solid var(--border-hairline);
+      font-weight: 600;
+    }
+
+    .flow-k { color: var(--on-surface-variant); }
+    .flow-row.total .flow-k { color: var(--on-surface); }
+    .flow-v { font-weight: 500; color: var(--on-surface); white-space: nowrap; }
+    .flow-row.total .flow-v { font-weight: 600; }
+
+    .sim-readout {
+      background-color: var(--surface-dim);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sim-big {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .sim-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sim-diff {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sim-tag {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-dim);
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chip-btn.is-active {
+      background-color: var(--accent-charcoal);
+      color: var(--surface-bright);
+      border-color: var(--accent-charcoal);
+      font-weight: 600;
+    }
+
+    .control-deck {
+      background-color: var(--surface-dim);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .slider-label { color: var(--on-surface-variant); }
+    .slider-value { font-weight: 600; color: var(--on-surface); font-size: 13px; }
+
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      outline: none;
+      background: linear-gradient(
+        to right,
+        var(--accent-charcoal) 0%,
+        var(--accent-charcoal) var(--progress, 50%),
+        var(--border-soft) var(--progress, 50%),
+        var(--border-soft) 100%
+      );
+      cursor: pointer;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--surface-bright);
+      border: 2px solid var(--accent-charcoal);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--surface-bright);
+      border: 2px solid var(--accent-charcoal);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+    }
+
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tab 3: Fund Ledger */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .grp-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .grp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 4px 2px 5px;
+    }
+
+    .grp-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .grp-sum {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .f-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) auto auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 8.5px 3px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+    }
+
+    .f-row.clickable {
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .f-row.clickable:active {
+      background-color: var(--surface-dim);
+    }
+
+    .f-head {
+      border-top: none;
+      padding-top: 0;
+      padding-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .f-name {
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .f-hold {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .f-amt {
+      font-weight: 500;
+      text-align: right;
+      white-space: nowrap;
+      min-width: 54px;
+    }
+
+    .f-pct {
+      font-size: 11.5px;
+      font-weight: 500;
+      text-align: right;
+      white-space: nowrap;
+      min-width: 54px;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background-color: var(--surface-dim);
+    }
+
+    /* Empty Vault Onboarding Card */
+    .empty-state {
+      padding: 20px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .empty-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .empty-sub {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* =========================================================
+       5. Bottom Sheet Modal System & Forms
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--modal-backdrop);
+      z-index: 150;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 12px 8px 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 402px;
+      max-height: 88vh;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-bottom: none;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.is-open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      background-color: var(--surface-bright);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-dim);
+      color: var(--on-surface);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      background-color: var(--surface-bright);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-bright);
+      color: var(--on-surface);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--accent-taupe);
+    }
+
+    .input-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pw-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pw-wrap .input-ctrl { flex: 1; }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background-color: var(--accent-charcoal);
+      color: var(--surface-bright);
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-bright);
+      color: var(--on-surface);
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-danger {
+      appearance: none;
+      border: 1px solid var(--c-up-soft);
+      background-color: var(--c-up-soft);
+      color: var(--c-up);
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-card {
+      background-color: var(--surface-bright);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-item {
+      background-color: var(--surface-dim);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-update { background-color: var(--c-flat-soft); color: var(--on-surface); }
+    .badge-new { background-color: var(--c-up-soft); color: var(--c-up); }
+
+    .upload-zone {
+      border: 1.5px dashed var(--accent-taupe);
+      background-color: var(--surface-bright);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .upload-zone-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .upload-zone-sub {
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .thumb-item {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-dim);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(20, 20, 19, 0.78);
+      color: #FFFFFF;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-charcoal);
+      flex-shrink: 0;
+    }
+
+    .verify-banner {
+      background-color: var(--surface-bright);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .verify-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .hint-box {
+      background-color: var(--surface-dim);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .confirm-box {
+      background-color: var(--surface-dim);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 12px);
+      background-color: var(--accent-charcoal);
+      color: var(--surface-bright);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       LOCK / CREATE PRIVACY VAULT SCREEN
+       ========================================================= -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-brand">
+        <div class="lock-emblem serif-num">¥</div>
+        <h1 class="lock-title" id="lock-title">创建隐私保险库</h1>
+        <p class="lock-sub" id="lock-sub">源码不含任何个人数据，您的资产与 API Key 均经 AES-256-GCM 加密仅存本机。</p>
+      </div>
+
+      <!-- First-Time Setup Form -->
+      <form class="lock-form is-hidden" id="form-setup" autocomplete="on">
+        <input type="text" name="username" value="personal-asset-vault" autocomplete="username" style="display:none;" aria-hidden="true">
+        <div class="field-group">
+          <label class="field-label" for="setup-pw">设置解锁密码（至少 4 位）</label>
+          <div class="pw-wrap">
+            <input type="password" id="setup-pw" class="input-ctrl" autocomplete="new-password" placeholder="输入新密码" required>
+            <button type="button" class="btn-secondary" id="btn-toggle-setup-pw" style="min-height:38px;padding:0 10px;">显示</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="setup-pw2">确认解锁密码</label>
+          <input type="password" id="setup-pw2" class="input-ctrl" autocomplete="new-password" placeholder="再次输入密码" required>
+        </div>
+        <div class="lock-err" id="setup-err"></div>
+        <button type="submit" class="btn-primary" id="btn-setup-submit">加密创建本地保险库</button>
+      </form>
+
+      <!-- Return Visit Unlock Form -->
+      <form class="lock-form is-hidden" id="form-unlock" autocomplete="on">
+        <input type="text" name="username" value="personal-asset-vault" autocomplete="username" style="display:none;" aria-hidden="true">
+        <div class="field-group">
+          <label class="field-label" for="unlock-pw">输入解锁密码（支持 Face ID / 密码自动填充）</label>
+          <div class="pw-wrap">
+            <input type="password" id="unlock-pw" class="input-ctrl" autocomplete="current-password" placeholder="输入密码解锁" required>
+            <button type="button" class="btn-secondary" id="btn-toggle-unlock-pw" style="min-height:38px;padding:0 10px;">显示</button>
+          </div>
+        </div>
+        <div class="lock-err" id="unlock-err"></div>
+        <button type="submit" class="btn-primary" id="btn-unlock-submit">解锁进入</button>
+      </form>
+
+      <div class="lock-footer">
+        <span class="crypto-badge" id="crypto-status-badge">AES-256-GCM 硬件级加密就绪</span>
+        <button type="button" class="text-link is-hidden" id="btn-forgot-trigger">忘记密码 / 清空重置</button>
+        <div class="confirm-box" id="forgot-confirm-box" style="width:100%;">
+          <span>清空重置将永久删除本机所有已加密的资产记录与 API Key，且无法找回。确认继续？</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" id="btn-forgot-cancel" style="flex:1;min-height:36px;">取消</button>
+            <button type="button" class="btn-danger" id="btn-forgot-confirm" style="flex:1;min-height:36px;">确认清空</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APP SHELL (Hidden Until Unlocked)
+       ========================================================= -->
+  <div class="widget-container is-hidden" id="app-shell">
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="app-title">个人资产</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tool-btn" id="btn-open-ocr" aria-label="截图识图" title="截图识图">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>识图</span>
+        </button>
+        <button type="button" class="tool-btn icon-only" id="btn-open-edit" aria-label="手动编辑" title="编辑">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
+        <button type="button" class="tool-btn icon-only" id="btn-toggle-mask" aria-label="隐私掩码" title="掩码">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button type="button" class="tool-btn icon-only" id="btn-quick-theme" aria-label="切换主题" title="主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="tool-btn icon-only" id="btn-open-settings" aria-label="设置" title="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="tool-btn icon-only" id="btn-instant-lock" aria-label="立即锁定" title="锁定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Tab Segmented Switcher -->
+    <nav class="segmented-group" role="tablist" aria-label="视图切换">
+      <button type="button" class="segmented-btn is-active" role="tab" aria-selected="true" data-tab="overview">资产总览</button>
+      <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-tab="goal" id="nav-goal-label">元旦目标</button>
+      <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-tab="funds">基金一览</button>
+    </nav>
+
+    <!-- =====================================================
+         TAB 1: 资产总览
+         ===================================================== -->
+    <section id="tab-overview" class="tab-pane" role="tabpanel">
+      <!-- Hero Asset Card with Dual Time Anchor -->
+      <div class="card">
+        <div class="eyebrow-row">
+          <span class="eyebrow">金融资产总计</span>
+          <div class="stamp-group">
+            <span class="stamp num" id="ov-stamp">--</span>
+            <span class="stamp" id="ov-lock-tag">1分钟锁</span>
+          </div>
+        </div>
+
+        <!-- Dual Time Anchor Strip (Settled NAV Date vs Current Date) -->
+        <div class="time-anchor-bar num" id="dual-time-anchor">
+          <span class="ta-item">
+            <span class="ta-dot ta-dot-settled" aria-hidden="true"></span>
+            <span>净值账期</span>
+            <span class="ta-val" id="ta-settled">-- 已结</span>
+          </span>
+          <span class="ta-sep" aria-hidden="true"></span>
+          <span class="ta-item">
+            <span class="ta-dot ta-dot-live" aria-hidden="true"></span>
+            <span>当前</span>
+            <span class="ta-val" id="ta-today">-- 进行中</span>
+          </span>
+        </div>
+
+        <div class="hero-main serif-num">
+          <span class="hero-ccy">¥</span>
+          <span class="hero-int" id="ov-total-int">0</span>
+          <span class="hero-dec" id="ov-total-dec">.00</span>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-cell">
+            <span class="stat-k">最新基金收益</span>
+            <div class="stat-v-row">
+              <span class="stat-v num" id="ov-daily-amt">0.00</span>
+              <span class="stat-sub num" id="ov-daily-pct">0.00%</span>
+            </div>
+            <span class="count-pill num" id="ov-counts">0涨 · 0跌 · 0平</span>
+          </div>
+          <div class="v-div" aria-hidden="true"></div>
+          <div class="stat-cell">
+            <span class="stat-k">可用资金合计</span>
+            <div class="stat-v-row">
+              <span class="stat-v num" id="ov-cash-total">0.00</span>
+            </div>
+            <span class="stat-sub num" id="ov-cash-ratio">占比 0.00%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Vault Quick Onboarding (Only visible when totalAsset == 0 && funds == 0) -->
+      <div class="card card-compact is-hidden" id="ov-empty-guide">
+        <div class="empty-state" style="padding:10px 4px;">
+          <div class="empty-title">保险库已就绪，开始录入资产</div>
+          <div class="empty-sub">支持多选支付宝基金、余额宝与银行卡截图自动识别，或手动录入；也可先载入虚拟演示数据体验界面。</div>
+          <div class="empty-actions">
+            <button type="button" class="btn-primary" id="guide-ocr" style="flex:1;">📷 截图识图导入</button>
+            <button type="button" class="btn-secondary" id="guide-edit" style="flex:1;">✎ 手动录入</button>
+          </div>
+          <button type="button" class="text-link" id="guide-demo">填入虚拟演示数据（仅测试用）</button>
+        </div>
+      </div>
+
+      <!-- Asset Allocation Card (3 Warm Gray Shades, No Monthly Bank Strip) -->
+      <div class="card card-compact">
+        <div class="eyebrow-row">
+          <span class="eyebrow">资产配置</span>
+          <span class="eyebrow num" id="ov-alloc-summary">2项 · 0.00万</span>
+        </div>
+        <div class="seg-bar" id="ov-alloc-bar"></div>
+        <div class="alloc-rows" id="ov-alloc-rows"></div>
+        <div class="cash-strip num" id="ov-cash-strip"></div>
+      </div>
+
+      <!-- Daily P&L Distribution Card -->
+      <div class="card card-compact">
+        <div class="eyebrow-row">
+          <span class="eyebrow">今日盈亏分布</span>
+          <span class="stamp num" id="ov-pnl-badge">0涨 · 0跌 · 0平</span>
+        </div>
+        <div class="attr-bar" id="ov-pnl-bar"></div>
+        <div class="attr-3" id="ov-pnl-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 2: 元旦目标 (Zero methodology footnote)
+         ===================================================== -->
+    <section id="tab-goal" class="tab-pane hidden" role="tabpanel">
+      <!-- Goal Progress Card -->
+      <div class="card">
+        <div class="eyebrow-row">
+          <span class="eyebrow" id="goal-card-title">元旦目标 · 220.00万</span>
+          <span class="stamp num" id="goal-stamp">--</span>
+        </div>
+        <div class="goal-hero">
+          <span class="goal-pct serif-num" id="goal-pct">0.00%</span>
+          <div class="goal-gap">
+            <span id="goal-gap-label">暂差</span>
+            <strong class="num" id="goal-gap-amt">0.00</strong>
+          </div>
+        </div>
+        <div class="goal-rail">
+          <div class="goal-bar" id="goal-bar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- Planned Net Cashflow Card -->
+      <div class="card card-compact">
+        <div class="eyebrow-row">
+          <span class="eyebrow">既定净现金流</span>
+          <button type="button" class="chip-btn" id="btn-edit-flows" style="min-height:28px;padding:2px 9px;font-size:11.5px;">管理明细</button>
+        </div>
+        <div class="flow-list num" id="goal-flow-list"></div>
+      </div>
+
+      <!-- Scenario Simulator Card -->
+      <div class="card card-compact">
+        <div class="eyebrow-row">
+          <span class="eyebrow">情景测算</span>
+          <span class="eyebrow num" id="sim-buffer-label">安全垫 0.00%</span>
+        </div>
+        <div class="sim-readout">
+          <div class="sim-left">
+            <span class="stat-k">预计期末资产</span>
+            <span class="sim-big serif-num" id="sim-end">0.00</span>
+          </div>
+          <div class="sim-right">
+            <span class="sim-diff num" id="sim-diff">0.00</span>
+            <span class="sim-tag" id="sim-tag">距目标尚缺</span>
+          </div>
+        </div>
+        <div class="preset-row" id="sim-presets">
+          <button type="button" class="chip-btn is-active" data-rate="0">持平 0%</button>
+          <button type="button" class="chip-btn" id="btn-preset-critical" data-rate="0">临界 0.00%</button>
+          <button type="button" class="chip-btn" data-rate="-1">-1.0%</button>
+          <button type="button" class="chip-btn" data-rate="0.5">+0.5%</button>
+        </div>
+        <div class="control-deck">
+          <div class="slider-label-row">
+            <label class="slider-label" for="rate-slider">基金剩余期间累计涨跌幅</label>
+            <span class="slider-value num" id="rate-val">0.00%</span>
+          </div>
+          <input id="rate-slider" class="range-slider" type="range" min="-2" max="2" step="0.01" value="0" style="--progress:50%;">
+          <div class="ticks num">
+            <span>-2.00%</span>
+            <span>0.00%</span>
+            <span>+2.00%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 3: 基金一览 (Zero commentary / footnotes)
+         ===================================================== -->
+    <section id="tab-funds" class="tab-pane hidden" role="tabpanel">
+      <div class="filter-bar">
+        <div class="filter-row" id="fund-filters">
+          <button type="button" class="chip-btn is-active" data-cat="all" id="flt-all">全部 0</button>
+          <button type="button" class="chip-btn" data-cat="bond" id="flt-bond">纯债 0</button>
+          <button type="button" class="chip-btn" data-cat="mix" id="flt-mix">混合 0</button>
+          <button type="button" class="chip-btn" data-cat="eq" id="flt-eq">权益 0</button>
+        </div>
+        <button type="button" class="chip-btn" id="btn-quick-add-fund">+ 新增基金</button>
+      </div>
+      <div class="card card-compact" style="gap:8px;">
+        <div class="f-row f-head" id="funds-header-row">
+          <span>基金名称</span>
+          <span style="text-align:right;">约持仓</span>
+          <span style="text-align:right;min-width:54px;">最新盈亏</span>
+          <span style="text-align:right;min-width:54px;">涨跌幅</span>
+        </div>
+        <div id="funds-root" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: 📷 截图识图与差异核对面板
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-ocr" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">截图智能识别</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-ocr" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Step 1: Upload -->
+        <div id="ocr-step-upload" style="display:flex;flex-direction:column;gap:10px;">
+          <input type="file" id="ocr-file-input" accept="image/*" multiple style="display:none;">
+          <div class="upload-zone" id="ocr-upload-trigger">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-taupe)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div class="upload-zone-title">点击多选截图（1–8 张）</div>
+            <div class="upload-zone-sub">支持支付宝基金持仓、余额宝首页、银行卡余额截图；前端自动压缩缩放</div>
+          </div>
+
+          <div class="thumb-grid" id="ocr-thumb-grid"></div>
+          <div class="hint-box" id="ocr-api-hint"></div>
+
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" id="btn-ocr-demo" style="flex:1;">运行模拟识图体验</button>
+            <button type="button" class="btn-primary" id="btn-ocr-run" style="flex:1.2;">开始识别</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Diff Review & Alipay Total Check -->
+        <div id="ocr-step-review" style="display:none;flex-direction:column;gap:10px;">
+          <div class="verify-banner">
+            <div class="verify-row">
+              <span style="color:var(--on-surface-variant);">本次识别基金加总</span>
+              <strong class="num" id="ocr-verify-fund-total" style="font-size:15px;">¥0.00</strong>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ocr-alipay-check">
+                <span>支付宝总基金额校验（选填）</span>
+                <span class="num" id="ocr-check-diff-tag"></span>
+              </label>
+              <input type="text" inputmode="decimal" class="input-ctrl num" id="ocr-alipay-check" placeholder="输入支付宝显示的基金总额比对误差">
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="field-group">
+              <label class="field-label" for="rv-settled-date">净值账期日（自动识别或手动改）</label>
+              <input type="text" class="input-ctrl num" id="rv-settled-date" placeholder="例如：12-23">
+            </div>
+          </div>
+
+          <div id="ocr-review-cash" class="sub-card" style="display:none;"></div>
+          <div id="ocr-review-funds" class="sub-card" style="display:none;"></div>
+
+          <div class="sub-card">
+            <label class="check-row">
+              <input type="checkbox" id="ocr-opt-remove-missing">
+              <span>移除未出现在本次截图中的旧基金</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" id="btn-ocr-back">重新选图</button>
+            <button type="button" class="btn-primary" id="btn-ocr-apply">确认写入并加密保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ✎ 手动编辑（资金 / 目标与收支 / 基金）
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-edit" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">手动编辑</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-edit" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="segmented-group" id="edit-subtabs">
+          <button type="button" class="segmented-btn is-active" data-edittab="cash">资金与账期</button>
+          <button type="button" class="segmented-btn" data-edittab="goal">目标与收支</button>
+          <button type="button" class="segmented-btn" data-edittab="funds">基金列表</button>
+        </div>
+
+        <!-- Edit Cash & Dual Time Anchor -->
+        <div id="edit-pane-cash" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="sub-card">
+            <div class="input-row-2">
+              <div class="field-group">
+                <label class="field-label" for="ed-updated-at">当前更新时刻</label>
+                <input type="text" class="input-ctrl num" id="ed-updated-at">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ed-settled-date">已结净值账期日</label>
+                <input type="text" class="input-ctrl num" id="ed-settled-date" placeholder="例如：12-23">
+              </div>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-set-now-anchors" style="width:100%;">一键更新为当前时刻与昨日账期</button>
+            <div class="field-group">
+              <label class="field-label" for="ed-yuebao">余额宝 / 活期 (元)</label>
+              <input type="text" inputmode="decimal" class="input-ctrl num" id="ed-yuebao">
+            </div>
+            <div class="input-row-2">
+              <div class="field-group">
+                <label class="field-label" for="ed-bank-name">银行卡备注名</label>
+                <input type="text" class="input-ctrl" id="ed-bank-name" placeholder="储蓄卡">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ed-bank-bal">银行卡余额 (元)</label>
+                <input type="text" inputmode="decimal" class="input-ctrl num" id="ed-bank-bal">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Goal & Dynamic Cashflow List -->
+        <div id="edit-pane-goal" style="display:none;flex-direction:column;gap:10px;">
+          <div class="sub-card">
+            <div class="input-row-2">
+              <div class="field-group">
+                <label class="field-label" for="ed-goal-title">目标名称</label>
+                <input type="text" class="input-ctrl" id="ed-goal-title" placeholder="元旦目标">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ed-goal-target">目标金额 (元)</label>
+                <input type="text" inputmode="decimal" class="input-ctrl num" id="ed-goal-target">
+              </div>
+            </div>
+          </div>
+          <div class="sub-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow">预计收入 / 支出项（支出填负数）</span>
+              <button type="button" class="btn-secondary" id="btn-add-flow" style="min-height:30px;padding:2px 9px;font-size:12px;">+ 新增项</button>
+            </div>
+            <div id="ed-flows-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- Edit Funds List -->
+        <div id="edit-pane-funds" style="display:none;flex-direction:column;gap:10px;">
+          <div class="verify-banner">
+            <div class="verify-row">
+              <span style="color:var(--on-surface-variant);">当前基金总金额校验</span>
+              <strong class="num" id="ed-fund-total-check" style="font-size:15px;">¥0.00</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-add-fund" style="width:100%;">+ 添加新基金</button>
+          <div id="ed-funds-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="modal-edit">取消</button>
+        <button type="button" class="btn-primary" id="btn-save-edit">加密保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: 单只基金快捷编辑/新增抽屉
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-quick-fund" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="qf-modal-title">编辑基金</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-quick-fund" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-card">
+          <input type="hidden" id="qf-id">
+          <div class="field-group">
+            <label class="field-label" for="qf-name">基金名称</label>
+            <input type="text" class="input-ctrl" id="qf-name" placeholder="例如：某纯债基金A">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="qf-cat">资产分类</label>
+            <select class="select-ctrl" id="qf-cat">
+              <option value="bond">纯债</option>
+              <option value="mix">混合</option>
+              <option value="eq">权益</option>
+            </select>
+          </div>
+          <div class="input-row-2">
+            <div class="field-group">
+              <label class="field-label" for="qf-amount">持仓金额 (元)</label>
+              <input type="text" inputmode="decimal" class="input-ctrl num" id="qf-amount">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="qf-daily">最新盈亏 (元)</label>
+              <input type="text" inputmode="decimal" class="input-ctrl num" id="qf-daily">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-danger" id="btn-qf-delete">删除</button>
+        <button type="button" class="btn-primary" id="btn-qf-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: ⚙ 设置、安全与备份
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-settings" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">设置与隐私安全</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-settings" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Theme -->
+        <div class="sub-card">
+          <span class="eyebrow">外观主题</span>
+          <div class="segmented-group" id="theme-segmented">
+            <button type="button" class="segmented-btn" data-theme-val="system">跟随系统</button>
+            <button type="button" class="segmented-btn" data-theme-val="light">浅色</button>
+            <button type="button" class="segmented-btn" data-theme-val="dark">深色</button>
+          </div>
+        </div>
+
+        <!-- Auto Lock & Password -->
+        <div class="sub-card">
+          <span class="eyebrow">密码锁与自动锁定</span>
+          <div class="field-group">
+            <label class="field-label" for="set-autolock">切后台自动锁定</label>
+            <select class="select-ctrl" id="set-autolock">
+              <option value="60">1 分钟后锁定</option>
+              <option value="300">5 分钟后锁定</option>
+              <option value="900">15 分钟后锁定</option>
+              <option value="-1">关闭自动锁定</option>
+            </select>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-toggle-chpw" style="width:100%;">修改解锁密码</button>
+          <div id="chpw-box" style="display:none;flex-direction:column;gap:8px;background:var(--surface-dim);padding:10px;border-radius:10px;">
+            <input type="password" class="input-ctrl" id="chpw-old" placeholder="当前密码">
+            <input type="password" class="input-ctrl" id="chpw-new" placeholder="新密码（至少 4 位）">
+            <input type="password" class="input-ctrl" id="chpw-new2" placeholder="确认新密码">
+            <button type="button" class="btn-primary" id="btn-chpw-save">确认修改并重新加密</button>
+          </div>
+        </div>
+
+        <!-- Vision API Config -->
+        <div class="sub-card">
+          <span class="eyebrow">视觉大模型 API（加密存于本机）</span>
+          <div class="field-group">
+            <label class="field-label" for="api-provider">接口预设</label>
+            <select class="select-ctrl" id="api-provider">
+              <option value="qwen">通义千问 VL（阿里云百炼）</option>
+              <option value="zhipu">智谱 GLM-4V</option>
+              <option value="siliconflow">硅基流动（Qwen-VL）</option>
+              <option value="gemini">Google Gemini（gemini-2.5-flash）</option>
+              <option value="custom">自定义 OpenAI 兼容接口</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="api-endpoint">Endpoint URL</label>
+            <input type="text" class="input-ctrl num" id="api-endpoint" placeholder="https://...">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="api-model">Model 名称</label>
+            <input type="text" class="input-ctrl num" id="api-model">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="api-key">API Key</label>
+            <div class="pw-wrap">
+              <input type="password" class="input-ctrl num" id="api-key" placeholder="sk-... 或 AIza...">
+              <button type="button" class="btn-secondary" id="btn-toggle-apikey" style="min-height:38px;padding:0 10px;">显示</button>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-save-api">加密保存 API 配置</button>
+        </div>
+
+        <!-- Backup, Restore & Demo -->
+        <div class="sub-card">
+          <span class="eyebrow">数据备份与恢复</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" id="btn-export-enc" style="flex:1;">导出加密备份</button>
+            <button type="button" class="btn-secondary" id="btn-export-plain" style="flex:1;">导出明文 JSON</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" id="btn-import-file-trigger" style="flex:1;">选文件导入</button>
+            <button type="button" class="btn-secondary" id="btn-toggle-paste-json" style="flex:1;">粘贴文本恢复</button>
+            <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;">
+          </div>
+          <div id="paste-json-box" style="display:none;flex-direction:column;gap:8px;">
+            <textarea class="textarea-ctrl num" id="paste-json-input" rows="4" placeholder="粘贴明文 JSON 或加密备份文本..."></textarea>
+            <button type="button" class="btn-primary" id="btn-paste-json-apply">解析并恢复</button>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-load-demo" style="width:100%;">填入虚拟演示数据（仅测试用）</button>
+
+          <div class="confirm-box" id="wipe-confirm-box">
+            <span>清空本地保险库将删除所有已加密资产并回到首次设密页，确认继续？</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-secondary" id="btn-wipe-cancel" style="flex:1;min-height:36px;">取消</button>
+              <button type="button" class="btn-danger" id="btn-wipe-confirm" style="flex:1;min-height:36px;">确认清空</button>
+            </div>
+          </div>
+          <button type="button" class="btn-danger" id="btn-wipe-trigger" style="width:100%;">清空本地保险库</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. Constants & Zero-Data Empty Vault Factory
+         ========================================================= */
+      const VAULT_KEY = 'pa_editorial_vault_v2';
+      const THEME_KEY = 'pa_editorial_theme_v2';
+
+      const API_PRESETS = {
+        qwen: {
+          endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+          model: 'qwen-vl-max'
+        },
+        zhipu: {
+          endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+          model: 'glm-4v-flash'
+        },
+        siliconflow: {
+          endpoint: 'https://api.siliconflow.cn/api/v1/chat/completions',
+          model: 'Qwen/Qwen2.5-VL-72B-Instruct'
+        },
+        gemini: {
+          endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+          model: 'gemini-2.5-flash'
+        },
+        custom: {
+          endpoint: '',
+          model: ''
+        }
+      };
+
+      function getNowStamp() {
+        const d = new Date();
+        const pad = function (x) { return String(x).padStart(2, '0'); };
+        return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function getTodayMD() {
+        const d = new Date();
+        const pad = function (x) { return String(x).padStart(2, '0'); };
+        return pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function getYesterdayMD() {
+        const d = new Date(Date.now() - 86400000);
+        const pad = function (x) { return String(x).padStart(2, '0'); };
+        return pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function createEmptyVault() {
+        return {
+          data: {
+            updatedAt: getNowStamp(),
+            settledDate: getYesterdayMD(),
+            yuebao: 0,
+            bankName: '储蓄卡',
+            bankBalance: 0,
+            goal: {
+              title: '元旦目标',
+              targetAmount: 2200000,
+              flows: []
+            },
+            funds: []
+          },
+          apiConfig: {
+            provider: 'qwen',
+            endpoint: API_PRESETS.qwen.endpoint,
+            model: API_PRESETS.qwen.model,
+            apiKey: ''
+          },
+          prefs: {
+            theme: 'system',
+            autoLockSec: 60
+          }
+        };
+      }
+
+      /* =========================================================
+         2. Formatting & Math Utilities
+         ========================================================= */
+      function round2(n) {
+        return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+      }
+
+      function parseNum(val, fallback) {
+        if (typeof val === 'number' && !isNaN(val)) return round2(val);
+        if (val === null || val === undefined || val === '') return fallback !== undefined ? fallback : 0;
+        const cleaned = String(val).replace(/[¥￥,\s+]/g, '');
+        const n = parseFloat(cleaned);
+        return isNaN(n) ? (fallback !== undefined ? fallback : 0) : round2(n);
+      }
+
+      function fmtMoney(n) {
+        return round2(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtSignedMoney(n) {
+        const v = round2(n);
+        if (v === 0) return '0.00';
+        return (v > 0 ? '+' : '-') + fmtMoney(Math.abs(v));
+      }
+
+      function fmtWan(n) {
+        return (round2(n) / 10000).toFixed(2) + '万';
+      }
+
+      function toneClass(n) {
+        const v = round2(n);
+        if (v > 0) return 'c-up';
+        if (v < 0) return 'c-dn';
+        return 'c-flat';
+      }
+
+      function genId(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function escHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('is-show');
+        }, 2300);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      /* =========================================================
+         3. AES-256-GCM Crypto Engine (PBKDF2 100,000 + Fallback)
+         ========================================================= */
+      const hasWebCrypto = !!(window.crypto && window.crypto.subtle);
+
+      function bufToB64(buf) {
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function b64ToBuf(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function deriveAesKey(password, saltBytes) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey(
+          'raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveKey']
+        );
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      function fallbackXor(str, password) {
+        const enc = new TextEncoder().encode(str);
+        const key = new TextEncoder().encode(password + '::pa_editorial_v2');
+        const out = new Uint8Array(enc.length);
+        for (let i = 0; i < enc.length; i++) out[i] = enc[i] ^ key[i % key.length];
+        return bufToB64(out);
+      }
+
+      function fallbackUnxor(b64, password) {
+        const bytes = b64ToBuf(b64);
+        const key = new TextEncoder().encode(password + '::pa_editorial_v2');
+        const out = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
+        return new TextDecoder().decode(out);
+      }
+
+      async function encryptVaultPayload(obj, password) {
+        const plain = JSON.stringify(obj);
+        if (hasWebCrypto) {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveAesKey(password, salt);
+          const cipher = await crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv: iv },
+            key,
+            new TextEncoder().encode(plain)
+          );
+          return JSON.stringify({
+            v: 2,
+            alg: 'AES-256-GCM',
+            salt: bufToB64(salt),
+            iv: bufToB64(iv),
+            ct: bufToB64(cipher)
+          });
+        } else {
+          const wrapped = JSON.stringify({ check: 'PA_V2_OK', payload: obj });
+          return JSON.stringify({
+            v: 2,
+            alg: 'FALLBACK-LOCAL',
+            ct: fallbackXor(wrapped, password)
+          });
+        }
+      }
+
+      async function decryptVaultPayload(rawStr, password) {
+        const env = JSON.parse(rawStr);
+        if (env.alg === 'AES-256-GCM') {
+          if (!hasWebCrypto) throw new Error('当前非 HTTPS 环境，无法解密 AES 保险库');
+          const key = await deriveAesKey(password, b64ToBuf(env.salt));
+          const plainBuf = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: b64ToBuf(env.iv) },
+            key,
+            b64ToBuf(env.ct)
+          );
+          return JSON.parse(new TextDecoder().decode(plainBuf));
+        } else if (env.alg === 'FALLBACK-LOCAL') {
+          const parsed = JSON.parse(fallbackUnxor(env.ct, password));
+          if (!parsed || parsed.check !== 'PA_V2_OK') throw new Error('密码错误');
+          return parsed.payload;
+        }
+        throw new Error('未知加密格式');
+      }
+
+      /* =========================================================
+         4. Runtime State & Vault Persistence
+         ========================================================= */
+      let vault = null;
+      let sessionPw = null;
+      let isMasked = false;
+      let activeTab = 'overview';
+      let activeFundCat = 'all';
+      let simRate = 0;
+      let hiddenSince = null;
+
+      async function persistVault() {
+        if (!vault || !sessionPw) return;
+        try {
+          const enc = await encryptVaultPayload(vault, sessionPw);
+          localStorage.setItem(VAULT_KEY, enc);
+        } catch (e) {
+          showToast('加密保存失败，建议导出备份');
+        }
+      }
+
+      /* =========================================================
+         5. Lock Screen & Auto-Lock
+         ========================================================= */
+      function initLockScreen() {
+        const badge = document.getElementById('crypto-status-badge');
+        badge.textContent = hasWebCrypto
+          ? 'AES-256-GCM 硬件级加密就绪'
+          : '非 HTTPS 预览环境（本地降级保护）';
+
+        const hasExisting = !!localStorage.getItem(VAULT_KEY);
+        document.getElementById('lock-screen').classList.remove('is-hidden');
+        document.getElementById('app-shell').classList.add('is-hidden');
+        document.getElementById('forgot-confirm-box').style.display = 'none';
+        document.getElementById('setup-err').textContent = '';
+        document.getElementById('unlock-err').textContent = '';
+
+        if (hasExisting) {
+          document.getElementById('lock-title').textContent = '解锁隐私保险库';
+          document.getElementById('form-setup').classList.add('is-hidden');
+          document.getElementById('form-unlock').classList.remove('is-hidden');
+          document.getElementById('btn-forgot-trigger').classList.remove('is-hidden');
+          document.getElementById('unlock-pw').value = '';
+          setTimeout(function () { document.getElementById('unlock-pw').focus(); }, 100);
+        } else {
+          document.getElementById('lock-title').textContent = '创建隐私保险库';
+          document.getElementById('form-setup').classList.remove('is-hidden');
+          document.getElementById('form-unlock').classList.add('is-hidden');
+          document.getElementById('btn-forgot-trigger').classList.add('is-hidden');
+          document.getElementById('setup-pw').value = '';
+          document.getElementById('setup-pw2').value = '';
+        }
+      }
+
+      function lockNow(silent) {
+        document.querySelectorAll('.modal-overlay.is-open').forEach(function (m) {
+          m.classList.remove('is-open');
+          m.setAttribute('aria-hidden', 'true');
+        });
+        vault = null;
+        sessionPw = null;
+        ocrImages = [];
+        ocrReviewData = null;
+        document.getElementById('funds-root').innerHTML = '';
+        document.getElementById('ov-total-int').textContent = '0';
+        document.getElementById('ov-total-dec').textContent = '.00';
+        initLockScreen();
+        if (!silent) showToast('已锁定隐私保险库');
+      }
+
+      function unlockSuccess(decryptedVault, pw) {
+        vault = decryptedVault;
+        sessionPw = pw;
+        if (!vault.data) vault.data = createEmptyVault().data;
+        if (!vault.data.goal) vault.data.goal = createEmptyVault().data.goal;
+        if (!Array.isArray(vault.data.goal.flows)) vault.data.goal.flows = [];
+        if (!Array.isArray(vault.data.funds)) vault.data.funds = [];
+        if (!vault.apiConfig) vault.apiConfig = createEmptyVault().apiConfig;
+        if (!vault.prefs) vault.prefs = { theme: 'system', autoLockSec: 60 };
+
+        applyTheme(vault.prefs.theme || 'system');
+        document.getElementById('lock-screen').classList.add('is-hidden');
+        document.getElementById('app-shell').classList.remove('is-hidden');
+        switchTab('overview');
+        renderAll();
+      }
+
+      function triggerLockShake() {
+        const card = document.getElementById('lock-card');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+
+      document.getElementById('form-setup').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const pw1 = document.getElementById('setup-pw').value;
+        const pw2 = document.getElementById('setup-pw2').value;
+        const errEl = document.getElementById('setup-err');
+
+        if (pw1.length < 4) {
+          errEl.textContent = '密码长度至少需要 4 位';
+          triggerLockShake();
+          return;
+        }
+        if (pw1 !== pw2) {
+          errEl.textContent = '两次输入的密码不一致';
+          triggerLockShake();
+          return;
+        }
+        errEl.textContent = '';
+        const btn = document.getElementById('btn-setup-submit');
+        btn.disabled = true;
+        btn.textContent = '正在加密创建...';
+        try {
+          const fresh = createEmptyVault();
+          fresh.prefs.theme = localStorage.getItem(THEME_KEY) || 'system';
+          const enc = await encryptVaultPayload(fresh, pw1);
+          localStorage.setItem(VAULT_KEY, enc);
+          unlockSuccess(fresh, pw1);
+          showToast('隐私保险库已创建');
+        } catch (err) {
+          errEl.textContent = '创建失败：' + (err.message || '未知错误');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '加密创建本地保险库';
+        }
+      });
+
+      document.getElementById('form-unlock').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const pw = document.getElementById('unlock-pw').value;
+        const errEl = document.getElementById('unlock-err');
+        const btn = document.getElementById('btn-unlock-submit');
+        if (!pw) return;
+
+        btn.disabled = true;
+        btn.textContent = '解密中...';
+        errEl.textContent = '';
+        try {
+          const decrypted = await decryptVaultPayload(localStorage.getItem(VAULT_KEY), pw);
+          unlockSuccess(decrypted, pw);
+        } catch (err) {
+          errEl.textContent = '密码错误，请重试';
+          triggerLockShake();
+          document.getElementById('unlock-pw').select();
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '解锁进入';
+        }
+      });
+
+      document.getElementById('btn-toggle-setup-pw').addEventListener('click', function () {
+        const i1 = document.getElementById('setup-pw');
+        const i2 = document.getElementById('setup-pw2');
+        const show = i1.type === 'password';
+        i1.type = show ? 'text' : 'password';
+        i2.type = show ? 'text' : 'password';
+        this.textContent = show ? '隐藏' : '显示';
+      });
+
+      document.getElementById('btn-toggle-unlock-pw').addEventListener('click', function () {
+        const inp = document.getElementById('unlock-pw');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        this.textContent = show ? '隐藏' : '显示';
+      });
+
+      document.getElementById('btn-forgot-trigger').addEventListener('click', function () {
+        document.getElementById('forgot-confirm-box').style.display = 'flex';
+      });
+      document.getElementById('btn-forgot-cancel').addEventListener('click', function () {
+        document.getElementById('forgot-confirm-box').style.display = 'none';
+      });
+      document.getElementById('btn-forgot-confirm').addEventListener('click', function () {
+        localStorage.removeItem(VAULT_KEY);
+        initLockScreen();
+        showToast('已清空本地加密数据');
+      });
+
+      document.getElementById('btn-instant-lock').addEventListener('click', function () {
+        lockNow(false);
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!vault) return;
+        const timeoutSec = vault.prefs ? Number(vault.prefs.autoLockSec) : 60;
+        if (timeoutSec < 0) return;
+
+        if (document.hidden) {
+          hiddenSince = Date.now();
+        } else if (hiddenSince !== null) {
+          const elapsedSec = (Date.now() - hiddenSince) / 1000;
+          hiddenSince = null;
+          if (elapsedSec >= timeoutSec) lockNow(true);
+        }
+      });
+
+      /* =========================================================
+         6. Theme & Privacy Mask Controls
+         ========================================================= */
+      function applyTheme(mode) {
+        const root = document.documentElement;
+        if (mode === 'light') root.setAttribute('data-theme', 'light');
+        else if (mode === 'dark') root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+        document.querySelectorAll('#theme-segmented .segmented-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.themeVal === mode);
+        });
+      }
+
+      document.getElementById('btn-quick-theme').addEventListener('click', async function () {
+        const root = document.documentElement;
+        const cur = root.getAttribute('data-theme');
+        let next = 'dark';
+        if (cur === 'dark') next = 'light';
+        else if (cur === 'light') next = 'dark';
+        else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          next = prefersDark ? 'light' : 'dark';
+        }
+        applyTheme(next);
+        if (vault) {
+          vault.prefs.theme = next;
+          await persistVault();
+        }
+      });
+
+      function mVal(str) {
+        return isMasked ? '****' : str;
+      }
+
+      document.getElementById('btn-toggle-mask').addEventListener('click', function () {
+        isMasked = !isMasked;
+        this.classList.toggle('is-active-tool', isMasked);
+        renderAll();
+      });
+
+      /* =========================================================
+         7. Core Calculations
+         ========================================================= */
+      function computeMetrics(d) {
+        let fundTotal = 0;
+        let fundDaily = 0;
+        let upCount = 0;
+        let dnCount = 0;
+        let flatCount = 0;
+
+        const catStats = {
+          bond: { label: '纯债', sum: 0, count: 0 },
+          mix:  { label: '混合', sum: 0, count: 0 },
+          eq:   { label: '权益', sum: 0, count: 0 }
+        };
+
+        (d.funds || []).forEach(function (f) {
+          const amt = round2(f.amount);
+          const pnl = round2(f.dailyPnl);
+          fundTotal = round2(fundTotal + amt);
+          fundDaily = round2(fundDaily + pnl);
+          if (pnl > 0) upCount++;
+          else if (pnl < 0) dnCount++;
+          else flatCount++;
+
+          const c = catStats[f.category] ? f.category : 'bond';
+          catStats[c].sum = round2(catStats[c].sum + pnl);
+          catStats[c].count++;
+        });
+
+        const yuebao = round2(d.yuebao);
+        const bankBalance = round2(d.bankBalance);
+        const cashTotal = round2(yuebao + bankBalance);
+        const totalAsset = round2(fundTotal + cashTotal);
+
+        const fundPrev = round2(fundTotal - fundDaily);
+        const fundDailyPct = fundPrev > 0 ? (fundDaily / fundPrev) * 100 : 0;
+        const cashRatio = totalAsset > 0 ? (cashTotal / totalAsset) * 100 : 0;
+
+        const g = d.goal || {};
+        const targetAmount = round2(g.targetAmount);
+        const flows = Array.isArray(g.flows) ? g.flows : [];
+        const netCashflow = flows.reduce(function (acc, fl) {
+          return round2(acc + parseNum(fl.amount, 0));
+        }, 0);
+
+        const goalPct = targetAmount > 0 ? (totalAsset / targetAmount) * 100 : 0;
+        const goalGap = round2(targetAmount - totalAsset);
+        const criticalRate = (fundTotal > 0 && targetAmount > 0)
+          ? ((targetAmount - totalAsset - netCashflow) / fundTotal) * 100
+          : 0;
+
+        return {
+          fundTotal, fundDaily, fundDailyPct, cashRatio,
+          upCount, dnCount, flatCount, catStats,
+          yuebao, bankBalance, cashTotal, totalAsset,
+          targetAmount, flows, netCashflow,
+          goalPct, goalGap, criticalRate
+        };
+      }
+
+      /* =========================================================
+         8. Render All 3 Tabs
+         ========================================================= */
+      function autoLockLabel(sec) {
+        if (sec < 0) return '不自动锁';
+        if (sec >= 60) return Math.round(sec / 60) + '分钟锁';
+        return sec + '秒锁';
+      }
+
+      function renderAll() {
+        if (!vault) return;
+        const d = vault.data;
+        const m = computeMetrics(d);
+
+        // Dual Time Anchors
+        const stamp = d.updatedAt || getNowStamp();
+        const settled = d.settledDate || getYesterdayMD();
+        document.getElementById('ov-stamp').textContent = stamp;
+        document.getElementById('goal-stamp').textContent = stamp;
+        document.getElementById('ov-lock-tag').textContent = autoLockLabel(vault.prefs ? vault.prefs.autoLockSec : 60);
+        document.getElementById('ta-settled').textContent = settled + ' 已结';
+        document.getElementById('ta-today').textContent = getTodayMD() + ' 进行中';
+
+        const goalTitle = (d.goal && d.goal.title) ? d.goal.title : '元旦目标';
+        document.getElementById('nav-goal-label').textContent = goalTitle;
+
+        // Empty guide visibility
+        const isEmpty = m.totalAsset === 0 && d.funds.length === 0;
+        document.getElementById('ov-empty-guide').classList.toggle('is-hidden', !isEmpty);
+
+        /* --- TAB 1: OVERVIEW --- */
+        if (isMasked) {
+          document.getElementById('ov-total-int').textContent = '****';
+          document.getElementById('ov-total-dec').textContent = '';
+        } else {
+          const parts = fmtMoney(m.totalAsset).split('.');
+          document.getElementById('ov-total-int').textContent = parts[0];
+          document.getElementById('ov-total-dec').textContent = '.' + parts[1];
+        }
+
+        const dailyAmtEl = document.getElementById('ov-daily-amt');
+        const dailyPctEl = document.getElementById('ov-daily-pct');
+        dailyAmtEl.textContent = mVal(fmtSignedMoney(m.fundDaily));
+        dailyAmtEl.className = 'stat-v num ' + toneClass(m.fundDaily);
+        dailyPctEl.textContent = (m.fundDailyPct > 0 ? '+' : '') + m.fundDailyPct.toFixed(2) + '%';
+        dailyPctEl.className = 'stat-sub num ' + toneClass(m.fundDaily);
+
+        const countText = m.upCount + '涨 · ' + m.dnCount + '跌 · ' + m.flatCount + '平';
+        document.getElementById('ov-counts').textContent = countText;
+        document.getElementById('ov-pnl-badge').textContent = countText;
+
+        document.getElementById('ov-cash-total').textContent = mVal(fmtMoney(m.cashTotal));
+        document.getElementById('ov-cash-ratio').textContent = '占比 ' + m.cashRatio.toFixed(2) + '%';
+
+        // 3-Color Warm Gray Allocation Bar (Charcoal=Funds, Taupe=Yu'ebao, Stone=Bank)
+        const fundPct = m.totalAsset > 0 ? (m.fundTotal / m.totalAsset) * 100 : 0;
+        const yuebaoPct = m.totalAsset > 0 ? (m.yuebao / m.totalAsset) * 100 : 0;
+        const bankPct = m.totalAsset > 0 ? (m.bankBalance / m.totalAsset) * 100 : 0;
+
+        document.getElementById('ov-alloc-summary').textContent = '2项 · ' + mVal(fmtWan(m.totalAsset));
+        document.getElementById('ov-alloc-bar').innerHTML =
+          '<div class="seg-1" style="width:' + fundPct.toFixed(2) + '%;"></div>' +
+          '<div class="seg-2" style="width:' + yuebaoPct.toFixed(2) + '%;"></div>' +
+          '<div class="seg-3" style="width:' + bankPct.toFixed(2) + '%;"></div>';
+
+        document.getElementById('ov-alloc-rows').innerHTML =
+          '<div class="a-row">' +
+            '<span class="a-left"><span class="swatch" style="background-color:var(--accent-charcoal);"></span>支付宝基金</span>' +
+            '<span class="a-right num"><span class="a-pct">' + fundPct.toFixed(2) + '%</span><span class="a-amt">' + mVal(fmtMoney(m.fundTotal)) + '</span></span>' +
+          '</div>' +
+          '<div class="a-row">' +
+            '<span class="a-left"><span class="swatch" style="background-color:var(--accent-taupe);"></span>可用资金</span>' +
+            '<span class="a-right num"><span class="a-pct">' + m.cashRatio.toFixed(2) + '%</span><span class="a-amt">' + mVal(fmtMoney(m.cashTotal)) + '</span></span>' +
+          '</div>';
+
+        document.getElementById('ov-cash-strip').innerHTML =
+          '<span>余额宝 <strong>' + mVal(fmtMoney(m.yuebao)) + '</strong></span>' +
+          '<span>' + escHtml(d.bankName || '储蓄卡') + ' <strong>' + mVal(fmtMoney(m.bankBalance)) + '</strong></span>';
+
+        // Daily P&L Distribution
+        const cats = ['bond', 'mix', 'eq'];
+        const absSum = cats.reduce(function (acc, c) { return acc + Math.abs(m.catStats[c].sum); }, 0);
+        document.getElementById('ov-pnl-bar').innerHTML = cats.map(function (c) {
+          const val = m.catStats[c].sum;
+          const w = absSum > 0 ? (Math.abs(val) / absSum) * 100 : 33.33;
+          const segCls = val > 0 ? 'attr-seg-up' : (val < 0 ? 'attr-seg-dn' : 'attr-seg-flat');
+          return '<div class="' + segCls + '" style="width:' + w.toFixed(2) + '%;"></div>';
+        }).join('');
+
+        document.getElementById('ov-pnl-grid').innerHTML = cats.map(function (c) {
+          const st = m.catStats[c];
+          return '<div class="attr-pill">' +
+            '<div class="ap-top"><span>' + st.label + '</span><span class="num">' + st.count + '只</span></div>' +
+            '<span class="ap-v num ' + toneClass(st.sum) + '">' + mVal(fmtSignedMoney(st.sum)) + '</span>' +
+          '</div>';
+        }).join('');
+
+        /* --- TAB 2: GOAL --- */
+        const targetLabel = m.targetAmount > 0
+          ? goalTitle + ' · ' + mVal(fmtWan(m.targetAmount))
+          : goalTitle;
+        document.getElementById('goal-card-title').textContent = targetLabel;
+        document.getElementById('goal-pct').textContent = m.goalPct.toFixed(2) + '%';
+        document.getElementById('goal-bar').style.width = Math.max(0, Math.min(100, m.goalPct)).toFixed(2) + '%';
+
+        const gapLabel = document.getElementById('goal-gap-label');
+        const gapAmt = document.getElementById('goal-gap-amt');
+        if (m.targetAmount <= 0) {
+          gapLabel.textContent = '目标金额';
+          gapAmt.textContent = '未设置';
+          gapAmt.className = 'num';
+        } else if (m.goalGap > 0) {
+          gapLabel.textContent = '暂差';
+          gapAmt.textContent = mVal(fmtMoney(m.goalGap));
+          gapAmt.className = 'num';
+        } else {
+          gapLabel.textContent = '已超目标';
+          gapAmt.textContent = mVal('+' + fmtMoney(Math.abs(m.goalGap)));
+          gapAmt.className = 'num c-up';
+        }
+
+        // Dynamic Cashflow List
+        let flowHtml = '';
+        if (m.flows.length === 0) {
+          flowHtml += '<div class="flow-row"><span class="flow-k">暂无收支项，点右上角管理明细添加</span><span class="flow-v c-flat">0.00</span></div>';
+        } else {
+          m.flows.forEach(function (fl) {
+            const val = parseNum(fl.amount, 0);
+            flowHtml += '<div class="flow-row"><span class="flow-k">' + escHtml(fl.label || '未命名') + '</span><span class="flow-v ' + toneClass(val) + '">' + mVal(fmtSignedMoney(val)) + '</span></div>';
+          });
+        }
+        flowHtml += '<div class="flow-row total"><span class="flow-k">净现金流合计</span><span class="flow-v ' + toneClass(m.netCashflow) + '">' + mVal(fmtSignedMoney(m.netCashflow)) + '</span></div>';
+        document.getElementById('goal-flow-list').innerHTML = flowHtml;
+
+        // Simulator Critical Buffer
+        const critFixed = Number(m.criticalRate.toFixed(2));
+        const critStr = (critFixed > 0 ? '+' : '') + critFixed.toFixed(2) + '%';
+        document.getElementById('sim-buffer-label').textContent = '安全垫 ' + critStr;
+        const critBtn = document.getElementById('btn-preset-critical');
+        critBtn.textContent = '临界 ' + critStr;
+        critBtn.dataset.rate = critFixed.toFixed(2);
+        updateSimulator(simRate, m);
+
+        /* --- TAB 3: FUNDS LEDGER --- */
+        document.getElementById('flt-all').textContent = '全部 ' + d.funds.length;
+        document.getElementById('flt-bond').textContent = '纯债 ' + m.catStats.bond.count;
+        document.getElementById('flt-mix').textContent = '混合 ' + m.catStats.mix.count;
+        document.getElementById('flt-eq').textContent = '权益 ' + m.catStats.eq.count;
+
+        const fundsRoot = document.getElementById('funds-root');
+        const headerRow = document.getElementById('funds-header-row');
+        fundsRoot.innerHTML = '';
+
+        if (d.funds.length === 0) {
+          headerRow.style.display = 'none';
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML =
+            '<div class="empty-title">暂无基金持仓</div>' +
+            '<div class="empty-sub">点击下方按钮通过截图识图或手动方式添加您的基金台账</div>' +
+            '<div class="empty-actions">' +
+              '<button type="button" class="btn-primary" id="emp-ocr" style="flex:none;">📷 截图识图</button>' +
+              '<button type="button" class="btn-secondary" id="emp-add">+ 新增基金</button>' +
+            '</div>';
+          fundsRoot.appendChild(empty);
+          empty.querySelector('#emp-ocr').addEventListener('click', openOcrModal);
+          empty.querySelector('#emp-add').addEventListener('click', function () { openQuickFundModal(null); });
+          return;
+        }
+
+        headerRow.style.display = 'grid';
+        const catOrder = [
+          { key: 'bond', title: '纯债' },
+          { key: 'mix',  title: '混合' },
+          { key: 'eq',   title: '权益' }
+        ];
+
+        catOrder.forEach(function (co) {
+          if (activeFundCat !== 'all' && activeFundCat !== co.key) return;
+          const list = d.funds.filter(function (f) { return f.category === co.key; });
+          if (!list.length) return;
+
+          const grpSum = m.catStats[co.key].sum;
+          const block = document.createElement('div');
+          block.className = 'grp-block';
+
+          const head = document.createElement('div');
+          head.className = 'grp-head';
+          head.innerHTML =
+            '<span class="grp-title">' + co.title + ' · ' + list.length + '只</span>' +
+            '<span class="grp-sum num ' + toneClass(grpSum) + '">' + mVal(fmtSignedMoney(grpSum)) + '</span>';
+          block.appendChild(head);
+
+          list.forEach(function (f) {
+            const amt = round2(f.amount);
+            const pnl = round2(f.dailyPnl);
+            const prev = round2(amt - pnl);
+            let pctText = '0.00% 平';
+            if (pnl !== 0 && prev > 0) {
+              const p = (pnl / prev) * 100;
+              pctText = (p > 0 ? '+' : '') + p.toFixed(2) + '%';
+            }
+            const row = document.createElement('div');
+            row.className = 'f-row clickable';
+            row.innerHTML =
+              '<span class="f-name">' + escHtml(f.name) + '</span>' +
+              '<span class="f-hold num">' + mVal(fmtWan(amt)) + '</span>' +
+              '<span class="f-amt num ' + toneClass(pnl) + '">' + mVal(fmtSignedMoney(pnl)) + '</span>' +
+              '<span class="f-pct num ' + toneClass(pnl) + '">' + pctText + '</span>';
+            row.addEventListener('click', function () {
+              openQuickFundModal(f.id);
+            });
+            block.appendChild(row);
+          });
+
+          fundsRoot.appendChild(block);
+        });
+      }
+
+      /* =========================================================
+         9. Simulator & Horizontal Swipe Navigation
+         ========================================================= */
+      function updateSimulator(rawRate, metrics) {
+        if (!vault) return;
+        const m = metrics || computeMetrics(vault.data);
+        simRate = Math.max(-2, Math.min(2, Number(rawRate) || 0));
+        const pctProgress = ((simRate + 2) / 4) * 100;
+
+        const sliderEl = document.getElementById('rate-slider');
+        sliderEl.value = simRate.toFixed(2);
+        sliderEl.style.setProperty('--progress', pctProgress.toFixed(2) + '%');
+        document.getElementById('rate-val').textContent = (simRate > 0 ? '+' : '') + simRate.toFixed(2) + '%';
+
+        const endAsset = round2(m.totalAsset + m.netCashflow + m.fundTotal * (simRate / 100));
+        document.getElementById('sim-end').textContent = mVal(fmtMoney(endAsset));
+
+        const diffEl = document.getElementById('sim-diff');
+        const tagEl = document.getElementById('sim-tag');
+        if (m.targetAmount <= 0) {
+          diffEl.textContent = '--';
+          diffEl.className = 'sim-diff num c-flat';
+          tagEl.textContent = '目标未设';
+        } else {
+          const diff = round2(endAsset - m.targetAmount);
+          diffEl.textContent = mVal(fmtSignedMoney(diff));
+          diffEl.className = 'sim-diff num ' + (diff >= 0 ? 'c-up' : 'c-dn');
+          tagEl.textContent = diff >= 0 ? '稳过目标' : '距目标尚缺';
+        }
+
+        document.querySelectorAll('#sim-presets .chip-btn').forEach(function (btn) {
+          const isMatch = Math.abs(parseFloat(btn.dataset.rate) - simRate) < 0.005;
+          btn.classList.toggle('is-active', isMatch);
+        });
+      }
+
+      document.getElementById('rate-slider').addEventListener('input', function (e) {
+        updateSimulator(e.target.value);
+      });
+
+      document.querySelectorAll('#sim-presets .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateSimulator(btn.dataset.rate);
+        });
+      });
+
+      const TAB_ORDER = ['overview', 'goal', 'funds'];
+      const tabPanes = {
+        overview: document.getElementById('tab-overview'),
+        goal: document.getElementById('tab-goal'),
+        funds: document.getElementById('tab-funds')
+      };
+
+      function switchTab(target) {
+        if (TAB_ORDER.indexOf(target) === -1) return;
+        activeTab = target;
+        TAB_ORDER.forEach(function (key) {
+          tabPanes[key].classList.toggle('hidden', key !== target);
+        });
+        document.querySelectorAll('.segmented-btn[data-tab]').forEach(function (btn) {
+          const on = btn.dataset.tab === target;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('.segmented-btn[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchIgnore = false;
+
+      document.getElementById('app-shell').addEventListener('touchstart', function (e) {
+        if (!vault || !e.touches || !e.touches.length) return;
+        const anyModalOpen = !!document.querySelector('.modal-overlay.is-open');
+        touchIgnore = anyModalOpen || (e.target && e.target.tagName === 'INPUT');
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.getElementById('app-shell').addEventListener('touchend', function (e) {
+        if (touchIgnore || !vault || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const idx = TAB_ORDER.indexOf(activeTab);
+          if (dx < 0 && idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1]);
+          else if (dx > 0 && idx > 0) switchTab(TAB_ORDER[idx - 1]);
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('#fund-filters .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFundCat = btn.dataset.cat;
+          document.querySelectorAll('#fund-filters .chip-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b.dataset.cat === activeFundCat);
+          });
+          renderAll();
+        });
+      });
+
+      /* =========================================================
+         10. Modal Helpers & Quick Fund Drawer
+         ========================================================= */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('is-open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('is-open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.dataset.closeModal);
+        });
+      });
+
+      document.querySelectorAll('.modal-overlay').forEach(function (ov) {
+        ov.addEventListener('click', function (e) {
+          if (e.target === ov) closeModal(ov.id);
+        });
+      });
+
+      function openQuickFundModal(fundId) {
+        if (!vault) return;
+        const isNew = !fundId;
+        const f = isNew ? null : vault.data.funds.find(function (x) { return x.id === fundId; });
+        document.getElementById('qf-modal-title').textContent = isNew ? '新增基金' : '编辑基金';
+        document.getElementById('qf-id').value = f ? f.id : '';
+        document.getElementById('qf-name').value = f ? f.name : '';
+        document.getElementById('qf-cat').value = f ? f.category : 'bond';
+        document.getElementById('qf-amount').value = f ? round2(f.amount).toFixed(2) : '';
+        document.getElementById('qf-daily').value = f ? round2(f.dailyPnl).toFixed(2) : '0.00';
+        document.getElementById('btn-qf-delete').style.display = isNew ? 'none' : 'inline-flex';
+        openModal('modal-quick-fund');
+      }
+
+      document.getElementById('btn-quick-add-fund').addEventListener('click', function () {
+        openQuickFundModal(null);
+      });
+
+      document.getElementById('btn-qf-save').addEventListener('click', async function () {
+        if (!vault) return;
+        const id = document.getElementById('qf-id').value;
+        const name = document.getElementById('qf-name').value.trim();
+        if (!name) { showToast('请输入基金名称'); return; }
+        const cat = document.getElementById('qf-cat').value;
+        const amount = parseNum(document.getElementById('qf-amount').value, 0);
+        const dailyPnl = parseNum(document.getElementById('qf-daily').value, 0);
+
+        if (id) {
+          const f = vault.data.funds.find(function (x) { return x.id === id; });
+          if (f) {
+            f.name = name;
+            f.category = cat;
+            f.amount = amount;
+            f.dailyPnl = dailyPnl;
+          }
+        } else {
+          vault.data.funds.push({ id: genId('f'), name: name, category: cat, amount: amount, dailyPnl: dailyPnl });
+        }
+        vault.data.updatedAt = getNowStamp();
+        await persistVault();
+        renderAll();
+        closeModal('modal-quick-fund');
+        showToast('已加密保存');
+      });
+
+      document.getElementById('btn-qf-delete').addEventListener('click', async function () {
+        if (!vault) return;
+        const id = document.getElementById('qf-id').value;
+        vault.data.funds = vault.data.funds.filter(function (x) { return x.id !== id; });
+        await persistVault();
+        renderAll();
+        closeModal('modal-quick-fund');
+        showToast('已删除该基金');
+      });
+
+      /* =========================================================
+         11. Manual Editor Sheet (Cash & Anchors / Goal & Flows / Funds)
+         ========================================================= */
+      let editDraft = null;
+
+      function switchEditSubtab(sub) {
+        ['cash', 'goal', 'funds'].forEach(function (k) {
+          document.getElementById('edit-pane-' + k).style.display = k === sub ? 'flex' : 'none';
+        });
+        document.querySelectorAll('#edit-subtabs .segmented-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.edittab === sub);
+        });
+      }
+
+      document.querySelectorAll('#edit-subtabs .segmented-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchEditSubtab(btn.dataset.edittab);
+        });
+      });
+
+      function openEditModal(initialSubtab) {
+        if (!vault) return;
+        editDraft = JSON.parse(JSON.stringify(vault.data));
+        if (!editDraft.goal) editDraft.goal = createEmptyVault().data.goal;
+        if (!Array.isArray(editDraft.goal.flows)) editDraft.goal.flows = [];
+
+        document.getElementById('ed-updated-at').value = editDraft.updatedAt || getNowStamp();
+        document.getElementById('ed-settled-date').value = editDraft.settledDate || getYesterdayMD();
+        document.getElementById('ed-yuebao').value = round2(editDraft.yuebao).toFixed(2);
+        document.getElementById('ed-bank-name').value = editDraft.bankName || '储蓄卡';
+        document.getElementById('ed-bank-bal').value = round2(editDraft.bankBalance).toFixed(2);
+
+        document.getElementById('ed-goal-title').value = editDraft.goal.title || '元旦目标';
+        document.getElementById('ed-goal-target').value = round2(editDraft.goal.targetAmount).toFixed(2);
+
+        renderEditFlows();
+        renderEditFunds();
+        switchEditSubtab(initialSubtab || 'cash');
+        openModal('modal-edit');
+      }
+
+      document.getElementById('btn-open-edit').addEventListener('click', function () { openEditModal('cash'); });
+      document.getElementById('btn-edit-flows').addEventListener('click', function () { openEditModal('goal'); });
+      document.getElementById('guide-edit').addEventListener('click', function () { openEditModal('cash'); });
+
+      document.getElementById('btn-set-now-anchors').addEventListener('click', function () {
+        document.getElementById('ed-updated-at').value = getNowStamp();
+        document.getElementById('ed-settled-date').value = getYesterdayMD();
+        showToast('已更新为当前时刻与昨日账期');
+      });
+
+      function renderEditFlows() {
+        const root = document.getElementById('ed-flows-list');
+        root.innerHTML = '';
+        if (editDraft.goal.flows.length === 0) {
+          root.innerHTML = '<div style="font-size:12px;color:var(--on-surface-variant);text-align:center;padding:6px;">暂无收支项，点击右上角「+ 新增项」添加</div>';
+          return;
+        }
+        editDraft.goal.flows.forEach(function (fl, idx) {
+          const div = document.createElement('div');
+          div.className = 'edit-item';
+          div.innerHTML =
+            '<div style="display:flex;gap:6px;align-items:center;">' +
+              '<input type="text" class="input-ctrl" data-fl-lbl="' + idx + '" value="' + escHtml(fl.label) + '" placeholder="项目名称（如预计收入）" style="flex:1.2;">' +
+              '<input type="text" inputmode="decimal" class="input-ctrl num" data-fl-amt="' + idx + '" value="' + round2(fl.amount).toFixed(2) + '" placeholder="金额" style="flex:0.9;">' +
+              '<button type="button" class="btn-danger" data-del-fl="' + idx + '" style="min-height:36px;padding:0 9px;">×</button>' +
+            '</div>';
+          root.appendChild(div);
+        });
+        root.querySelectorAll('[data-fl-lbl]').forEach(function (el) {
+          el.addEventListener('input', function () { editDraft.goal.flows[el.dataset.flLbl].label = el.value; });
+        });
+        root.querySelectorAll('[data-fl-amt]').forEach(function (el) {
+          el.addEventListener('input', function () { editDraft.goal.flows[el.dataset.flAmt].amount = parseNum(el.value, 0); });
+        });
+        root.querySelectorAll('[data-del-fl]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            editDraft.goal.flows.splice(Number(btn.dataset.delFl), 1);
+            renderEditFlows();
+          });
+        });
+      }
+
+      document.getElementById('btn-add-flow').addEventListener('click', function () {
+        editDraft.goal.flows.push({ id: genId('fl'), label: '', amount: 0 });
+        renderEditFlows();
+      });
+
+      function updateEditFundTotal() {
+        const sum = editDraft.funds.reduce(function (acc, f) { return round2(acc + parseNum(f.amount, 0)); }, 0);
+        document.getElementById('ed-fund-total-check').textContent = '¥' + fmtMoney(sum);
+      }
+
+      function renderEditFunds() {
+        const root = document.getElementById('ed-funds-list');
+        root.innerHTML = '';
+        editDraft.funds.forEach(function (f, idx) {
+          const div = document.createElement('div');
+          div.className = 'edit-item';
+          div.innerHTML =
+            '<div class="edit-item-head">' +
+              '<select class="select-ctrl" data-f-cat="' + idx + '" style="width:auto;min-height:32px;padding:2px 8px;font-size:12px;">' +
+                '<option value="bond"' + (f.category === 'bond' ? ' selected' : '') + '>纯债</option>' +
+                '<option value="mix"' + (f.category === 'mix' ? ' selected' : '') + '>混合</option>' +
+                '<option value="eq"' + (f.category === 'eq' ? ' selected' : '') + '>权益</option>' +
+              '</select>' +
+              '<button type="button" class="btn-danger" data-del-f="' + idx + '" style="min-height:30px;padding:2px 9px;">删除</button>' +
+            '</div>' +
+            '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + escHtml(f.name) + '" placeholder="基金名称">' +
+            '<div class="input-row-2">' +
+              '<div class="field-group"><label class="field-label">持仓金额</label><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + round2(f.amount).toFixed(2) + '"></div>' +
+              '<div class="field-group"><label class="field-label">最新盈亏</label><input type="text" inputmode="decimal" class="input-ctrl num" data-f-daily="' + idx + '" value="' + round2(f.dailyPnl).toFixed(2) + '"></div>' +
+            '</div>';
+          root.appendChild(div);
+        });
+
+        root.querySelectorAll('[data-f-cat]').forEach(function (el) {
+          el.addEventListener('change', function () { editDraft.funds[el.dataset.fCat].category = el.value; });
+        });
+        root.querySelectorAll('[data-f-name]').forEach(function (el) {
+          el.addEventListener('input', function () { editDraft.funds[el.dataset.fName].name = el.value; });
+        });
+        root.querySelectorAll('[data-f-amt]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            editDraft.funds[el.dataset.fAmt].amount = parseNum(el.value, 0);
+            updateEditFundTotal();
+          });
+        });
+        root.querySelectorAll('[data-f-daily]').forEach(function (el) {
+          el.addEventListener('input', function () { editDraft.funds[el.dataset.fDaily].dailyPnl = parseNum(el.value, 0); });
+        });
+        root.querySelectorAll('[data-del-f]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            editDraft.funds.splice(Number(btn.dataset.delF), 1);
+            renderEditFunds();
+          });
+        });
+        updateEditFundTotal();
+      }
+
+      document.getElementById('btn-add-fund').addEventListener('click', function () {
+        editDraft.funds.unshift({ id: genId('f'), name: '', category: 'bond', amount: 0, dailyPnl: 0 });
+        renderEditFunds();
+      });
+
+      document.getElementById('btn-save-edit').addEventListener('click', async function () {
+        if (!vault || !editDraft) return;
+        editDraft.updatedAt = document.getElementById('ed-updated-at').value.trim() || getNowStamp();
+        editDraft.settledDate = document.getElementById('ed-settled-date').value.trim() || getYesterdayMD();
+        editDraft.yuebao = parseNum(document.getElementById('ed-yuebao').value, 0);
+        editDraft.bankName = document.getElementById('ed-bank-name').value.trim() || '储蓄卡';
+        editDraft.bankBalance = parseNum(document.getElementById('ed-bank-bal').value, 0);
+        editDraft.goal.title = document.getElementById('ed-goal-title').value.trim() || '元旦目标';
+        editDraft.goal.targetAmount = parseNum(document.getElementById('ed-goal-target').value, 0);
+        editDraft.goal.flows = editDraft.goal.flows.filter(function (fl) { return fl.label && fl.label.trim(); });
+        editDraft.funds = editDraft.funds.filter(function (f) { return f.name && f.name.trim(); });
+
+        vault.data = editDraft;
+        await persistVault();
+        renderAll();
+        closeModal('modal-edit');
+        showToast('已加密保存全部修改');
+      });
+
+      /* =========================================================
+         12. Multi-Screenshot Vision AI OCR & Verification Panel
+         ========================================================= */
+      let ocrImages = [];
+      let ocrReviewData = null;
+
+      function openOcrModal() {
+        if (!vault) return;
+        document.getElementById('ocr-step-upload').style.display = 'flex';
+        document.getElementById('ocr-step-review').style.display = 'none';
+        const cfg = vault.apiConfig || {};
+        const hintEl = document.getElementById('ocr-api-hint');
+        if (cfg.apiKey && cfg.apiKey.trim()) {
+          hintEl.innerHTML = '已配置视觉模型：<strong>' + escHtml(cfg.model || cfg.provider) + '</strong>，可直接多选截图识别。';
+        } else {
+          hintEl.innerHTML = '尚未配置 API Key。可点击右上角 <strong>⚙</strong> 填写视觉模型 Key，或点「运行模拟识图体验」试跑完整核对流程。';
+        }
+        renderOcrThumbs();
+        openModal('modal-ocr');
+      }
+
+      document.getElementById('btn-open-ocr').addEventListener('click', openOcrModal);
+      document.getElementById('guide-ocr').addEventListener('click', openOcrModal);
+      document.getElementById('ocr-upload-trigger').addEventListener('click', function () {
+        document.getElementById('ocr-file-input').click();
+      });
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const maxW = 1280;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              resolve({ dataUrl: dataUrl, base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document.getElementById('ocr-file-input').addEventListener('change', async function (e) {
+        const files = Array.from(e.target.files || []);
+        const remain = Math.max(0, 8 - ocrImages.length);
+        for (let i = 0; i < Math.min(files.length, remain); i++) {
+          try {
+            ocrImages.push(await compressImageFile(files[i]));
+          } catch (err) {
+            showToast('部分图片读取失败');
+          }
+        }
+        e.target.value = '';
+        renderOcrThumbs();
+      });
+
+      function renderOcrThumbs() {
+        const grid = document.getElementById('ocr-thumb-grid');
+        grid.innerHTML = '';
+        ocrImages.forEach(function (img, idx) {
+          const div = document.createElement('div');
+          div.className = 'thumb-item';
+          div.innerHTML = '<img src="' + img.dataUrl + '" alt="截图">' +
+            '<button type="button" class="thumb-del" data-del-img="' + idx + '" aria-label="移除">×</button>';
+          grid.appendChild(div);
+        });
+        grid.querySelectorAll('[data-del-img]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            ocrImages.splice(Number(btn.dataset.delImg), 1);
+            renderOcrThumbs();
+          });
+        });
+      }
+
+      const OCR_PROMPT =
+        '你是严谨的金融资产截图提取助手。请从上传的手机截图（可能包含支付宝基金持仓、余额宝首页、银行卡余额或账单余额）中提取数据，严格只输出一个纯 JSON 对象（不含任何 markdown 标记）：\n' +
+        '{\n' +
+        '  "settledDate": "MM-DD" | null,\n' +
+        '  "yuebao": number | null,\n' +
+        '  "bankName": string | null,\n' +
+        '  "bankBalance": number | null,\n' +
+        '  "funds": [{ "name": "完整基金名称", "category": "bond|mix|eq", "amount": number, "dailyPnl": number }]\n' +
+        '}\n' +
+        '规则：\n' +
+        '1. 支付宝基金持仓列表：中间列上方是持仓金额(amount)，中间列下方红/绿小字是昨日收益/当日盈亏(dailyPnl)；右侧列是持有收益，严禁把右侧持有收益当作 dailyPnl！0.00 则 dailyPnl 为 0。\n' +
+        '2. 账单收支列表若有“余额:¥XXX”，取最顶部最新一笔对应的余额作为 bankBalance。\n' +
+        '3. category 分类：纯债/政金债/国开债/国企债/信用债/短债归 "bond"，灵活配置/混合/固收+归 "mix"，ETF联接/港股/黄金/股票归 "eq"。\n' +
+        '4. 多张截图重复基金去重合并，所有数字为纯 number。未出现字段为 null 或空数组。';
+
+      async function callVisionApi(images) {
+        const cfg = vault.apiConfig || {};
+        const apiKey = (cfg.apiKey || '').trim();
+        const endpoint = (cfg.endpoint || '').trim();
+        const model = (cfg.model || '').trim();
+        if (!apiKey) throw new Error('请先在 ⚙ 设置 中填写 API Key');
+        if (!endpoint) throw new Error('请先在 ⚙ 设置 中填写 Endpoint URL');
+
+        let text = '';
+        if (cfg.provider === 'gemini') {
+          const url = endpoint + (endpoint.indexOf('?') === -1 ? '?key=' : '&key=') + encodeURIComponent(apiKey);
+          const parts = [{ text: OCR_PROMPT }];
+          images.forEach(function (img) {
+            parts.push({ inline_data: { mime_type: img.mime, data: img.base64 } });
+          });
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.1 } })
+          });
+          if (!res.ok) throw new Error('Gemini 接口返回错误 (' + res.status + ')');
+          const json = await res.json();
+          text = (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0].text) || '';
+        } else {
+          const content = [{ type: 'text', text: OCR_PROMPT }];
+          images.forEach(function (img) {
+            content.push({ type: 'image_url', image_url: { url: img.dataUrl } });
+          });
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+            body: JSON.stringify({ model: model, temperature: 0.1, messages: [{ role: 'user', content: content }] })
+          });
+          if (!res.ok) throw new Error('视觉接口返回错误 (' + res.status + ')');
+          const json = await res.json();
+          text = (json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content) || '';
+        }
+
+        const stripped = text.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
+        const match = stripped.match(/\{[\s\S]*\}/);
+        if (!match) throw new Error('模型未返回有效 JSON，请重试');
+        return JSON.parse(match[0]);
+      }
+
+      function normName(s) {
+        return String(s || '').replace(/\s+/g, '').toLowerCase();
+      }
+
+      function matchExistingFund(name) {
+        const n = normName(name);
+        if (!n || !vault) return null;
+        return vault.data.funds.find(function (f) {
+          const fn = normName(f.name);
+          return fn === n || fn.indexOf(n) !== -1 || n.indexOf(fn) !== -1;
+        }) || null;
+      }
+
+      function prepareOcrReview(parsed) {
+        const d = vault.data;
+        ocrReviewData = {
+          settledDate: parsed.settledDate || d.settledDate || getYesterdayMD(),
+          yuebao: parsed.yuebao !== null && parsed.yuebao !== undefined ? { apply: true, amount: parseNum(parsed.yuebao, d.yuebao) } : null,
+          bankBalance: parsed.bankBalance !== null && parsed.bankBalance !== undefined ? {
+            apply: true,
+            name: parsed.bankName || d.bankName || '储蓄卡',
+            amount: parseNum(parsed.bankBalance, d.bankBalance)
+          } : null,
+          funds: (Array.isArray(parsed.funds) ? parsed.funds : []).map(function (f) {
+            const matched = matchExistingFund(f.name);
+            return {
+              apply: true,
+              matchedId: matched ? matched.id : null,
+              oldAmount: matched ? round2(matched.amount) : null,
+              name: matched ? matched.name : String(f.name || '未命名基金'),
+              category: (f.category === 'bond' || f.category === 'mix' || f.category === 'eq') ? f.category : (matched ? matched.category : 'bond'),
+              amount: parseNum(f.amount, 0),
+              dailyPnl: parseNum(f.dailyPnl, 0)
+            };
+          })
+        };
+
+        document.getElementById('rv-settled-date').value = ocrReviewData.settledDate;
+        document.getElementById('ocr-alipay-check').value = '';
+        renderOcrReview();
+        document.getElementById('ocr-step-upload').style.display = 'none';
+        document.getElementById('ocr-step-review').style.display = 'flex';
+      }
+
+      function updateOcrVerifyTotal() {
+        const removeMissing = document.getElementById('ocr-opt-remove-missing').checked;
+        const map = {};
+        if (!removeMissing) {
+          vault.data.funds.forEach(function (f) { map[f.id] = round2(f.amount); });
+        }
+        ocrReviewData.funds.forEach(function (f, idx) {
+          if (!f.apply) return;
+          map[f.matchedId || ('new_' + idx)] = parseNum(f.amount, 0);
+        });
+        const total = Object.keys(map).reduce(function (acc, k) { return round2(acc + map[k]); }, 0);
+        document.getElementById('ocr-verify-fund-total').textContent = '¥' + fmtMoney(total);
+
+        // Compare against Alipay manual check input
+        const checkRaw = document.getElementById('ocr-alipay-check').value.trim();
+        const tag = document.getElementById('ocr-check-diff-tag');
+        if (!checkRaw) {
+          tag.textContent = '';
+          tag.className = 'num';
+        } else {
+          const expected = parseNum(checkRaw, 0);
+          const diff = round2(total - expected);
+          if (Math.abs(diff) < 0.01) {
+            tag.textContent = '✓ 完全一致';
+            tag.className = 'num c-dn';
+          } else {
+            tag.textContent = '差额 ' + fmtSignedMoney(diff);
+            tag.className = 'num c-up';
+          }
+        }
+      }
+
+      function renderOcrReview() {
+        const cashBox = document.getElementById('ocr-review-cash');
+        const fundsBox = document.getElementById('ocr-review-funds');
+        cashBox.innerHTML = '';
+        fundsBox.innerHTML = '';
+
+        const hasCash = ocrReviewData.yuebao || ocrReviewData.bankBalance;
+        cashBox.style.display = hasCash ? 'flex' : 'none';
+        if (hasCash) {
+          cashBox.innerHTML = '<span class="eyebrow">现金账户差异核对</span>';
+          if (ocrReviewData.yuebao) {
+            const diff = round2(ocrReviewData.yuebao.amount - vault.data.yuebao);
+            const div = document.createElement('div');
+            div.className = 'edit-item';
+            div.innerHTML =
+              '<label class="check-row"><input type="checkbox" id="rv-yb-chk" checked><strong>余额宝</strong><span class="num ' + toneClass(diff) + '" style="margin-left:auto;font-size:11.5px;">较原 ' + fmtSignedMoney(diff) + '</span></label>' +
+              '<input type="text" inputmode="decimal" class="input-ctrl num" id="rv-yb-amt" value="' + ocrReviewData.yuebao.amount.toFixed(2) + '">';
+            cashBox.appendChild(div);
+            div.querySelector('#rv-yb-chk').addEventListener('change', function (e) { ocrReviewData.yuebao.apply = e.target.checked; });
+            div.querySelector('#rv-yb-amt').addEventListener('input', function (e) { ocrReviewData.yuebao.amount = parseNum(e.target.value, 0); });
+          }
+          if (ocrReviewData.bankBalance) {
+            const diff = round2(ocrReviewData.bankBalance.amount - vault.data.bankBalance);
+            const div = document.createElement('div');
+            div.className = 'edit-item';
+            div.innerHTML =
+              '<label class="check-row"><input type="checkbox" id="rv-bk-chk" checked><strong>银行卡余额</strong><span class="num ' + toneClass(diff) + '" style="margin-left:auto;font-size:11.5px;">较原 ' + fmtSignedMoney(diff) + '</span></label>' +
+              '<div class="input-row-2">' +
+                '<input type="text" class="input-ctrl" id="rv-bk-name" value="' + escHtml(ocrReviewData.bankBalance.name) + '">' +
+                '<input type="text" inputmode="decimal" class="input-ctrl num" id="rv-bk-amt" value="' + ocrReviewData.bankBalance.amount.toFixed(2) + '">' +
+              '</div>';
+            cashBox.appendChild(div);
+            div.querySelector('#rv-bk-chk').addEventListener('change', function (e) { ocrReviewData.bankBalance.apply = e.target.checked; });
+            div.querySelector('#rv-bk-name').addEventListener('input', function (e) { ocrReviewData.bankBalance.name = e.target.value; });
+            div.querySelector('#rv-bk-amt').addEventListener('input', function (e) { ocrReviewData.bankBalance.amount = parseNum(e.target.value, 0); });
+          }
+        }
+
+        const hasFunds = ocrReviewData.funds.length > 0;
+        fundsBox.style.display = hasFunds ? 'flex' : 'none';
+        if (hasFunds) {
+          fundsBox.innerHTML = '<span class="eyebrow">识别基金差异核对（共 ' + ocrReviewData.funds.length + ' 只）</span>';
+          ocrReviewData.funds.forEach(function (f, idx) {
+            const div = document.createElement('div');
+            div.className = 'edit-item';
+            let badgeHtml = '<span class="badge badge-new">新增</span>';
+            if (f.matchedId) {
+              const dAmt = round2(f.amount - f.oldAmount);
+              badgeHtml = '<span class="badge badge-update num">更新 ' + fmtSignedMoney(dAmt) + '</span>';
+            }
+            div.innerHTML =
+              '<div class="edit-item-head">' +
+                '<label class="check-row" style="min-width:0;flex:1;"><input type="checkbox" data-rv-fchk="' + idx + '" checked><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;">' + escHtml(f.name) + '</span></label>' +
+                badgeHtml +
+              '</div>' +
+              '<div class="input-row-2">' +
+                '<input type="text" class="input-ctrl" data-rv-fname="' + idx + '" value="' + escHtml(f.name) + '">' +
+                '<select class="select-ctrl" data-rv-fcat="' + idx + '">' +
+                  '<option value="bond"' + (f.category === 'bond' ? ' selected' : '') + '>纯债</option>' +
+                  '<option value="mix"' + (f.category === 'mix' ? ' selected' : '') + '>混合</option>' +
+                  '<option value="eq"' + (f.category === 'eq' ? ' selected' : '') + '>权益</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="input-row-2">' +
+                '<div class="field-group"><label class="field-label">持仓金额</label><input type="text" inputmode="decimal" class="input-ctrl num" data-rv-famt="' + idx + '" value="' + f.amount.toFixed(2) + '"></div>' +
+                '<div class="field-group"><label class="field-label">最新盈亏</label><input type="text" inputmode="decimal" class="input-ctrl num" data-rv-fdaily="' + idx + '" value="' + f.dailyPnl.toFixed(2) + '"></div>' +
+              '</div>';
+            fundsBox.appendChild(div);
+          });
+
+          fundsBox.querySelectorAll('[data-rv-fchk]').forEach(function (el) {
+            el.addEventListener('change', function () {
+              ocrReviewData.funds[el.dataset.rvFchk].apply = el.checked;
+              updateOcrVerifyTotal();
+            });
+          });
+          fundsBox.querySelectorAll('[data-rv-fname]').forEach(function (el) {
+            el.addEventListener('input', function () { ocrReviewData.funds[el.dataset.rvFname].name = el.value; });
+          });
+          fundsBox.querySelectorAll('[data-rv-fcat]').forEach(function (el) {
+            el.addEventListener('change', function () { ocrReviewData.funds[el.dataset.rvFcat].category = el.value; });
+          });
+          fundsBox.querySelectorAll('[data-rv-famt]').forEach(function (el) {
+            el.addEventListener('input', function () {
+              ocrReviewData.funds[el.dataset.rvFamt].amount = parseNum(el.value, 0);
+              updateOcrVerifyTotal();
+            });
+          });
+          fundsBox.querySelectorAll('[data-rv-fdaily]').forEach(function (el) {
+            el.addEventListener('input', function () { ocrReviewData.funds[el.dataset.rvFdaily].dailyPnl = parseNum(el.value, 0); });
+          });
+        }
+
+        updateOcrVerifyTotal();
+      }
+
+      document.getElementById('ocr-opt-remove-missing').addEventListener('change', updateOcrVerifyTotal);
+      document.getElementById('ocr-alipay-check').addEventListener('input', updateOcrVerifyTotal);
+
+      document.getElementById('btn-ocr-run').addEventListener('click', async function () {
+        if (!ocrImages.length) { showToast('请先选择至少 1 张截图'); return; }
+        const btn = document.getElementById('btn-ocr-run');
+        btn.disabled = true;
+        btn.textContent = '识别中...';
+        try {
+          const parsed = await callVisionApi(ocrImages);
+          prepareOcrReview(parsed);
+        } catch (err) {
+          showToast(err.message || '识图失败，请检查 API 配置');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '开始识别';
+        }
+      });
+
+      // Fictional demo OCR
+      document.getElementById('btn-ocr-demo').addEventListener('click', function () {
+        prepareOcrReview({
+          settledDate: getYesterdayMD(),
+          yuebao: 50000.00,
+          bankName: '储蓄卡',
+          bankBalance: 3200.00,
+          funds: [
+            { name: '示例纯债A',     category: 'bond', amount: 120000.00, dailyPnl: 78.40  },
+            { name: '示例短债C',     category: 'bond', amount: 60000.00,  dailyPnl: 25.10  },
+            { name: '示例稳健混合C', category: 'mix',  amount: 40000.00,  dailyPnl: -52.30 },
+            { name: '示例黄金联接C', category: 'eq',   amount: 10000.00,  dailyPnl: 0.00   }
+          ]
+        });
+        showToast('已生成虚拟演示核对单');
+      });
+
+      document.getElementById('btn-ocr-back').addEventListener('click', function () {
+        document.getElementById('ocr-step-review').style.display = 'none';
+        document.getElementById('ocr-step-upload').style.display = 'flex';
+      });
+
+      document.getElementById('btn-ocr-apply').addEventListener('click', async function () {
+        if (!vault || !ocrReviewData) return;
+        const d = vault.data;
+
+        d.settledDate = document.getElementById('rv-settled-date').value.trim() || d.settledDate || getYesterdayMD();
+        if (ocrReviewData.yuebao && ocrReviewData.yuebao.apply) {
+          d.yuebao = parseNum(ocrReviewData.yuebao.amount, d.yuebao);
+        }
+        if (ocrReviewData.bankBalance && ocrReviewData.bankBalance.apply) {
+          d.bankName = ocrReviewData.bankBalance.name.trim() || d.bankName;
+          d.bankBalance = parseNum(ocrReviewData.bankBalance.amount, d.bankBalance);
+        }
+
+        const removeMissing = document.getElementById('ocr-opt-remove-missing').checked;
+        const keepIds = {};
+
+        ocrReviewData.funds.forEach(function (f) {
+          if (!f.apply) return;
+          if (f.matchedId) {
+            keepIds[f.matchedId] = true;
+            const target = d.funds.find(function (x) { return x.id === f.matchedId; });
+            if (target) {
+              target.name = f.name.trim() || target.name;
+              target.category = f.category;
+              target.amount = parseNum(f.amount, target.amount);
+              target.dailyPnl = parseNum(f.dailyPnl, target.dailyPnl);
+            }
+          } else {
+            const nid = genId('f');
+            keepIds[nid] = true;
+            d.funds.push({
+              id: nid,
+              name: f.name.trim() || '新基金',
+              category: f.category,
+              amount: parseNum(f.amount, 0),
+              dailyPnl: parseNum(f.dailyPnl, 0)
+            });
+          }
+        });
+
+        if (removeMissing) {
+          d.funds = d.funds.filter(function (f) { return !!keepIds[f.id]; });
+        }
+
+        d.updatedAt = getNowStamp();
+        ocrImages = [];
+        await persistVault();
+        renderAll();
+        closeModal('modal-ocr');
+        showToast('已写入并加密保存');
+      });
+
+      /* =========================================================
+         13. Settings, Backup/Restore & Demo Data
+         ========================================================= */
+      document.querySelectorAll('#theme-segmented .segmented-btn').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const mode = btn.dataset.themeVal;
+          applyTheme(mode);
+          if (vault) {
+            vault.prefs.theme = mode;
+            await persistVault();
+          }
+        });
+      });
+
+      function openSettingsModal() {
+        if (!vault) return;
+        document.getElementById('set-autolock').value = String(vault.prefs.autoLockSec !== undefined ? vault.prefs.autoLockSec : 60);
+        document.getElementById('chpw-box').style.display = 'none';
+        document.getElementById('paste-json-box').style.display = 'none';
+        document.getElementById('wipe-confirm-box').style.display = 'none';
+
+        const cfg = vault.apiConfig || {};
+        document.getElementById('api-provider').value = cfg.provider || 'qwen';
+        document.getElementById('api-endpoint').value = cfg.endpoint || '';
+        document.getElementById('api-model').value = cfg.model || '';
+        document.getElementById('api-key').value = cfg.apiKey || '';
+        openModal('modal-settings');
+      }
+
+      document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+
+      document.getElementById('set-autolock').addEventListener('change', async function (e) {
+        if (!vault) return;
+        vault.prefs.autoLockSec = Number(e.target.value);
+        await persistVault();
+        renderAll();
+        showToast('自动锁定设置已保存');
+      });
+
+      document.getElementById('btn-toggle-chpw').addEventListener('click', function () {
+        const box = document.getElementById('chpw-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+      });
+
+      document.getElementById('btn-chpw-save').addEventListener('click', async function () {
+        const oldPw = document.getElementById('chpw-old').value;
+        const newPw = document.getElementById('chpw-new').value;
+        const newPw2 = document.getElementById('chpw-new2').value;
+        if (oldPw !== sessionPw) { showToast('当前密码不正确'); return; }
+        if (newPw.length < 4) { showToast('新密码至少需要 4 位'); return; }
+        if (newPw !== newPw2) { showToast('两次新密码不一致'); return; }
+
+        sessionPw = newPw;
+        await persistVault();
+        document.getElementById('chpw-old').value = '';
+        document.getElementById('chpw-new').value = '';
+        document.getElementById('chpw-new2').value = '';
+        document.getElementById('chpw-box').style.display = 'none';
+        showToast('密码已更新并重新加密');
+      });
+
+      document.getElementById('api-provider').addEventListener('change', function (e) {
+        const p = API_PRESETS[e.target.value];
+        if (p) {
+          document.getElementById('api-endpoint').value = p.endpoint;
+          document.getElementById('api-model').value = p.model;
+        }
+      });
+
+      document.getElementById('btn-toggle-apikey').addEventListener('click', function () {
+        const inp = document.getElementById('api-key');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        this.textContent = show ? '隐藏' : '显示';
+      });
+
+      document.getElementById('btn-save-api').addEventListener('click', async function () {
+        if (!vault) return;
+        vault.apiConfig = {
+          provider: document.getElementById('api-provider').value,
+          endpoint: document.getElementById('api-endpoint').value.trim(),
+          model: document.getElementById('api-model').value.trim(),
+          apiKey: document.getElementById('api-key').value.trim()
+        };
+        await persistVault();
+        showToast('API 配置已加密保存');
+      });
+
+      function triggerDownload(content, filename) {
+        try {
+          const blob = new Blob([content], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (e) {}
+      }
+
+      document.getElementById('btn-export-enc').addEventListener('click', function () {
+        const raw = localStorage.getItem(VAULT_KEY);
+        if (!raw) { showToast('暂无可导出的加密数据'); return; }
+        triggerDownload(raw, 'asset_vault_encrypted_' + getTodayMD() + '.json');
+        copyToClipboard(raw);
+        showToast('已导出加密备份并复制到剪贴板');
+      });
+
+      document.getElementById('btn-export-plain').addEventListener('click', function () {
+        if (!vault) return;
+        const jsonStr = JSON.stringify(vault.data, null, 2);
+        triggerDownload(jsonStr, 'asset_backup_plain_' + getTodayMD() + '.json');
+        copyToClipboard(jsonStr);
+        showToast('已导出明文 JSON 并复制到剪贴板');
+      });
+
+      async function importBackupText(rawText) {
+        const parsed = JSON.parse(rawText);
+        if (parsed && parsed.alg && parsed.ct) {
+          // Encrypted backup: try decrypting with current sessionPw
+          const dec = await decryptVaultPayload(rawText, sessionPw);
+          if (!dec || !dec.data) throw new Error('加密备份解密失败（密码需与当前一致）');
+          vault = dec;
+        } else if (parsed && Array.isArray(parsed.funds)) {
+          // Plaintext backup
+          vault.data = {
+            updatedAt: parsed.updatedAt || getNowStamp(),
+            settledDate: parsed.settledDate || getYesterdayMD(),
+            yuebao: parseNum(parsed.yuebao, 0),
+            bankName: parsed.bankName || '储蓄卡',
+            bankBalance: parseNum(parsed.bankBalance, 0),
+            goal: parsed.goal || createEmptyVault().data.goal,
+            funds: parsed.funds.map(function (f) {
+              return {
+                id: f.id || genId('f'),
+                name: String(f.name || '基金'),
+                category: f.category || 'bond',
+                amount: parseNum(f.amount, 0),
+                dailyPnl: parseNum(f.dailyPnl, 0)
+              };
+            })
+          };
+        } else {
+          throw new Error('无效的备份格式');
+        }
+        await persistVault();
+        renderAll();
+        closeModal('modal-settings');
+        showToast('备份已恢复并加密保存');
+      }
+
+      document.getElementById('btn-import-file-trigger').addEventListener('click', function () {
+        document.getElementById('import-json-file').click();
+      });
+
+      document.getElementById('import-json-file').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function (ev) {
+          try {
+            await importBackupText(ev.target.result);
+          } catch (err) {
+            showToast(err.message || '备份文件格式不正确');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-toggle-paste-json').addEventListener('click', function () {
+        const box = document.getElementById('paste-json-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+      });
+
+      document.getElementById('btn-paste-json-apply').addEventListener('click', async function () {
+        const txt = document.getElementById('paste-json-input').value.trim();
+        if (!txt) { showToast('请先粘贴备份文本'); return; }
+        try {
+          await importBackupText(txt);
+          document.getElementById('paste-json-input').value = '';
+        } catch (err) {
+          showToast(err.message || '备份文本格式有误');
+        }
+      });
+
+      async function loadFictionalDemo() {
+        if (!vault) return;
+        vault.data = {
+          updatedAt: getNowStamp(),
+          settledDate: getYesterdayMD(),
+          yuebao: 50000.00,
+          bankName: '储蓄卡',
+          bankBalance: 3200.00,
+          goal: {
+            title: '元旦目标',
+            targetAmount: 300000.00,
+            flows: [
+              { id: genId('fl'), label: '预计收入', amount: 15000.00 },
+              { id: genId('fl'), label: '计划支出', amount: -2400.00 },
+              { id: genId('fl'), label: '日常预算', amount: -1800.00 }
+            ]
+          },
+          funds: [
+            { id: genId('f'), name: '示例纯债A',     category: 'bond', amount: 120000.00, dailyPnl: 78.40  },
+            { id: genId('f'), name: '示例短债C',     category: 'bond', amount: 60000.00,  dailyPnl: 25.10  },
+            { id: genId('f'), name: '示例稳健混合C', category: 'mix',  amount: 40000.00,  dailyPnl: -52.30 },
+            { id: genId('f'), name: '示例黄金联接C', category: 'eq',   amount: 10000.00,  dailyPnl: 0.00   }
+          ]
+        };
+        await persistVault();
+        renderAll();
+        closeModal('modal-settings');
+        showToast('已载入虚拟演示数据');
+      }
+
+      document.getElementById('btn-load-demo').addEventListener('click', loadFictionalDemo);
+      document.getElementById('guide-demo').addEventListener('click', loadFictionalDemo);
+
+      document.getElementById('btn-wipe-trigger').addEventListener('click', function () {
+        document.getElementById('wipe-confirm-box').style.display = 'flex';
+      });
+      document.getElementById('btn-wipe-cancel').addEventListener('click', function () {
+        document.getElementById('wipe-confirm-box').style.display = 'none';
+      });
+      document.getElementById('btn-wipe-confirm').addEventListener('click', function () {
+        localStorage.removeItem(VAULT_KEY);
+        lockNow(true);
+        showToast('已清空本地保险库');
+      });
+
+      /* =========================================================
+         14. Boot
+         ========================================================= */
+      const savedTheme = (function () {
+        try { return localStorage.getItem(THEME_KEY) || 'system'; } catch (e) { return 'system'; }
+      })();
+      applyTheme(savedTheme);
+      initLockScreen();
+    })();
+  </script>
+</body>
+</html>
