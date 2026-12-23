@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=1">
-  <link rel="icon" type="image/png" href="./icon.png?v=2">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>个人资产</title>
 
   <!-- iOS Standalone PWA Meta Tags -->
@@ -12,21 +10,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="个人资产">
   <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="meta-theme-color" content="#F4F2EE">
 
-  <!-- Inline Warm Editorial SVG Apple Touch Icon -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2333312E'/%3E%3Crect x='20' y='20' width='140' height='140' rx='26' fill='none' stroke='%238E7F70' stroke-width='2.5' stroke-opacity='0.55'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='78' font-weight='500' fill='%23F5F3EE'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+  <!-- App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2">
+  <link rel="icon" type="image/png" href="./icon.png?v=2">
 
   <!-- Inline Dynamic Web App Manifest -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22short_name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5F3EE%22%2C%22theme_color%22%3A%22%23F5F3EE%22%7D">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22short_name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4F2EE%22%2C%22theme_color%22%3A%22%23F4F2EE%22%7D">
 
   <style>
     /* =========================================================
        1. Warm Editorial Design Tokens (Light + Dark)
        ========================================================= */
     :root {
-      --bg-page: #F5F3EE;
+      --bg-page: #F4F2EE;
       --surface-bright: #FFFFFF;
       --surface-dim: #F2EFE9;
       --on-surface: #2B2926;
@@ -34,6 +32,8 @@
       --accent-charcoal: #33312E;
       --accent-taupe: #8E7F70;
       --accent-stone: #C8C3B9;
+      --accent-gold: #B88A3B;
+      --accent-gold-grad: linear-gradient(90deg, #CCA152, #A67B2E);
       --border-soft: rgba(130, 124, 112, 0.18);
       --border-hairline: rgba(130, 124, 112, 0.14);
       --c-up: #CF3030;
@@ -44,6 +44,87 @@
       --c-flat-soft: rgba(142, 127, 112, 0.12);
       --seg-shadow: 0 1px 3px rgba(43, 41, 38, 0.08);
       --modal-backdrop: rgba(20, 20, 19, 0.45);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #181715;
+        --surface-bright: #21201D;
+        --surface-dim: #2A2825;
+        --on-surface: #EBE7DF;
+        --on-surface-variant: #9E988E;
+        --accent-charcoal: #DDD8CE;
+        --accent-taupe: #9C8E7E;
+        --accent-stone: #5E5B55;
+        --accent-gold: #DFB768;
+        --accent-gold-grad: linear-gradient(90deg, #E5C27A, #CFA352);
+        --border-soft: rgba(210, 200, 185, 0.14);
+        --border-hairline: rgba(210, 200, 185, 0.10);
+        --c-up: #F25555;
+        --c-dn: #28C27A;
+        --c-flat: #9C8E7E;
+        --c-up-soft: rgba(242, 85, 85, 0.15);
+        --c-dn-soft: rgba(40, 194, 122, 0.15);
+        --c-flat-soft: rgba(156, 142, 126, 0.16);
+        --seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        --modal-backdrop: rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #181715;
+      --surface-bright: #21201D;
+      --surface-dim: #2A2825;
+      --on-surface: #EBE7DF;
+      --on-surface-variant: #9E988E;
+      --accent-charcoal: #DDD8CE;
+      --accent-taupe: #9C8E7E;
+      --accent-stone: #5E5B55;
+      --accent-gold: #DFB768;
+      --accent-gold-grad: linear-gradient(90deg, #E5C27A, #CFA352);
+      --border-soft: rgba(210, 200, 185, 0.14);
+      --border-hairline: rgba(210, 200, 185, 0.10);
+      --c-up: #F25555;
+      --c-dn: #28C27A;
+      --c-flat: #9C8E7E;
+      --c-up-soft: rgba(242, 85, 85, 0.15);
+      --c-dn-soft: rgba(40, 194, 122, 0.15);
+      --c-flat-soft: rgba(156, 142, 126, 0.16);
+      --seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      padding: calc(10px + env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    /* Fixed Solid Top Safe-Area Shield (Prevents iOS Status Bar Gray Band) */
+    .safe-top-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top);
+      background-color: var(--bg-page);
+      z-index: 950;
+      pointer-events: none;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -133,7 +214,7 @@
     .is-hidden { display: none !important; }
 
     /* =========================================================
-       2. Privacy Vault Lock / Setup Screen
+       2. Ultra-Minimalist Lock / Setup Screen
        ========================================================= */
     .lock-screen {
       position: fixed;
@@ -144,61 +225,95 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
       overflow-y: auto;
     }
 
     .lock-card {
       width: 100%;
-      max-width: 372px;
+      max-width: 340px;
       background-color: var(--surface-bright);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 24px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .lock-brand {
+      border-radius: 18px;
+      padding: 30px 22px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      text-align: center;
+      gap: 20px;
     }
 
-    .lock-emblem {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background-color: var(--accent-charcoal);
-      color: var(--surface-bright);
+    .lock-icon-wrap {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(43, 41, 38, 0.08);
+      background-color: #F7F4EC;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 23px;
-      font-weight: 500;
+      flex-shrink: 0;
     }
 
-    .lock-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--on-surface);
+    .lock-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .lock-sub {
-      margin: 0;
-      font-size: 12px;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
+    .lock-icon-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .lock-form {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .pw-inside-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .pw-inside-wrap .input-ctrl {
+      padding-right: 42px;
+      min-height: 44px;
+      font-size: 15px;
+    }
+
+    .pw-eye-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pw-eye-btn:active {
+      color: var(--on-surface);
+    }
+
+    .pw-eye-btn svg {
+      width: 18px;
+      height: 18px;
     }
 
     .lock-err {
@@ -206,24 +321,16 @@
       color: var(--c-up);
       min-height: 16px;
       text-align: center;
+      margin-top: -4px;
     }
 
     .lock-footer {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .crypto-badge {
-      font-size: 11px;
-      color: var(--on-surface-variant);
-      background-color: var(--surface-dim);
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-align: center;
+      padding-top: 2px;
     }
 
     .text-link {
@@ -234,8 +341,11 @@
       font-size: 12px;
       padding: 4px 8px;
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration: none;
+    }
+
+    .text-link:active {
+      color: var(--on-surface);
     }
 
     @keyframes shake {
@@ -289,7 +399,43 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-bright);
+      color: var(--on-surface);
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .tool-btn:active {
+      background-color: var(--surface-dim);
+      transform: scale(0.96);
+    }
+
+    .tool-btn.icon-only {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .tool-btn svg {
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
@@ -413,37 +559,27 @@
     .stamp-group {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .stamp {
-      font-size: 11.5px;
-      color: var(--on-surface-variant);
-      background-color: var(--surface-dim);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Dual Time Anchor Bar (Editorial Micro-Split) */
+    /* Dual Time Anchor Bar (Editorial Micro-Split, Strictly Midline-Aligned) */
     .time-anchor-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       background-color: var(--surface-dim);
       border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1;
       color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums lining-nums;
     }
 
     .ta-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       white-space: nowrap;
+      line-height: 1;
       min-width: 0;
     }
 
@@ -457,9 +593,19 @@
     .ta-dot-settled { background-color: var(--accent-charcoal); }
     .ta-dot-live { background-color: var(--accent-taupe); }
 
+    .ta-label {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+
     .ta-val {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
       color: var(--on-surface);
       font-weight: 500;
+      font-variant-numeric: tabular-nums lining-nums;
     }
 
     .ta-sep {
@@ -693,6 +839,48 @@
       font-weight: 500;
       color: var(--on-surface);
       line-height: 1;
+      transition: color 0.25s ease;
+    }
+
+    .goal-pct.is-achieved {
+      color: var(--accent-gold);
+    }
+
+    .goal-gap {
+      text-align: right;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .goal-gap strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .goal-gap strong.is-achieved {
+      color: var(--accent-gold);
+    }
+
+    .goal-rail {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--surface-dim);
+      overflow: hidden;
+    }
+
+    .goal-bar {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--accent-charcoal);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .goal-bar.is-achieved {
+      background: var(--accent-gold-grad);
     }
 
     .goal-gap {
@@ -924,12 +1112,65 @@
 
     .f-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) auto auto auto;
+      grid-template-columns: minmax(0, 1fr) 64px 72px 62px;
+      column-gap: 6px;
       align-items: center;
-      gap: 7px;
-      padding: 8.5px 3px;
+      padding: 8.5px 2px;
       border-top: 1px solid var(--border-hairline);
       font-size: 12.5px;
+    }
+
+    .f-row.clickable {
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .f-row.clickable:active {
+      background-color: var(--surface-dim);
+    }
+
+    .f-head {
+      border-top: none;
+      padding: 0 2px 4px;
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .f-name {
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .f-hold {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .f-amt {
+      font-weight: 500;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .f-pct {
+      font-size: 11.5px;
+      font-weight: 500;
+      width: 62px;
+      padding: 2px 0;
+      border-radius: 6px;
+      background-color: var(--surface-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums lining-nums;
     }
 
     .f-row.clickable {
@@ -1016,7 +1257,10 @@
        ========================================================= */
     .modal-overlay {
       position: fixed;
-      inset: 0;
+      top: env(safe-area-inset-top);
+      right: 0;
+      bottom: 0;
+      left: 0;
       background-color: var(--modal-backdrop);
       z-index: 150;
       display: flex;
@@ -1387,52 +1631,58 @@
   </style>
 </head>
 <body>
+  <!-- Solid Top Safe-Area Shield for iOS Status Bar -->
+  <div class="safe-top-shield" aria-hidden="true"></div>
+
   <!-- =========================================================
        LOCK / CREATE PRIVACY VAULT SCREEN
        ========================================================= -->
   <div class="lock-screen" id="lock-screen">
     <div class="lock-card" id="lock-card">
-      <div class="lock-brand">
-        <div class="lock-emblem serif-num">¥</div>
-        <h1 class="lock-title" id="lock-title">创建隐私保险库</h1>
-        <p class="lock-sub" id="lock-sub">源码不含任何个人数据，您的资产与 API Key 均经 AES-256-GCM 加密仅存本机。</p>
+      <div class="lock-icon-wrap" id="lock-icon-wrap">
+        <img id="lock-app-icon" src="./icon.png?v=2" alt="个人资产">
+        <svg id="lock-fallback-svg" class="is-hidden" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="120" height="120" fill="#F7F4EC"/>
+          <rect x="24" y="26" width="72" height="66" rx="11" fill="#FBF9F4" stroke="#33312E" stroke-width="3.2"/>
+          <rect x="33" y="35" width="54" height="48" rx="6" fill="#F4EEDB" stroke="#33312E" stroke-width="2.2"/>
+          <path d="M51 47L60 58L69 47M60 58V73M52 62H68M52 67H68" stroke="#33312E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="77" cy="59" r="5" fill="#FBF9F4" stroke="#33312E" stroke-width="2.2"/>
+          <rect x="31" y="92" width="12" height="5" rx="2.5" fill="#33312E"/>
+          <rect x="77" y="92" width="12" height="5" rx="2.5" fill="#33312E"/>
+        </svg>
       </div>
 
       <!-- First-Time Setup Form -->
       <form class="lock-form is-hidden" id="form-setup" autocomplete="on">
         <input type="text" name="username" value="personal-asset-vault" autocomplete="username" style="display:none;" aria-hidden="true">
-        <div class="field-group">
-          <label class="field-label" for="setup-pw">设置解锁密码（至少 4 位）</label>
-          <div class="pw-wrap">
-            <input type="password" id="setup-pw" class="input-ctrl" autocomplete="new-password" placeholder="输入新密码" required>
-            <button type="button" class="btn-secondary" id="btn-toggle-setup-pw" style="min-height:38px;padding:0 10px;">显示</button>
-          </div>
+        <div class="pw-inside-wrap">
+          <input type="password" id="setup-pw" class="input-ctrl" autocomplete="new-password" placeholder="设置解锁密码（至少 4 位）" required>
+          <button type="button" class="pw-eye-btn" id="btn-toggle-setup-pw" aria-label="显示或隐藏密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
         </div>
-        <div class="field-group">
-          <label class="field-label" for="setup-pw2">确认解锁密码</label>
-          <input type="password" id="setup-pw2" class="input-ctrl" autocomplete="new-password" placeholder="再次输入密码" required>
+        <div class="pw-inside-wrap">
+          <input type="password" id="setup-pw2" class="input-ctrl" autocomplete="new-password" placeholder="确认解锁密码" required>
         </div>
         <div class="lock-err" id="setup-err"></div>
-        <button type="submit" class="btn-primary" id="btn-setup-submit">加密创建本地保险库</button>
+        <button type="submit" class="btn-primary" id="btn-setup-submit">创建并进入</button>
       </form>
 
       <!-- Return Visit Unlock Form -->
       <form class="lock-form is-hidden" id="form-unlock" autocomplete="on">
         <input type="text" name="username" value="personal-asset-vault" autocomplete="username" style="display:none;" aria-hidden="true">
-        <div class="field-group">
-          <label class="field-label" for="unlock-pw">输入解锁密码（支持 Face ID / 密码自动填充）</label>
-          <div class="pw-wrap">
-            <input type="password" id="unlock-pw" class="input-ctrl" autocomplete="current-password" placeholder="输入密码解锁" required>
-            <button type="button" class="btn-secondary" id="btn-toggle-unlock-pw" style="min-height:38px;padding:0 10px;">显示</button>
-          </div>
+        <div class="pw-inside-wrap">
+          <input type="password" id="unlock-pw" class="input-ctrl" autocomplete="current-password" placeholder="输入解锁密码" required>
+          <button type="button" class="pw-eye-btn" id="btn-toggle-unlock-pw" aria-label="显示或隐藏密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
         </div>
         <div class="lock-err" id="unlock-err"></div>
         <button type="submit" class="btn-primary" id="btn-unlock-submit">解锁进入</button>
       </form>
 
       <div class="lock-footer">
-        <span class="crypto-badge" id="crypto-status-badge">AES-256-GCM 硬件级加密就绪</span>
-        <button type="button" class="text-link is-hidden" id="btn-forgot-trigger">忘记密码 / 清空重置</button>
+        <button type="button" class="text-link is-hidden" id="btn-forgot-trigger">忘记密码 · 清空重置</button>
         <div class="confirm-box" id="forgot-confirm-box" style="width:100%;">
           <span>清空重置将永久删除本机所有已加密的资产记录与 API Key，且无法找回。确认继续？</span>
           <div style="display:flex;gap:8px;">
@@ -1448,30 +1698,23 @@
        MAIN APP SHELL (Hidden Until Unlocked)
        ========================================================= -->
   <div class="widget-container is-hidden" id="app-shell">
-    <!-- Top Control Bar -->
+    <!-- Top Control Bar (4 Equal Icon-Only Buttons) -->
     <header class="topbar">
       <div class="topbar-left">
         <h1 class="app-title">个人资产</h1>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="tool-btn" id="btn-open-ocr" aria-label="截图识图" title="截图识图">
+        <button type="button" class="tool-btn icon-only" id="btn-open-ocr" aria-label="截图识图" title="识图">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span>识图</span>
         </button>
         <button type="button" class="tool-btn icon-only" id="btn-open-edit" aria-label="手动编辑" title="编辑">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </button>
-        <button type="button" class="tool-btn icon-only" id="btn-toggle-mask" aria-label="隐私掩码" title="掩码">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <button type="button" class="tool-btn icon-only" id="btn-quick-theme" aria-label="切换主题" title="主题">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button type="button" class="tool-btn icon-only" id="btn-open-settings" aria-label="设置" title="设置">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-        <button type="button" class="tool-btn icon-only" id="btn-instant-lock" aria-label="立即锁定" title="锁定">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </button>
       </div>
     </header>
@@ -1493,22 +1736,21 @@
           <span class="eyebrow">金融资产总计</span>
           <div class="stamp-group">
             <span class="stamp num" id="ov-stamp">--</span>
-            <span class="stamp" id="ov-lock-tag">1分钟锁</span>
           </div>
         </div>
 
         <!-- Dual Time Anchor Strip (Settled NAV Date vs Current Date) -->
-        <div class="time-anchor-bar num" id="dual-time-anchor">
+        <div class="time-anchor-bar" id="dual-time-anchor">
           <span class="ta-item">
             <span class="ta-dot ta-dot-settled" aria-hidden="true"></span>
-            <span>净值账期</span>
-            <span class="ta-val" id="ta-settled">-- 已结</span>
+            <span class="ta-label">净值截止</span>
+            <span class="ta-val" id="ta-settled">--</span>
           </span>
           <span class="ta-sep" aria-hidden="true"></span>
           <span class="ta-item">
             <span class="ta-dot ta-dot-live" aria-hidden="true"></span>
-            <span>当前</span>
-            <span class="ta-val" id="ta-today">-- 进行中</span>
+            <span class="ta-label">当前</span>
+            <span class="ta-val" id="ta-today">--</span>
           </span>
         </div>
 
@@ -1657,9 +1899,9 @@
       <div class="card card-compact" style="gap:8px;">
         <div class="f-row f-head" id="funds-header-row">
           <span>基金名称</span>
-          <span style="text-align:right;">约持仓</span>
-          <span style="text-align:right;min-width:54px;">最新盈亏</span>
-          <span style="text-align:right;min-width:54px;">涨跌幅</span>
+          <span style="text-align:right;">持仓金额</span>
+          <span style="text-align:right;">最新盈亏</span>
+          <span style="text-align:center;">涨跌幅</span>
         </div>
         <div id="funds-root" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
@@ -1987,7 +2229,7 @@
       const API_PRESETS = {
         qwen: {
           endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
-          model: 'qwen-vl-max'
+          model: 'qwen3.8-flash'
         },
         zhipu: {
           endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
@@ -2023,6 +2265,13 @@
         const d = new Date(Date.now() - 86400000);
         const pad = function (x) { return String(x).padStart(2, '0'); };
         return pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function formatMDChinese(mdStr) {
+        const s = String(mdStr || '').trim();
+        const m = s.match(/(\d{1,2})\s*[-/月.]\s*(\d{1,2})/);
+        if (m) return parseInt(m[1], 10) + '月' + parseInt(m[2], 10) + '日';
+        return s || '--';
       }
 
       function createEmptyVault() {
@@ -2227,11 +2476,27 @@
          ========================================================= */
       let vault = null;
       let sessionPw = null;
-      let isMasked = false;
       let activeTab = 'overview';
       let activeFundCat = 'all';
       let simRate = 0;
       let hiddenSince = null;
+
+      // Lock Screen Icon Fallback Chain: ./icon.png?v=2 -> ./icon.jpg?v=2 -> inline SVG
+      (function setupLockIconFallback() {
+        const img = document.getElementById('lock-app-icon');
+        const svg = document.getElementById('lock-fallback-svg');
+        if (!img || !svg) return;
+        let triedJpg = false;
+        img.addEventListener('error', function () {
+          if (!triedJpg) {
+            triedJpg = true;
+            img.src = './icon.jpg?v=2';
+          } else {
+            img.classList.add('is-hidden');
+            svg.classList.remove('is-hidden');
+          }
+        });
+      })();
 
       async function persistVault() {
         if (!vault || !sessionPw) return;
@@ -2247,11 +2512,6 @@
          5. Lock Screen & Auto-Lock
          ========================================================= */
       function initLockScreen() {
-        const badge = document.getElementById('crypto-status-badge');
-        badge.textContent = hasWebCrypto
-          ? 'AES-256-GCM 硬件级加密就绪'
-          : '非 HTTPS 预览环境（本地降级保护）';
-
         const hasExisting = !!localStorage.getItem(VAULT_KEY);
         document.getElementById('lock-screen').classList.remove('is-hidden');
         document.getElementById('app-shell').classList.add('is-hidden');
@@ -2260,14 +2520,12 @@
         document.getElementById('unlock-err').textContent = '';
 
         if (hasExisting) {
-          document.getElementById('lock-title').textContent = '解锁隐私保险库';
           document.getElementById('form-setup').classList.add('is-hidden');
           document.getElementById('form-unlock').classList.remove('is-hidden');
           document.getElementById('btn-forgot-trigger').classList.remove('is-hidden');
           document.getElementById('unlock-pw').value = '';
           setTimeout(function () { document.getElementById('unlock-pw').focus(); }, 100);
         } else {
-          document.getElementById('lock-title').textContent = '创建隐私保险库';
           document.getElementById('form-setup').classList.remove('is-hidden');
           document.getElementById('form-unlock').classList.add('is-hidden');
           document.getElementById('btn-forgot-trigger').classList.add('is-hidden');
@@ -2375,19 +2633,23 @@
       });
 
       document.getElementById('btn-toggle-setup-pw').addEventListener('click', function () {
+      const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+      document.getElementById('btn-toggle-setup-pw').addEventListener('click', function () {
         const i1 = document.getElementById('setup-pw');
         const i2 = document.getElementById('setup-pw2');
         const show = i1.type === 'password';
         i1.type = show ? 'text' : 'password';
         i2.type = show ? 'text' : 'password';
-        this.textContent = show ? '隐藏' : '显示';
+        this.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
       });
 
       document.getElementById('btn-toggle-unlock-pw').addEventListener('click', function () {
         const inp = document.getElementById('unlock-pw');
         const show = inp.type === 'password';
         inp.type = show ? 'text' : 'password';
-        this.textContent = show ? '隐藏' : '显示';
+        this.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
       });
 
       document.getElementById('btn-forgot-trigger').addEventListener('click', function () {
@@ -2400,10 +2662,6 @@
         localStorage.removeItem(VAULT_KEY);
         initLockScreen();
         showToast('已清空本地加密数据');
-      });
-
-      document.getElementById('btn-instant-lock').addEventListener('click', function () {
-        lockNow(false);
       });
 
       document.addEventListener('visibilitychange', function () {
@@ -2421,8 +2679,17 @@
       });
 
       /* =========================================================
-         6. Theme & Privacy Mask Controls
+         6. Theme & Status Bar Sync Controls
          ========================================================= */
+      function syncThemeColorMeta() {
+        const root = document.documentElement;
+        const explicit = root.getAttribute('data-theme');
+        const isDark = explicit === 'dark' || (explicit !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const bgHex = isDark ? '#181715' : '#F4F2EE';
+        const meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', bgHex);
+      }
+
       function applyTheme(mode) {
         const root = document.documentElement;
         if (mode === 'light') root.setAttribute('data-theme', 'light');
@@ -2432,6 +2699,11 @@
         document.querySelectorAll('#theme-segmented .segmented-btn').forEach(function (b) {
           b.classList.toggle('is-active', b.dataset.themeVal === mode);
         });
+        syncThemeColorMeta();
+      }
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColorMeta);
       }
 
       document.getElementById('btn-quick-theme').addEventListener('click', async function () {
@@ -2449,16 +2721,6 @@
           vault.prefs.theme = next;
           await persistVault();
         }
-      });
-
-      function mVal(str) {
-        return isMasked ? '****' : str;
-      }
-
-      document.getElementById('btn-toggle-mask').addEventListener('click', function () {
-        isMasked = !isMasked;
-        this.classList.toggle('is-active-tool', isMasked);
-        renderAll();
       });
 
       /* =========================================================
@@ -2525,12 +2787,6 @@
       /* =========================================================
          8. Render All 3 Tabs
          ========================================================= */
-      function autoLockLabel(sec) {
-        if (sec < 0) return '不自动锁';
-        if (sec >= 60) return Math.round(sec / 60) + '分钟锁';
-        return sec + '秒锁';
-      }
-
       function renderAll() {
         if (!vault) return;
         const d = vault.data;
@@ -2541,9 +2797,8 @@
         const settled = d.settledDate || getYesterdayMD();
         document.getElementById('ov-stamp').textContent = stamp;
         document.getElementById('goal-stamp').textContent = stamp;
-        document.getElementById('ov-lock-tag').textContent = autoLockLabel(vault.prefs ? vault.prefs.autoLockSec : 60);
-        document.getElementById('ta-settled').textContent = settled + ' 已结';
-        document.getElementById('ta-today').textContent = getTodayMD() + ' 进行中';
+        document.getElementById('ta-settled').textContent = formatMDChinese(settled);
+        document.getElementById('ta-today').textContent = formatMDChinese(getTodayMD());
 
         const goalTitle = (d.goal && d.goal.title) ? d.goal.title : '元旦目标';
         document.getElementById('nav-goal-label').textContent = goalTitle;
@@ -2553,18 +2808,13 @@
         document.getElementById('ov-empty-guide').classList.toggle('is-hidden', !isEmpty);
 
         /* --- TAB 1: OVERVIEW --- */
-        if (isMasked) {
-          document.getElementById('ov-total-int').textContent = '****';
-          document.getElementById('ov-total-dec').textContent = '';
-        } else {
-          const parts = fmtMoney(m.totalAsset).split('.');
-          document.getElementById('ov-total-int').textContent = parts[0];
-          document.getElementById('ov-total-dec').textContent = '.' + parts[1];
-        }
+        const parts = fmtMoney(m.totalAsset).split('.');
+        document.getElementById('ov-total-int').textContent = parts[0];
+        document.getElementById('ov-total-dec').textContent = '.' + parts[1];
 
         const dailyAmtEl = document.getElementById('ov-daily-amt');
         const dailyPctEl = document.getElementById('ov-daily-pct');
-        dailyAmtEl.textContent = mVal(fmtSignedMoney(m.fundDaily));
+        dailyAmtEl.textContent = fmtSignedMoney(m.fundDaily);
         dailyAmtEl.className = 'stat-v num ' + toneClass(m.fundDaily);
         dailyPctEl.textContent = (m.fundDailyPct > 0 ? '+' : '') + m.fundDailyPct.toFixed(2) + '%';
         dailyPctEl.className = 'stat-sub num ' + toneClass(m.fundDaily);
@@ -2573,7 +2823,7 @@
         document.getElementById('ov-counts').textContent = countText;
         document.getElementById('ov-pnl-badge').textContent = countText;
 
-        document.getElementById('ov-cash-total').textContent = mVal(fmtMoney(m.cashTotal));
+        document.getElementById('ov-cash-total').textContent = fmtMoney(m.cashTotal);
         document.getElementById('ov-cash-ratio').textContent = '占比 ' + m.cashRatio.toFixed(2) + '%';
 
         // 3-Color Warm Gray Allocation Bar (Charcoal=Funds, Taupe=Yu'ebao, Stone=Bank)
@@ -2581,7 +2831,7 @@
         const yuebaoPct = m.totalAsset > 0 ? (m.yuebao / m.totalAsset) * 100 : 0;
         const bankPct = m.totalAsset > 0 ? (m.bankBalance / m.totalAsset) * 100 : 0;
 
-        document.getElementById('ov-alloc-summary').textContent = '2项 · ' + mVal(fmtWan(m.totalAsset));
+        document.getElementById('ov-alloc-summary').textContent = '2项 · ' + fmtWan(m.totalAsset);
         document.getElementById('ov-alloc-bar').innerHTML =
           '<div class="seg-1" style="width:' + fundPct.toFixed(2) + '%;"></div>' +
           '<div class="seg-2" style="width:' + yuebaoPct.toFixed(2) + '%;"></div>' +
@@ -2590,16 +2840,16 @@
         document.getElementById('ov-alloc-rows').innerHTML =
           '<div class="a-row">' +
             '<span class="a-left"><span class="swatch" style="background-color:var(--accent-charcoal);"></span>支付宝基金</span>' +
-            '<span class="a-right num"><span class="a-pct">' + fundPct.toFixed(2) + '%</span><span class="a-amt">' + mVal(fmtMoney(m.fundTotal)) + '</span></span>' +
+            '<span class="a-right num"><span class="a-pct">' + fundPct.toFixed(2) + '%</span><span class="a-amt">' + fmtMoney(m.fundTotal) + '</span></span>' +
           '</div>' +
           '<div class="a-row">' +
             '<span class="a-left"><span class="swatch" style="background-color:var(--accent-taupe);"></span>可用资金</span>' +
-            '<span class="a-right num"><span class="a-pct">' + m.cashRatio.toFixed(2) + '%</span><span class="a-amt">' + mVal(fmtMoney(m.cashTotal)) + '</span></span>' +
+            '<span class="a-right num"><span class="a-pct">' + m.cashRatio.toFixed(2) + '%</span><span class="a-amt">' + fmtMoney(m.cashTotal) + '</span></span>' +
           '</div>';
 
         document.getElementById('ov-cash-strip').innerHTML =
-          '<span>余额宝 <strong>' + mVal(fmtMoney(m.yuebao)) + '</strong></span>' +
-          '<span>' + escHtml(d.bankName || '储蓄卡') + ' <strong>' + mVal(fmtMoney(m.bankBalance)) + '</strong></span>';
+          '<span>余额宝 <strong>' + fmtMoney(m.yuebao) + '</strong></span>' +
+          '<span>' + escHtml(d.bankName || '储蓄卡') + ' <strong>' + fmtMoney(m.bankBalance) + '</strong></span>';
 
         // Daily P&L Distribution
         const cats = ['bond', 'mix', 'eq'];
@@ -2615,17 +2865,23 @@
           const st = m.catStats[c];
           return '<div class="attr-pill">' +
             '<div class="ap-top"><span>' + st.label + '</span><span class="num">' + st.count + '只</span></div>' +
-            '<span class="ap-v num ' + toneClass(st.sum) + '">' + mVal(fmtSignedMoney(st.sum)) + '</span>' +
+            '<span class="ap-v num ' + toneClass(st.sum) + '">' + fmtSignedMoney(st.sum) + '</span>' +
           '</div>';
         }).join('');
 
-        /* --- TAB 2: GOAL --- */
+        /* --- TAB 2: GOAL (Achieved >= 100% Lights Up Champagne Gold) --- */
+        const isAchieved = m.targetAmount > 0 && m.goalPct >= 100;
         const targetLabel = m.targetAmount > 0
-          ? goalTitle + ' · ' + mVal(fmtWan(m.targetAmount))
+          ? goalTitle + ' · ' + fmtWan(m.targetAmount)
           : goalTitle;
         document.getElementById('goal-card-title').textContent = targetLabel;
-        document.getElementById('goal-pct').textContent = m.goalPct.toFixed(2) + '%';
-        document.getElementById('goal-bar').style.width = Math.max(0, Math.min(100, m.goalPct)).toFixed(2) + '%';
+
+        const goalPctEl = document.getElementById('goal-pct');
+        const goalBarEl = document.getElementById('goal-bar');
+        goalPctEl.textContent = m.goalPct.toFixed(2) + '%';
+        goalPctEl.classList.toggle('is-achieved', isAchieved);
+        goalBarEl.style.width = Math.max(0, Math.min(100, m.goalPct)).toFixed(2) + '%';
+        goalBarEl.classList.toggle('is-achieved', isAchieved);
 
         const gapLabel = document.getElementById('goal-gap-label');
         const gapAmt = document.getElementById('goal-gap-amt');
@@ -2635,12 +2891,12 @@
           gapAmt.className = 'num';
         } else if (m.goalGap > 0) {
           gapLabel.textContent = '暂差';
-          gapAmt.textContent = mVal(fmtMoney(m.goalGap));
+          gapAmt.textContent = fmtMoney(m.goalGap);
           gapAmt.className = 'num';
         } else {
-          gapLabel.textContent = '已超目标';
-          gapAmt.textContent = mVal('+' + fmtMoney(Math.abs(m.goalGap)));
-          gapAmt.className = 'num c-up';
+          gapLabel.textContent = '已超额';
+          gapAmt.textContent = '+¥' + fmtMoney(Math.abs(m.goalGap));
+          gapAmt.className = 'num is-achieved';
         }
 
         // Dynamic Cashflow List
@@ -2650,10 +2906,10 @@
         } else {
           m.flows.forEach(function (fl) {
             const val = parseNum(fl.amount, 0);
-            flowHtml += '<div class="flow-row"><span class="flow-k">' + escHtml(fl.label || '未命名') + '</span><span class="flow-v ' + toneClass(val) + '">' + mVal(fmtSignedMoney(val)) + '</span></div>';
+            flowHtml += '<div class="flow-row"><span class="flow-k">' + escHtml(fl.label || '未命名') + '</span><span class="flow-v ' + toneClass(val) + '">' + fmtSignedMoney(val) + '</span></div>';
           });
         }
-        flowHtml += '<div class="flow-row total"><span class="flow-k">净现金流合计</span><span class="flow-v ' + toneClass(m.netCashflow) + '">' + mVal(fmtSignedMoney(m.netCashflow)) + '</span></div>';
+        flowHtml += '<div class="flow-row total"><span class="flow-k">净现金流合计</span><span class="flow-v ' + toneClass(m.netCashflow) + '">' + fmtSignedMoney(m.netCashflow) + '</span></div>';
         document.getElementById('goal-flow-list').innerHTML = flowHtml;
 
         // Simulator Critical Buffer
@@ -2712,14 +2968,14 @@
           head.className = 'grp-head';
           head.innerHTML =
             '<span class="grp-title">' + co.title + ' · ' + list.length + '只</span>' +
-            '<span class="grp-sum num ' + toneClass(grpSum) + '">' + mVal(fmtSignedMoney(grpSum)) + '</span>';
+            '<span class="grp-sum num ' + toneClass(grpSum) + '">' + fmtSignedMoney(grpSum) + '</span>';
           block.appendChild(head);
 
           list.forEach(function (f) {
             const amt = round2(f.amount);
             const pnl = round2(f.dailyPnl);
             const prev = round2(amt - pnl);
-            let pctText = '0.00% 平';
+            let pctText = '0.00%';
             if (pnl !== 0 && prev > 0) {
               const p = (pnl / prev) * 100;
               pctText = (p > 0 ? '+' : '') + p.toFixed(2) + '%';
@@ -2728,8 +2984,8 @@
             row.className = 'f-row clickable';
             row.innerHTML =
               '<span class="f-name">' + escHtml(f.name) + '</span>' +
-              '<span class="f-hold num">' + mVal(fmtWan(amt)) + '</span>' +
-              '<span class="f-amt num ' + toneClass(pnl) + '">' + mVal(fmtSignedMoney(pnl)) + '</span>' +
+              '<span class="f-hold num">' + fmtWan(amt) + '</span>' +
+              '<span class="f-amt num ' + toneClass(pnl) + '">' + fmtSignedMoney(pnl) + '</span>' +
               '<span class="f-pct num ' + toneClass(pnl) + '">' + pctText + '</span>';
             row.addEventListener('click', function () {
               openQuickFundModal(f.id);
@@ -2756,7 +3012,7 @@
         document.getElementById('rate-val').textContent = (simRate > 0 ? '+' : '') + simRate.toFixed(2) + '%';
 
         const endAsset = round2(m.totalAsset + m.netCashflow + m.fundTotal * (simRate / 100));
-        document.getElementById('sim-end').textContent = mVal(fmtMoney(endAsset));
+        document.getElementById('sim-end').textContent = fmtMoney(endAsset);
 
         const diffEl = document.getElementById('sim-diff');
         const tagEl = document.getElementById('sim-tag');
@@ -2766,7 +3022,7 @@
           tagEl.textContent = '目标未设';
         } else {
           const diff = round2(endAsset - m.targetAmount);
-          diffEl.textContent = mVal(fmtSignedMoney(diff));
+          diffEl.textContent = fmtSignedMoney(diff);
           diffEl.className = 'sim-diff num ' + (diff >= 0 ? 'c-up' : 'c-dn');
           tagEl.textContent = diff >= 0 ? '稳过目标' : '距目标尚缺';
         }
@@ -2861,6 +3117,7 @@
         if (!el) return;
         el.classList.remove('is-open');
         el.setAttribute('aria-hidden', 'true');
+        syncThemeColorMeta();
       }
 
       document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
@@ -3216,7 +3473,14 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.1 } })
           });
-          if (!res.ok) throw new Error('Gemini 接口返回错误 (' + res.status + ')');
+          if (!res.ok) {
+            let errDetail = '';
+            try {
+              const errJson = await res.json();
+              errDetail = (errJson.error && errJson.error.message) || JSON.stringify(errJson);
+            } catch (e) {}
+            throw new Error('Gemini 接口错误 (' + res.status + ')' + (errDetail ? '：' + errDetail.slice(0, 80) : ''));
+          }
           const json = await res.json();
           text = (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0].text) || '';
         } else {
@@ -3229,7 +3493,14 @@
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
             body: JSON.stringify({ model: model, temperature: 0.1, messages: [{ role: 'user', content: content }] })
           });
-          if (!res.ok) throw new Error('视觉接口返回错误 (' + res.status + ')');
+          if (!res.ok) {
+            let errDetail = '';
+            try {
+              const errJson = await res.json();
+              errDetail = (errJson.error && errJson.error.message) || errJson.message || JSON.stringify(errJson);
+            } catch (e) {}
+            throw new Error('视觉接口错误 (' + res.status + ')' + (errDetail ? '：' + errDetail.slice(0, 80) : ''));
+          }
           const json = await res.json();
           text = (json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content) || '';
         }
