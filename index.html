@@ -177,7 +177,7 @@
     }
 
     body {
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Fixed Opaque Top Safe-Area Shield (Clears iOS Status Bar & Scroll-Edge Feathering) */
@@ -365,27 +365,54 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       overflow-x: hidden;
     }
 
-    /* Topbar (Plan A: Optical Alignment to Card 18px Text Axis + Box-Free Icons) */
+    /* Topbar (Plan 1: Black-Gold Mini Safe Emblem + Editorial Serif Title + Box-Free Icons) */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px 2px 18px;
-      min-height: 42px;
+      padding: 2px 4px 0 6px;
+      min-height: 38px;
+    }
+
+    .app-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .app-brand-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(46, 44, 41, 0.16));
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .app-brand-icon {
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.50));
+      }
+    }
+
+    html[data-theme="dark"] .app-brand-icon {
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.50));
     }
 
     .app-title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 700;
+      font-family: 'Songti SC', 'STSong', 'Noto Serif SC', ui-serif, 'New York', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
       color: var(--text-strong);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
       white-space: nowrap;
     }
 
@@ -620,32 +647,32 @@
       color: var(--text-muted);
     }
 
-    /* Tab 1: Generous One-Screen Rhythm on iPhone 17 (~600px content height) */
+    /* Tab 1: Exact Zero-Scroll Single-Screen Fit on iPhone 17 (No Scrollbar) */
     #tab-overview {
-      gap: 15px;
+      gap: 11px;
     }
 
     #tab-overview .card {
-      padding: 20px 18px;
-      gap: 17px;
+      padding: 16px 16px;
+      gap: 13px;
     }
 
     #tab-overview .card-compact {
-      padding: 18px 18px;
-      gap: 15px;
+      padding: 15px 16px;
+      gap: 11px;
     }
 
     #tab-overview .alloc-list,
     #tab-overview .pnl-list {
-      gap: 11px;
+      gap: 8.5px;
     }
 
     #tab-overview .daily-strip {
-      padding: 12px 14px;
+      padding: 10px 13px;
     }
 
     #tab-overview .cash-strip {
-      padding: 11px 13px;
+      padding: 9px 12px;
     }
 
     .kpi-label {
@@ -691,20 +718,20 @@
     }
 
     .daily-strip-val {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
     }
 
     .daily-strip-rate {
-      font-size: 12px;
+      font-size: 16px;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--border);
-      line-height: 1.3;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
@@ -895,12 +922,12 @@
        5. Tab 2: 元旦目标 (Refined Editorial · Zero Nested Boxes · Gold Only on Bar)
        ========================================================= */
     #tab-goal {
-      gap: 15px;
+      gap: 11px;
     }
 
     #tab-goal .card {
-      padding: 19px 18px;
-      gap: 15px;
+      padding: 15px 16px;
+      gap: 11px;
     }
 
     /* Clean Bold Charcoal Section Title (Matches 既定现金流 & 情景测算) */
@@ -944,7 +971,7 @@
 
     /* Steady Deep Charcoal Editorial Serif Percentage */
     .goal-pct {
-      font-size: 36px;
+      font-size: 33px;
       font-weight: 600;
       line-height: 1;
       color: var(--text-strong);
@@ -1002,7 +1029,7 @@
       background: transparent;
       border-top: 1px solid var(--hairline);
       border-radius: 0;
-      padding: 12px 0 0;
+      padding: 9px 0 0;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -1020,7 +1047,7 @@
     .flow-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 8px;
       font-size: 13.5px;
     }
 
@@ -1029,12 +1056,12 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .flow-row.is-total {
-      padding-top: 11px;
-      margin-top: 2px;
+      padding-top: 9px;
+      margin-top: 1px;
       border-top: 1px solid var(--hairline);
       font-weight: 700;
     }
@@ -1081,8 +1108,8 @@
     }
 
     .sim-right { text-align: right; align-items: flex-end; }
-    .sim-big { font-size: 24px; font-weight: 600; color: var(--text-strong); line-height: 1.1; }
-    .sim-diff { font-size: 17.5px; font-weight: 700; line-height: 1.15; }
+    .sim-big { font-size: 22px; font-weight: 600; color: var(--text-strong); line-height: 1.1; }
+    .sim-diff { font-size: 17px; font-weight: 700; line-height: 1.15; }
 
     /* 4 Equal-Width Balanced Preset Pills ([ 持平 ] [ 临界 ] [ -1% ] [ +0.5% ]) */
     .chip-row {
@@ -1121,10 +1148,10 @@
       background: transparent;
       border-top: 1px solid var(--hairline);
       border-radius: 0;
-      padding: 13px 0 0;
+      padding: 10px 0 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 7px;
     }
 
     .slider-head {
@@ -1605,18 +1632,72 @@
       cursor: pointer;
     }
 
-    /* Vision AI Upload & Diff */
-    .upload-zone {
-      border: 1.5px dashed var(--taupe);
-      background: var(--card);
-      border-radius: 14px;
-      padding: 20px 14px;
-      text-align: center;
+    /* Vision AI Warm-White Dual Picker Buttons (Album + Direct Camera) */
+    .vision-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .vision-pick-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--btn-hi) 0%, var(--card) 100%);
+      border-radius: 15px;
+      padding: 18px 12px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
       cursor: pointer;
+      color: var(--text);
+      box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-card);
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .vision-pick-btn:active {
+      background: var(--surface-dim);
+      transform: scale(0.975);
+      box-shadow: var(--track-inset);
+    }
+
+    .vision-pick-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+    }
+
+    .vision-pick-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .vision-pick-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-strong);
+      line-height: 1.2;
+    }
+
+    .vision-pick-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-sub);
+      line-height: 1.2;
+    }
+
+    .vision-pick-tip {
+      font-size: 12px;
+      color: var(--text-sub);
+      text-align: center;
+      line-height: 1.4;
+      padding: 0 4px;
     }
 
     .thumb-grid {
@@ -1784,16 +1865,15 @@
     .glass-date-trigger {
       appearance: none;
       width: 100%;
-      min-height: 42px;
-      padding: 8px 12px;
-      border-radius: 11px;
+      height: 40px;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--glass-pill);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      backdrop-filter: blur(14px) saturate(160%);
+      background: var(--card);
       color: var(--text);
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 400;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2071,7 +2151,10 @@
   <div class="app-shell hidden" id="app-shell">
     <!-- Top Header: Title + 4 Equal Icon-Only Buttons -->
     <header class="topbar">
-      <h1 class="app-title">个人资产</h1>
+      <div class="app-brand">
+        <img class="app-brand-icon" id="topbar-brand-icon" alt="" aria-hidden="true">
+        <h1 class="app-title">个人资产</h1>
+      </div>
       <div class="topbar-actions">
         <button type="button" class="icon-btn" id="btn-nav-vision" aria-label="截图识图">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 18.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3l1.6-2.5h5.8L16.5 7.5h3a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.10"/><circle cx="12" cy="13.5" r="3.6" fill="var(--bg)"/><circle cx="12" cy="13.5" r="1.35" fill="currentColor" stroke="none"/></svg>
@@ -2272,7 +2355,7 @@
             <button type="button" class="glass-date-trigger num" id="btn-ed-nav-date">
               <span class="glass-date-trigger-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span id="ed-nav-date-text">2026年 12月 25日</span>
+                <span id="ed-nav-date-text">2026年12月25日</span>
               </span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
             </button>
@@ -2348,11 +2431,24 @@
       <div class="subpage-body">
         <div id="vision-step-upload" style="display:flex;flex-direction:column;gap:12px;">
           <input type="file" id="vision-file-input" accept="image/*" multiple class="hidden">
-          <div class="upload-zone" id="vision-upload-trigger">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--taupe)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" fill="var(--taupe)" fill-opacity="0.14"/><circle cx="8.8" cy="8.8" r="1.7" fill="var(--gold)" stroke="none"/><path d="M21 15.5l-4.8-4.8a1.2 1.2 0 0 0-1.7 0L6 19.2"/></svg>
-            <div style="font-size:14px;font-weight:600;color:var(--text);">点击选择截图（支持多选）</div>
-            <div style="font-size:12px;color:var(--text-sub);">推荐截取带 6 位基金代码的持仓图，按代码精确更新零重复</div>
+          <input type="file" id="vision-camera-input" accept="image/*" capture="environment" class="hidden">
+          <div class="vision-picker-grid">
+            <button type="button" class="vision-pick-btn" id="btn-vision-album">
+              <span class="vision-pick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.8" cy="8.8" r="1.6" fill="currentColor" stroke="none"/><path d="M21 15.5l-4.8-4.8a1.2 1.2 0 0 0-1.7 0L6 19.2"/></svg>
+              </span>
+              <span class="vision-pick-title">选择相册截图</span>
+              <span class="vision-pick-sub">支持一次多选</span>
+            </button>
+            <button type="button" class="vision-pick-btn" id="btn-vision-camera">
+              <span class="vision-pick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1.6-2.4h4.8L16 7h3a2 2 0 0 1 2 2z"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+              </span>
+              <span class="vision-pick-title">直接拍照</span>
+              <span class="vision-pick-sub">立即调用相机</span>
+            </button>
           </div>
+          <div class="vision-pick-tip">推荐截取带 6 位基金代码的持仓图，按代码精确更新零重复</div>
           <div class="thumb-grid" id="vision-thumbs"></div>
           <div class="status-box" id="vision-status"></div>
           <button type="button" class="btn-primary" id="btn-vision-run">开始识别</button>
@@ -2370,7 +2466,7 @@
               <button type="button" class="glass-date-trigger num" id="btn-rv-nav-date">
                 <span class="glass-date-trigger-left">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  <span id="rv-nav-date-text">2026年 12月 25日</span>
+                  <span id="rv-nav-date-text">2026年12月25日</span>
                 </span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
               </button>
@@ -2644,7 +2740,7 @@
       function fmtDateLabel(raw) {
         const p = parseNavDateParts(raw);
         if (!p) return '选择日期';
-        return p.year + '年 ' + String(p.month).padStart(2, '0') + '月 ' + String(p.day).padStart(2, '0') + '日';
+        return p.year + '年' + String(p.month).padStart(2, '0') + '月' + String(p.day).padStart(2, '0') + '日';
       }
 
       function setNavDateField(hiddenId, textId, raw) {
@@ -3903,16 +3999,24 @@
         showToast('已保存');
       });
 
-      // Vision AI Actions
-      $('vision-upload-trigger').addEventListener('click', function () { $('vision-file-input').click(); });
-      $('vision-file-input').addEventListener('change', async function (e) {
-        const files = Array.from(e.target.files || []);
+      // Vision AI Actions (Warm-White Dual Buttons: Album + Direct Camera)
+      async function handleVisionFiles(fileList) {
+        const files = Array.from(fileList || []);
         const remain = Math.max(0, 8 - visionImages.length);
         for (let i = 0; i < Math.min(files.length, remain); i++) {
           try { visionImages.push(await compressImage(files[i])); } catch (ex) {}
         }
-        e.target.value = '';
         renderVisionThumbs();
+      }
+      $('btn-vision-album').addEventListener('click', function () { $('vision-file-input').click(); });
+      $('btn-vision-camera').addEventListener('click', function () { $('vision-camera-input').click(); });
+      $('vision-file-input').addEventListener('change', async function (e) {
+        await handleVisionFiles(e.target.files);
+        e.target.value = '';
+      });
+      $('vision-camera-input').addEventListener('change', async function (e) {
+        await handleVisionFiles(e.target.files);
+        e.target.value = '';
       });
       $('btn-vision-run').addEventListener('click', async function () {
         if (!visionImages.length) { showToast('请先选择截图'); return; }
@@ -4377,6 +4481,9 @@
         applyTheme(localStorage.getItem(THEME_KEY) || 'system');
       } catch (e) {
         syncThemeMeta();
+      }
+      if ($('topbar-brand-icon') && $('auth-icon-img')) {
+        $('topbar-brand-icon').src = $('auth-icon-img').src;
       }
       initAuth();
     });
