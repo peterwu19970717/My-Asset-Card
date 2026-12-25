@@ -216,7 +216,7 @@
     .c-muted { color: var(--text-sub); }
 
     /* =========================================================
-       2. Ultra-Minimalist Login / Setup Screen
+       2. Ultra-Minimalist Pure Face ID Lock Screen
        ========================================================= */
     .auth-screen {
       position: fixed;
@@ -228,12 +228,12 @@
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       align-items: center;
-      padding: calc(clamp(54px, 13vh, 110px) + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px));
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 24px calc(clamp(56px, 12vh, 112px) + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      transition: padding-top 0.22s ease;
+      transition: padding 0.22s ease;
     }
 
     .auth-screen.is-kb-open {
@@ -244,16 +244,108 @@
 
     .auth-container {
       width: 100%;
-      max-width: 340px;
+      max-width: 300px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 14px;
       transition: gap 0.22s ease;
     }
 
     .auth-screen.is-kb-open .auth-container {
-      gap: 16px;
+      gap: 12px;
+    }
+
+    .auth-brand-title {
+      margin: -4px 0 0;
+      font-family: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--text-strong);
+      letter-spacing: -0.016em;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .auth-faceid-panel {
+      width: 100%;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-faceid {
+      appearance: none;
+      width: 100%;
+      max-width: 248px;
+      height: 50px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 14px;
+      background: var(--charcoal);
+      color: var(--card);
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(46, 44, 41, 0.14), 0 1px 3px rgba(46, 44, 41, 0.08);
+      transition: transform 0.12s ease, opacity 0.14s ease;
+    }
+
+    .btn-faceid:active {
+      transform: scale(0.975);
+      opacity: 0.90;
+    }
+
+    .btn-faceid:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .btn-faceid svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .auth-sub-hint {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-sub);
+      text-align: center;
+      margin: 0;
+    }
+
+    .auth-sub-hint:empty {
+      display: none;
+    }
+
+    .auth-local-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 500;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-local-btn:active {
+      background: var(--surface-dim);
     }
 
     /* Frameless Transparent Safe Sitting Directly on Background (Zero Double Beige Box) */
@@ -2066,30 +2158,29 @@
         </svg>
       </div>
 
-      <!-- First-Time Setup -->
-      <form class="auth-form hidden" id="form-setup" autocomplete="on">
-        <input type="text" name="username" value="personal-asset-vault" autocomplete="username" class="hidden" aria-hidden="true">
-        <div class="pw-wrap">
-          <input type="password" id="setup-pw1" class="input-ctrl" autocomplete="new-password" placeholder="设置解锁密码（至少 4 位）" required>
-          <button type="button" class="pw-eye" data-eye="setup-pw1" aria-label="显示或隐藏密码"></button>
-        </div>
-        <div class="pw-wrap">
-          <input type="password" id="setup-pw2" class="input-ctrl" autocomplete="new-password" placeholder="确认解锁密码" required>
-          <button type="button" class="pw-eye" data-eye="setup-pw2" aria-label="显示或隐藏密码"></button>
-        </div>
-        <div class="auth-err" id="setup-err"></div>
-        <button type="submit" class="btn-primary" id="btn-setup">设置密码并进入</button>
-      </form>
+      <h1 class="auth-brand-title">Asset Card</h1>
 
-      <!-- Return Unlock -->
-      <form class="auth-form hidden" id="form-unlock" autocomplete="on">
+      <!-- Pure Face ID Entry (First-Time Setup & Daily Unlock) -->
+      <div class="auth-faceid-panel hidden" id="panel-faceid">
+        <p class="auth-sub-hint" id="faceid-hint"></p>
+        <button type="button" class="btn-faceid" id="btn-faceid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.5A2.5 2.5 0 0 1 6.5 4H8.5"/><path d="M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2"/><path d="M20 15.5v2a2.5 2.5 0 0 1-2.5 2.5h-2"/><path d="M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2"/><path d="M9 9.5v1.6"/><path d="M15 9.5v1.6"/><path d="M12 9.5v3.1c0 .5-.3.9-.8.9h-.4"/><path d="M9.2 15.6c.75.78 1.72 1.2 2.8 1.2s2.05-.42 2.8-1.2"/></svg>
+          <span id="btn-faceid-text">面容 ID 解锁</span>
+        </button>
+        <div class="auth-err" id="faceid-err"></div>
+        <button type="button" class="auth-local-btn hidden" id="btn-local-fallback">以本地预览模式进入</button>
+      </div>
+
+      <!-- One-Time Seamless Migration for Existing Password Vaults (Auto-Hidden Once Migrated) -->
+      <form class="auth-form hidden" id="form-migrate" autocomplete="on" style="margin-top:10px;">
+        <p class="auth-sub-hint">输入原密码，一键升级为纯面容 ID 解锁</p>
         <input type="text" name="username" value="personal-asset-vault" autocomplete="username" class="hidden" aria-hidden="true">
         <div class="pw-wrap">
-          <input type="password" id="unlock-pw" class="input-ctrl" autocomplete="current-password" enterkeyhint="go" placeholder="输入密码" required>
-          <button type="button" class="pw-eye" data-eye="unlock-pw" aria-label="显示或隐藏密码"></button>
+          <input type="password" id="migrate-pw" class="input-ctrl" autocomplete="current-password" enterkeyhint="go" placeholder="输入原解锁密码" required>
+          <button type="button" class="pw-eye" data-eye="migrate-pw" aria-label="显示或隐藏密码"></button>
         </div>
-        <div class="auth-err" id="unlock-err"></div>
-        <button type="submit" class="btn-primary" id="btn-unlock">解锁进入</button>
+        <div class="auth-err" id="migrate-err"></div>
+        <button type="submit" class="btn-primary" id="btn-migrate">验证并开启面容 ID</button>
       </form>
     </div>
   </div>
@@ -2503,24 +2594,6 @@
           </div>
         </div>
 
-        <!-- Security -->
-        <div class="card card-compact">
-          <span class="eyebrow">修改解锁密码</span>
-          <div class="pw-wrap">
-            <input type="password" id="chpw-old" class="input-ctrl" placeholder="当前密码">
-            <button type="button" class="pw-eye" data-eye="chpw-old" aria-label="显示或隐藏"></button>
-          </div>
-          <div class="pw-wrap">
-            <input type="password" id="chpw-new1" class="input-ctrl" placeholder="新密码（至少 4 位）">
-            <button type="button" class="pw-eye" data-eye="chpw-new1" aria-label="显示或隐藏"></button>
-          </div>
-          <div class="pw-wrap">
-            <input type="password" id="chpw-new2" class="input-ctrl" placeholder="确认新密码">
-            <button type="button" class="pw-eye" data-eye="chpw-new2" aria-label="显示或隐藏"></button>
-          </div>
-          <button type="button" class="btn-secondary" id="btn-save-chpw" style="width:100%;">确认修改密码</button>
-        </div>
-
         <div class="card card-compact">
           <button type="button" class="btn-danger" id="btn-settings-clear" style="width:100%;">清空所有本地数据</button>
         </div>
@@ -2562,6 +2635,7 @@
          1. Constants & Presets
          ========================================================= */
       const VAULT_KEY = 'asset_vault_enc_v1';
+      const FACEID_META_KEY = 'asset_faceid_meta_v1';
       const THEME_KEY = 'asset_theme_pref_v1';
 
       const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -2924,23 +2998,59 @@
         );
       }
 
-      async function encryptVault(obj, password) {
-        const plain = JSON.stringify(obj);
-        if (hasWebCrypto) {
-          const salt = crypto.getRandomValues(new Uint8Array(16));
-          const iv = crypto.getRandomValues(new Uint8Array(12));
-          const key = await deriveAesKey(password, salt);
-          const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(plain));
-          return JSON.stringify({ v: 1, alg: 'AES-256-GCM', iter: 120000, salt: toB64(salt), iv: toB64(iv), ct: toB64(ct) });
-        }
-        const data = new TextEncoder().encode(JSON.stringify({ ok: 1, payload: obj }));
-        const k = new TextEncoder().encode(password + '::asset_v1');
-        const out = new Uint8Array(data.length);
-        for (let i = 0; i < data.length; i++) out[i] = data[i] ^ k[i % k.length];
-        return JSON.stringify({ v: 1, alg: 'FALLBACK', ct: toB64(out) });
+      function isWebAuthnAvailable() {
+        return !!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === 'function' && typeof navigator.credentials.get === 'function');
       }
 
-      async function decryptVault(raw, password) {
+      function readFaceIdMeta() {
+        try {
+          const raw = localStorage.getItem(FACEID_META_KEY);
+          if (!raw) return null;
+          const meta = JSON.parse(raw);
+          if (meta && meta.credId && meta.secret) return meta;
+        } catch (e) {}
+        return null;
+      }
+
+      async function encryptVaultWithSecret(obj, secretB64, authMode) {
+        const plain = JSON.stringify(obj);
+        if (hasWebCrypto) {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const keyBytes = fromB64(secretB64);
+          const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['encrypt']);
+          const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(plain));
+          return JSON.stringify({ v: 2, auth: authMode || 'faceid', alg: 'AES-256-GCM-RAW', iv: toB64(iv), ct: toB64(ct) });
+        }
+        const data = new TextEncoder().encode(JSON.stringify({ ok: 1, payload: obj }));
+        const k = new TextEncoder().encode(secretB64 + '::asset_v2');
+        const out = new Uint8Array(data.length);
+        for (let i = 0; i < data.length; i++) out[i] = data[i] ^ k[i % k.length];
+        return JSON.stringify({ v: 2, auth: authMode || 'local', alg: 'FALLBACK', ct: toB64(out) });
+      }
+
+      async function decryptVaultWithSecret(raw, secretB64) {
+        const env = JSON.parse(raw);
+        if (env.alg === 'AES-256-GCM-RAW') {
+          if (!hasWebCrypto) throw new Error('需要 HTTPS 环境解密');
+          const keyBytes = fromB64(secretB64);
+          const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+          const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(env.iv) }, key, fromB64(env.ct));
+          return JSON.parse(new TextDecoder().decode(pt));
+        }
+        if (env.alg === 'FALLBACK') {
+          const data = fromB64(env.ct);
+          const k = new TextEncoder().encode(secretB64 + '::asset_v2');
+          const out = new Uint8Array(data.length);
+          for (let i = 0; i < data.length; i++) out[i] = data[i] ^ k[i % k.length];
+          const parsed = JSON.parse(new TextDecoder().decode(out));
+          if (!parsed || parsed.ok !== 1) throw new Error('解密失败');
+          return parsed.payload;
+        }
+        throw new Error('未知加密格式');
+      }
+
+      // Legacy v1 password decryption (used solely for one-time seamless migration to Face ID)
+      async function decryptLegacyVault(raw, password) {
         const env = JSON.parse(raw);
         if (env.alg === 'AES-256-GCM') {
           if (!hasWebCrypto) throw new Error('需要 HTTPS 环境解密');
@@ -2969,11 +3079,82 @@
         throw new Error('未知加密格式');
       }
 
+      async function createFaceIdPasskey() {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userId = crypto.getRandomValues(new Uint8Array(16));
+        const rp = { name: 'Asset Card' };
+        if (window.location.hostname) rp.id = window.location.hostname;
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge: challenge,
+            rp: rp,
+            user: {
+              id: userId,
+              name: 'Asset Card',
+              displayName: 'Asset Card'
+            },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              residentKey: 'preferred',
+              userVerification: 'required'
+            },
+            timeout: 60000,
+            attestation: 'none'
+          }
+        });
+        if (!cred || !cred.rawId) throw new Error('未获取到面容 ID 凭证');
+        const secretBytes = crypto.getRandomValues(new Uint8Array(32));
+        return {
+          credId: toB64(cred.rawId),
+          secret: toB64(secretBytes),
+          createdAt: Date.now()
+        };
+      }
+
+      async function verifyFaceIdPasskey(meta) {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const publicKey = {
+          challenge: challenge,
+          allowCredentials: [{
+            type: 'public-key',
+            id: fromB64(meta.credId),
+            transports: ['internal']
+          }],
+          userVerification: 'required',
+          timeout: 60000
+        };
+        if (window.location.hostname) publicKey.rpId = window.location.hostname;
+        const assertion = await navigator.credentials.get({ publicKey: publicKey });
+        if (!assertion || !assertion.rawId || toB64(assertion.rawId) !== meta.credId) {
+          throw new Error('凭证不匹配');
+        }
+        if (assertion.response && assertion.response.authenticatorData) {
+          const authData = new Uint8Array(assertion.response.authenticatorData);
+          if (authData.length >= 33 && (authData[32] & 0x04) === 0) {
+            throw new Error('未通过面容 ID 身份验证');
+          }
+        }
+        return true;
+      }
+
+      function formatFaceIdError(err) {
+        const name = (err && err.name) || '';
+        if (name === 'NotAllowedError' || name === 'AbortError') return '未完成面容 ID 验证，轻点重试';
+        if (name === 'SecurityError' || name === 'NotSupportedError') return '当前环境不支持面容 ID，请通过 HTTPS 打开';
+        return (err && err.message) ? err.message : '面容 ID 验证失败，请重试';
+      }
+
       /* =========================================================
          4. Application State
          ========================================================= */
       let vault = null;
-      let sessionPw = null;
+      let sessionSecret = null;
+      let sessionAuthMode = 'faceid';
+      let pendingMigratedVault = null;
       let activeFundCat = 'all';
       let fundSortField = null; // null | 'amount' | 'dailyPnl' | 'dailyRate'
       let fundSortDir = 'desc'; // 'desc' | 'asc'
@@ -2985,13 +3166,13 @@
       let resetFromSettings = false;
 
       async function persistVault() {
-        if (!vault || !sessionPw) return;
+        if (!vault || !sessionSecret) return;
         try {
           const m = computeMetrics(vault.data);
           if (!vault.data.snapshots) vault.data.snapshots = {};
           const curKey = (vault.data.curDate || '').trim();
           if (curKey) vault.data.snapshots[curKey] = m.totalAssets;
-          const enc = await encryptVault(vault, sessionPw);
+          const enc = await encryptVaultWithSecret(vault, sessionSecret, sessionAuthMode);
           localStorage.setItem(VAULT_KEY, enc);
         } catch (e) {
           showToast('保存失败，请导出备份');
@@ -3017,25 +3198,60 @@
       }
 
       /* =========================================================
-         6. Auth & Auto-Lock
+         6. Pure Face ID Auth, One-Time Migration & Auto-Lock
          ========================================================= */
+      function getAuthState() {
+        const raw = localStorage.getItem(VAULT_KEY);
+        if (!raw) return 'setup';
+        try {
+          const env = JSON.parse(raw);
+          if (env && env.auth === 'faceid') {
+            return readFaceIdMeta() ? 'unlock' : 'setup';
+          }
+          if (env && env.auth === 'local') {
+            return readFaceIdMeta() ? 'local' : 'setup';
+          }
+          return 'migrate';
+        } catch (e) {
+          return 'setup';
+        }
+      }
+
       function initAuth() {
-        const hasVault = !!localStorage.getItem(VAULT_KEY);
+        const state = pendingMigratedVault ? 'migrate_bind' : getAuthState();
+        const webAuthnOK = isWebAuthnAvailable();
+
         $('auth-screen').classList.remove('hidden');
         $('app-shell').classList.add('hidden');
         $('page-reset').classList.add('hidden');
-        $('setup-err').textContent = '';
-        $('unlock-err').textContent = '';
+        $('faceid-err').textContent = '';
+        $('migrate-err').textContent = '';
+        $('faceid-hint').textContent = '';
+        $('btn-local-fallback').classList.add('hidden');
 
-        if (hasVault) {
-          $('form-setup').classList.add('hidden');
-          $('form-unlock').classList.remove('hidden');
-          $('unlock-pw').value = '';
+        if (state === 'migrate') {
+          $('panel-faceid').classList.add('hidden');
+          $('form-migrate').classList.remove('hidden');
+          $('migrate-pw').value = '';
         } else {
-          $('form-setup').classList.remove('hidden');
-          $('form-unlock').classList.add('hidden');
-          $('setup-pw1').value = '';
-          $('setup-pw2').value = '';
+          $('form-migrate').classList.add('hidden');
+          $('panel-faceid').classList.remove('hidden');
+
+          if (state === 'unlock') {
+            $('btn-faceid-text').textContent = '面容 ID 解锁';
+          } else if (state === 'migrate_bind') {
+            $('btn-faceid-text').textContent = '开启面容 ID';
+            $('faceid-hint').textContent = '原密码已验证，轻点完成面容 ID 绑定';
+          } else if (state === 'local') {
+            $('btn-faceid-text').textContent = '进入账本';
+          } else {
+            $('btn-faceid-text').textContent = '开启面容 ID';
+          }
+
+          if (!webAuthnOK && state !== 'local') {
+            $('faceid-err').textContent = '面容 ID 需通过 HTTPS 网址（如 GitHub Pages）使用';
+            $('btn-local-fallback').classList.remove('hidden');
+          }
         }
         syncThemeMeta();
       }
@@ -3050,7 +3266,8 @@
       function lockApp() {
         ['page-edit', 'page-vision', 'page-settings', 'page-reset'].forEach(closeSubpage);
         vault = null;
-        sessionPw = null;
+        sessionSecret = null;
+        pendingMigratedVault = null;
         visionImages = [];
         visionReview = null;
         initAuth();
@@ -3070,9 +3287,11 @@
         return out;
       }
 
-      function enterApp(dec, pw) {
+      function enterApp(dec, secret, mode) {
         vault = normalizeVault(dec);
-        sessionPw = pw;
+        sessionSecret = secret;
+        sessionAuthMode = mode || 'faceid';
+        pendingMigratedVault = null;
         $('auth-screen').classList.add('hidden');
         $('app-shell').classList.remove('hidden');
         switchTab('overview');
@@ -3801,45 +4020,126 @@
         });
       });
 
-      // Setup form
-      $('form-setup').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const p1 = $('setup-pw1').value;
-        const p2 = $('setup-pw2').value;
-        if (p1.length < 4) { $('setup-err').textContent = '密码至少 4 位'; shakeAuth(); return; }
-        if (p1 !== p2) { $('setup-err').textContent = '两次输入的密码不一致'; shakeAuth(); return; }
-        $('btn-setup').disabled = true;
-        $('btn-setup').textContent = '创建中...';
+      // Pure Face ID Button (First-Time Bind, Migrated Bind, or Daily Unlock)
+      $('btn-faceid').addEventListener('click', async function () {
+        const state = pendingMigratedVault ? 'migrate_bind' : getAuthState();
+        const btn = $('btn-faceid');
+        const txt = $('btn-faceid-text');
+        const errEl = $('faceid-err');
+        errEl.textContent = '';
+
+        // Local preview mode (when opened on non-HTTPS file://)
+        if (state === 'local') {
+          const meta = readFaceIdMeta();
+          if (meta) {
+            try {
+              const dec = await decryptVaultWithSecret(localStorage.getItem(VAULT_KEY), meta.secret);
+              enterApp(dec, meta.secret, 'local');
+              return;
+            } catch (ex) {}
+          }
+        }
+
+        if (!isWebAuthnAvailable()) {
+          errEl.textContent = '面容 ID 需通过 HTTPS 网址（如 GitHub Pages）使用';
+          $('btn-local-fallback').classList.remove('hidden');
+          shakeAuth();
+          return;
+        }
+
+        btn.disabled = true;
+        const origLabel = txt.textContent;
+        txt.textContent = state === 'unlock' ? '验证中...' : '绑定面容 ID...';
+
         try {
-          const fresh = createDefaultVault();
-          const enc = await encryptVault(fresh, p1);
-          localStorage.setItem(VAULT_KEY, enc);
-          enterApp(fresh, p1);
+          if (state === 'unlock') {
+            const meta = readFaceIdMeta();
+            if (!meta) throw new Error('面容 ID 凭证缺失');
+            await verifyFaceIdPasskey(meta);
+            const dec = await decryptVaultWithSecret(localStorage.getItem(VAULT_KEY), meta.secret);
+            enterApp(dec, meta.secret, 'faceid');
+          } else {
+            const meta = await createFaceIdPasskey();
+            const targetVault = pendingMigratedVault ? pendingMigratedVault : createDefaultVault();
+            const enc = await encryptVaultWithSecret(targetVault, meta.secret, 'faceid');
+            localStorage.setItem(FACEID_META_KEY, JSON.stringify(meta));
+            localStorage.setItem(VAULT_KEY, enc);
+            const wasMigration = !!pendingMigratedVault;
+            enterApp(targetVault, meta.secret, 'faceid');
+            showToast(wasMigration ? '已迁移并开启面容 ID' : '已开启面容 ID 解锁');
+          }
         } catch (ex) {
-          $('setup-err').textContent = '创建失败：' + (ex.message || '未知错误');
+          errEl.textContent = formatFaceIdError(ex);
+          shakeAuth();
         } finally {
-          $('btn-setup').disabled = false;
-          $('btn-setup').textContent = '设置密码并进入';
+          btn.disabled = false;
+          if (!$('auth-screen').classList.contains('hidden')) {
+            txt.textContent = origLabel;
+          }
         }
       });
 
-      // Unlock form
-      $('form-unlock').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const pw = $('unlock-pw').value;
-        if (!pw) return;
-        $('btn-unlock').disabled = true;
-        $('btn-unlock').textContent = '解锁中...';
-        $('unlock-err').textContent = '';
+      // Local Non-HTTPS Preview Fallback (only visible when opened via file://)
+      $('btn-local-fallback').addEventListener('click', async function () {
         try {
-          const dec = await decryptVault(localStorage.getItem(VAULT_KEY), pw);
-          enterApp(dec, pw);
+          let meta = readFaceIdMeta();
+          if (!meta) {
+            const rand = new Uint8Array(32);
+            for (let i = 0; i < 32; i++) rand[i] = Math.floor(Math.random() * 256);
+            meta = { credId: 'local', secret: toB64(rand), createdAt: Date.now() };
+            localStorage.setItem(FACEID_META_KEY, JSON.stringify(meta));
+          }
+          const targetVault = pendingMigratedVault ? pendingMigratedVault : createDefaultVault();
+          const enc = await encryptVaultWithSecret(targetVault, meta.secret, 'local');
+          localStorage.setItem(VAULT_KEY, enc);
+          enterApp(targetVault, meta.secret, 'local');
         } catch (ex) {
-          $('unlock-err').textContent = '密码错误，请重试';
+          $('faceid-err').textContent = '进入失败，请重试';
+        }
+      });
+
+      // One-Time Legacy Password -> Pure Face ID Seamless Migration
+      $('form-migrate').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const pw = $('migrate-pw').value;
+        if (!pw) return;
+        const btn = $('btn-migrate');
+        btn.disabled = true;
+        btn.textContent = '验证中...';
+        $('migrate-err').textContent = '';
+
+        let dec = null;
+        try {
+          dec = await decryptLegacyVault(localStorage.getItem(VAULT_KEY), pw);
+        } catch (ex) {
+          $('migrate-err').textContent = '原密码错误，请重试';
           shakeAuth();
-        } finally {
-          $('btn-unlock').disabled = false;
-          $('btn-unlock').textContent = '解锁进入';
+          btn.disabled = false;
+          btn.textContent = '验证并开启面容 ID';
+          return;
+        }
+
+        // Password verified! Hold decrypted vault in memory and immediately attempt Face ID bind
+        pendingMigratedVault = dec;
+        $('migrate-pw').value = '';
+        btn.disabled = false;
+        btn.textContent = '验证并开启面容 ID';
+
+        if (!isWebAuthnAvailable()) {
+          initAuth();
+          return;
+        }
+
+        try {
+          const meta = await createFaceIdPasskey();
+          const enc = await encryptVaultWithSecret(dec, meta.secret, 'faceid');
+          localStorage.setItem(FACEID_META_KEY, JSON.stringify(meta));
+          localStorage.setItem(VAULT_KEY, enc);
+          enterApp(dec, meta.secret, 'faceid');
+          showToast('已无缝升级为纯面容 ID 解锁');
+        } catch (ex) {
+          // If iOS Safari expired transient gesture during PBKDF2, drop straight to pure 1-tap Face ID bind screen (no re-entering password!)
+          initAuth();
         }
       });
 
@@ -3853,6 +4153,7 @@
       $('btn-reset-cancel-2').addEventListener('click', cancelReset);
       $('btn-reset-confirm').addEventListener('click', function () {
         localStorage.removeItem(VAULT_KEY);
+        localStorage.removeItem(FACEID_META_KEY);
         closeSubpage('page-reset');
         closeSubpage('page-settings');
         lockApp();
@@ -4189,27 +4490,14 @@
           showToast('导入失败：JSON 格式有误');
         }
       });
-      $('btn-save-chpw').addEventListener('click', async function () {
-        const o = $('chpw-old').value;
-        const n1 = $('chpw-new1').value;
-        const n2 = $('chpw-new2').value;
-        if (o !== sessionPw) { showToast('当前密码错误'); return; }
-        if (n1.length < 4) { showToast('新密码至少 4 位'); return; }
-        if (n1 !== n2) { showToast('两次新密码不一致'); return; }
-        sessionPw = n1;
-        await persistVault();
-        $('chpw-old').value = '';
-        $('chpw-new1').value = '';
-        $('chpw-new2').value = '';
-        showToast('密码已修改');
-      });
+
 
       /* =========================================================
          10b. iOS Auth Keyboard Avoidance + Liquid Glass Date Wheel
          ========================================================= */
       (function initAuthKeyboardAvoidance() {
         const authEl = $('auth-screen');
-        const authInputs = ['unlock-pw', 'setup-pw1', 'setup-pw2']
+        const authInputs = ['migrate-pw']
           .map(function (id) { return $(id); })
           .filter(Boolean);
 
