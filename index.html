@@ -12,9 +12,9 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" id="meta-theme-color" content="#F4F2EC">
 
-  <!-- App Icons (v=3 cache bust) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=3">
-  <link rel="icon" type="image/png" href="./icon.png?v=3">
+  <!-- App Icons (v=4 cache bust) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=4">
+  <link rel="icon" type="image/png" href="./icon.png?v=4">
 
   <!-- Inline Web App Manifest -->
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22short_name%22%3A%22%E4%B8%AA%E4%BA%BA%E8%B5%84%E4%BA%A7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4F2EC%22%2C%22theme_color%22%3A%22%23F4F2EC%22%7D">
@@ -49,8 +49,22 @@
       --gold-bg: rgba(176, 132, 63, 0.14);
       --gold-solid: #B88B44;
 
-      --shadow-seg: 0 1px 3px rgba(46, 44, 41, 0.08);
-      --shadow-icon: 0 6px 18px rgba(46, 44, 41, 0.10);
+      --shadow-seg: 0 2px 6px rgba(46, 44, 41, 0.10), 0 1px 2px rgba(46, 44, 41, 0.06);
+      --shadow-icon: 0 10px 26px rgba(46, 44, 41, 0.16), 0 2px 6px rgba(46, 44, 41, 0.08);
+      --shadow-card: 0 2px 10px rgba(46, 44, 41, 0.055), 0 1px 2px rgba(46, 44, 41, 0.035);
+      --shadow-btn: 0 1px 3px rgba(46, 44, 41, 0.08), 0 1px 1px rgba(46, 44, 41, 0.04);
+      --card-inner-hi: rgba(255, 255, 255, 0.85);
+      --btn-hi: #FFFFFF;
+      --track-inset: inset 0 1px 2.5px rgba(46, 44, 41, 0.09);
+
+      /* Liquid Glass Wheel Tokens */
+      --glass-sheet: rgba(250, 248, 243, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-inner-hi: rgba(255, 255, 255, 0.88);
+      --glass-lens: rgba(51, 49, 46, 0.08);
+      --glass-lens-border: rgba(142, 127, 112, 0.24);
+      --glass-pill: rgba(255, 255, 255, 0.72);
+      --glass-backdrop: rgba(34, 31, 27, 0.28);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -78,8 +92,21 @@
         --gold-bg: rgba(212, 170, 99, 0.18);
         --gold-solid: #C99D54;
 
-        --shadow-seg: 0 1px 4px rgba(0, 0, 0, 0.45);
-        --shadow-icon: 0 6px 20px rgba(0, 0, 0, 0.40);
+        --shadow-seg: 0 2px 8px rgba(0, 0, 0, 0.46), 0 1px 2px rgba(0, 0, 0, 0.30);
+        --shadow-icon: 0 10px 28px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.30);
+        --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
+        --shadow-btn: 0 2px 5px rgba(0, 0, 0, 0.34);
+        --card-inner-hi: rgba(255, 255, 255, 0.065);
+        --btn-hi: #292622;
+        --track-inset: inset 0 1px 3px rgba(0, 0, 0, 0.42);
+
+        --glass-sheet: rgba(36, 33, 30, 0.78);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-inner-hi: rgba(255, 255, 255, 0.10);
+        --glass-lens: rgba(234, 230, 223, 0.11);
+        --glass-lens-border: rgba(234, 230, 223, 0.18);
+        --glass-pill: rgba(45, 42, 38, 0.72);
+        --glass-backdrop: rgba(0, 0, 0, 0.52);
       }
     }
 
@@ -107,8 +134,21 @@
       --gold-bg: rgba(212, 170, 99, 0.18);
       --gold-solid: #C99D54;
 
-      --shadow-seg: 0 1px 4px rgba(0, 0, 0, 0.45);
-      --shadow-icon: 0 6px 20px rgba(0, 0, 0, 0.40);
+      --shadow-seg: 0 2px 8px rgba(0, 0, 0, 0.46), 0 1px 2px rgba(0, 0, 0, 0.30);
+      --shadow-icon: 0 10px 28px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.30);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
+      --shadow-btn: 0 2px 5px rgba(0, 0, 0, 0.34);
+      --card-inner-hi: rgba(255, 255, 255, 0.065);
+      --btn-hi: #292622;
+      --track-inset: inset 0 1px 3px rgba(0, 0, 0, 0.42);
+
+      --glass-sheet: rgba(36, 33, 30, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-inner-hi: rgba(255, 255, 255, 0.10);
+      --glass-lens: rgba(234, 230, 223, 0.11);
+      --glass-lens-border: rgba(234, 230, 223, 0.18);
+      --glass-pill: rgba(45, 42, 38, 0.72);
+      --glass-backdrop: rgba(0, 0, 0, 0.52);
     }
 
     /* Critical Visibility Utility */
@@ -134,16 +174,16 @@
     }
 
     body {
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(24px + env(safe-area-inset-bottom, 0px));
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 12px calc(26px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Fixed Opaque Top Safe-Area Shield (Eliminates iOS Status Bar Grey Band) */
+    /* Fixed Opaque Top Safe-Area Shield (Clears iOS Status Bar & Scroll-Edge Feathering) */
     .safe-top-shield {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: env(safe-area-inset-top, 0px);
+      height: calc(env(safe-area-inset-top, 0px) + 6px);
       background: var(--bg);
       z-index: 9999;
       pointer-events: none;
@@ -174,14 +214,25 @@
        ========================================================= */
     .auth-screen {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100dvh;
       z-index: 100;
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+      padding: calc(clamp(56px, 14vh, 118px) + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: padding-top 0.22s ease;
+    }
+
+    .auth-screen.is-kb-open {
+      padding-top: calc(18px + env(safe-area-inset-top, 0px));
+      padding-bottom: 14px;
     }
 
     .auth-container {
@@ -190,13 +241,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
+      transition: gap 0.22s ease;
+    }
+
+    .auth-screen.is-kb-open .auth-container {
+      gap: 14px;
     }
 
     .auth-icon-box {
-      width: 88px;
-      height: 88px;
-      border-radius: 22px;
+      width: 84px;
+      height: 84px;
+      border-radius: 21px;
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-icon);
@@ -205,6 +261,13 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: width 0.22s ease, height 0.22s ease, border-radius 0.22s ease;
+    }
+
+    .auth-screen.is-kb-open .auth-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
     }
 
     .auth-icon-box img,
@@ -304,16 +367,16 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 2px 2px 0;
+      padding: 4px 2px 2px;
     }
 
     .app-title {
       margin: 0;
-      font-size: 19px;
-      font-weight: 600;
+      font-size: 20px;
+      font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.01em;
-      line-height: 1.2;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
       white-space: nowrap;
     }
 
@@ -329,20 +392,22 @@
       width: 36px;
       height: 36px;
       padding: 0;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: linear-gradient(180deg, var(--btn-hi) 0%, var(--card) 100%);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.14s ease, transform 0.1s ease;
+      box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-btn);
+      transition: background 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
     }
 
     .icon-btn:active {
       background: var(--surface-dim);
-      transform: scale(0.95);
+      transform: scale(0.94);
+      box-shadow: var(--track-inset);
     }
 
     .icon-btn svg {
@@ -350,7 +415,7 @@
       height: 18px;
     }
 
-    /* 3-Tab Segmented Switcher */
+    /* 3-Tab Segmented Switcher (Recessed Tactile Track + Elevated Glass Pill) */
     .segmented-group {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -358,17 +423,18 @@
       padding: 4px;
       background: var(--surface-dim);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
+      box-shadow: var(--track-inset);
     }
 
     .segmented-btn {
       appearance: none;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text-sub);
       font-size: 13.5px;
       font-weight: 500;
-      height: 36px;
+      height: 35px;
       padding: 0 4px;
       border-radius: 9px;
       cursor: pointer;
@@ -376,14 +442,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .segmented-btn.is-active {
-      background: var(--card);
+      background: linear-gradient(180deg, var(--btn-hi) 0%, var(--card) 100%);
+      border-color: var(--hairline);
       color: var(--text);
       font-weight: 600;
-      box-shadow: var(--shadow-seg);
+      box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-seg);
     }
 
     .tab-pane {
@@ -402,16 +469,134 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 17px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-card);
     }
 
     .card-compact {
       padding: 14px 16px;
       gap: 12px;
+    }
+
+    /* Matte Charcoal × Champagne Gold Physical Vault Card (Echoes Safe Icon) */
+    .card-vault {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(125% 95% at 10% 0%, rgba(214, 178, 114, 0.16) 0%, rgba(214, 178, 114, 0.03) 48%, transparent 72%),
+        linear-gradient(148deg, #3A3733 0%, #2B2926 54%, #211F1D 100%);
+      border: 1px solid rgba(208, 173, 112, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 228, 0.17),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+        0 10px 26px rgba(34, 31, 27, 0.18),
+        0 2px 6px rgba(34, 31, 27, 0.10);
+      color: #F6F3EB;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .card-vault {
+        background:
+          radial-gradient(125% 95% at 10% 0%, rgba(218, 184, 120, 0.15) 0%, rgba(218, 184, 120, 0.03) 48%, transparent 72%),
+          linear-gradient(148deg, #2E2B27 0%, #22201D 54%, #181614 100%);
+        border-color: rgba(218, 184, 120, 0.25);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 246, 228, 0.13),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+          0 12px 30px rgba(0, 0, 0, 0.50);
+      }
+    }
+
+    html[data-theme="dark"] .card-vault {
+      background:
+        radial-gradient(125% 95% at 10% 0%, rgba(218, 184, 120, 0.15) 0%, rgba(218, 184, 120, 0.03) 48%, transparent 72%),
+        linear-gradient(148deg, #2E2B27 0%, #22201D 54%, #181614 100%);
+      border-color: rgba(218, 184, 120, 0.25);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 228, 0.13),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+        0 12px 30px rgba(0, 0, 0, 0.50);
+    }
+
+    .card-vault .eyebrow {
+      color: rgba(236, 228, 214, 0.72);
+    }
+
+    .card-vault .inline-dates {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(212, 176, 110, 0.12);
+      border: 1px solid rgba(212, 176, 110, 0.26);
+      color: rgba(226, 198, 146, 0.80);
+      box-shadow: inset 0 1px 0 rgba(255, 244, 220, 0.08);
+    }
+
+    .card-vault .inline-dates strong {
+      color: #E8C98F;
+      font-weight: 600;
+    }
+
+    .card-vault .hero-total {
+      color: #F7F4EC;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
+
+    .card-vault .hero-ccy {
+      color: #D8B677;
+      font-weight: 500;
+    }
+
+    .card-vault .hero-dec {
+      color: rgba(244, 240, 232, 0.56);
+    }
+
+    .card-vault .daily-strip {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .card-vault .daily-strip.is-up {
+      background: rgba(242, 85, 85, 0.14);
+      border-color: rgba(248, 116, 112, 0.28);
+    }
+
+    .card-vault .daily-strip.is-dn {
+      background: rgba(40, 194, 122, 0.14);
+      border-color: rgba(64, 212, 142, 0.28);
+    }
+
+    .card-vault .daily-strip-label {
+      color: rgba(236, 228, 214, 0.74);
+    }
+
+    .card-vault .daily-strip .c-up {
+      color: #FF7872;
+    }
+
+    .card-vault .daily-strip .c-dn {
+      color: #4AD998;
+    }
+
+    .card-vault .daily-strip .c-muted {
+      color: rgba(236, 228, 214, 0.70);
+    }
+
+    .card-vault .daily-strip-rate {
+      background: rgba(18, 17, 15, 0.44);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .card-vault .daily-strip.is-up .daily-strip-rate {
+      border-color: rgba(255, 120, 114, 0.30);
+    }
+
+    .card-vault .daily-strip.is-dn .daily-strip-rate {
+      border-color: rgba(74, 217, 152, 0.30);
     }
 
     .eyebrow-row {
@@ -476,70 +661,89 @@
       color: var(--text-muted);
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .kpi-box {
-      background: var(--surface-dim);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .kpi-box.is-up {
-      background: var(--up-bg);
-      border-color: var(--up-border);
-    }
-
-    .kpi-box.is-dn {
-      background: var(--dn-bg);
-      border-color: var(--dn-border);
-    }
-
     .kpi-label {
       font-size: 12px;
       color: var(--text-sub);
       line-height: 1.25;
     }
 
-    .kpi-val {
-      font-size: 19px;
+    /* Sleek Single-Row Daily Return Strip (Plan A) */
+    .daily-strip {
+      background: var(--surface-dim);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .daily-strip.is-up {
+      background: var(--up-bg);
+      border-color: var(--up-border);
+    }
+
+    .daily-strip.is-dn {
+      background: var(--dn-bg);
+      border-color: var(--dn-border);
+    }
+
+    .daily-strip-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .daily-strip-right {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .daily-strip-val {
+      font-size: 17px;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
     }
 
-    .kpi-sub {
+    .daily-strip-rate {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--text-sub);
-      line-height: 1.25;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      line-height: 1.3;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .daily-strip.is-up .daily-strip-rate {
+      border-color: var(--up-border);
+    }
+
+    .daily-strip.is-dn .daily-strip-rate {
+      border-color: var(--dn-border);
     }
 
     /* Asset Distribution */
     .seg-bar {
       display: flex;
       width: 100%;
-      height: 7px;
+      height: 8px;
       border-radius: 999px;
       overflow: hidden;
       gap: 2px;
       background: var(--surface-dim);
+      box-shadow: var(--track-inset);
     }
 
-    .seg-1 { background: var(--charcoal); height: 100%; }
-    .seg-2 { background: var(--taupe); height: 100%; }
-    .seg-3 { background: var(--stone); height: 100%; }
+    .seg-1 { background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0.06) 100%), var(--charcoal); height: 100%; }
+    .seg-2 { background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.06) 100%), var(--taupe); height: 100%; }
+    .seg-3 { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.05) 100%), var(--stone); height: 100%; }
 
     .alloc-list {
       display: flex;
@@ -549,11 +753,11 @@
 
     .alloc-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 56px 96px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) 58px 96px;
+      align-items: baseline;
       column-gap: 6px;
       font-size: 13.5px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .alloc-name {
@@ -592,65 +796,110 @@
       padding: 9px 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
       font-size: 12.5px;
+      line-height: 1.35;
       color: var(--text-sub);
     }
 
     .cash-item {
       display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      align-items: baseline;
+      gap: 6px;
       white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .cash-label {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--text-sub);
     }
 
     .cash-item strong {
+      font-size: 13px;
+      line-height: 1.35;
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* Daily P&L Distribution */
+    /* Daily P&L Distribution (3-Row Refined List Matching Asset Distribution) */
     .pnl-bar {
       display: flex;
       width: 100%;
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       overflow: hidden;
       gap: 2px;
       background: var(--surface-dim);
+      box-shadow: var(--track-inset);
     }
 
-    .pnl-seg-up { background: var(--up); height: 100%; }
-    .pnl-seg-dn { background: var(--dn); height: 100%; }
-    .pnl-seg-flat { background: var(--stone); height: 100%; }
+    .pnl-seg-up { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.08) 100%), var(--up); height: 100%; }
+    .pnl-seg-dn { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.08) 100%), var(--dn); height: 100%; }
+    .pnl-seg-flat { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.06) 100%), var(--stone); height: 100%; }
 
-    .pnl-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .pnl-cell {
-      background: var(--surface-dim);
-      border-radius: 10px;
-      padding: 9px 10px;
+    .pnl-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 9px;
     }
 
-    .pnl-cell-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--text-sub);
+    .pnl-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px 96px;
+      align-items: baseline;
+      column-gap: 6px;
+      font-size: 13.5px;
+      line-height: 1.35;
     }
 
-    .pnl-cell-val {
-      font-size: 14px;
+    .pnl-cat-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .pnl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .pnl-dot.is-up { background: var(--up); }
+    .pnl-dot.is-dn { background: var(--dn); }
+    .pnl-dot.is-flat { background: var(--stone); }
+
+    .pnl-cat-name {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pnl-cat-cnt {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-dim);
+      line-height: 1.3;
+    }
+
+    .pnl-cat-rate {
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pnl-cat-val {
+      font-size: 13.5px;
       font-weight: 600;
+      text-align: right;
       white-space: nowrap;
     }
 
@@ -739,21 +988,23 @@
 
     .goal-rail {
       width: 100%;
-      height: 8px;
+      height: 9px;
       border-radius: 999px;
       background: var(--surface-dim);
+      box-shadow: var(--track-inset);
       overflow: hidden;
     }
 
     .goal-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--charcoal);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.08) 100%), var(--charcoal);
       transition: width 0.2s ease, background 0.2s ease;
     }
 
     .goal-fill.is-gold {
-      background: var(--gold-solid);
+      background: linear-gradient(90deg, #B2843D 0%, #D9B066 54%, #C29447 100%);
+      box-shadow: 0 0 8px rgba(184, 139, 68, 0.35);
     }
 
     .actual-ref-strip {
@@ -949,10 +1200,11 @@
     .ledger-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 17px;
       padding: 12px 0;
       display: flex;
       flex-direction: column;
+      box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-card);
     }
 
     /* ONE Shared Grid for Header and Every Fund Row */
@@ -1192,8 +1444,8 @@
 
     .btn-primary {
       appearance: none;
-      border: none;
-      background: var(--charcoal);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.08) 100%), var(--charcoal);
       color: var(--card);
       height: 46px;
       padding: 0 16px;
@@ -1206,6 +1458,12 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(34, 31, 27, 0.14);
+      transition: transform 0.1s ease, opacity 0.14s ease;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
     }
 
     .btn-primary:disabled { opacity: 0.45; cursor: default; }
@@ -1411,6 +1669,287 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+    .f-name-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
+    .f-code {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    .code-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    /* Smart Natural Number Input (Inline Clear + Live Formatted Hint) */
+    .field-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    .num-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .num-wrap .input-ctrl {
+      padding-right: 32px;
+    }
+
+    .num-clear {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      appearance: none;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-dim);
+      color: var(--text-sub);
+      font-size: 13px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .num-wrap.is-focused.has-val .num-clear {
+      display: inline-flex;
+    }
+
+    /* Custom Liquid Glass Date Trigger & Wheel Modal */
+    .glass-date-trigger {
+      appearance: none;
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--glass-pill);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-inner-hi), 0 1px 3px rgba(46, 44, 41, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .glass-date-trigger:active {
+      transform: scale(0.985);
+      border-color: var(--taupe);
+    }
+
+    .glass-date-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .glass-date-trigger svg {
+      width: 15px;
+      height: 15px;
+      color: var(--taupe);
+      flex-shrink: 0;
+    }
+
+    .glass-wheel-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: var(--glass-backdrop);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+      animation: fadeOverlayIn 0.18s ease;
+    }
+
+    @keyframes fadeOverlayIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .glass-wheel-sheet {
+      width: 100%;
+      max-width: 386px;
+      border-radius: 24px;
+      background: var(--glass-sheet);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 48px rgba(32, 28, 24, 0.24), inset 0 1px 0 var(--glass-inner-hi);
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: slideSheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideSheetUp {
+      from { transform: translateY(24px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .wheel-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wheel-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .wheel-quick-chips {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .wheel-chip {
+      appearance: none;
+      border: 1px solid var(--glass-lens-border);
+      background: var(--glass-pill);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 500;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .wheel-chip:active {
+      background: var(--glass-lens);
+      color: var(--text);
+    }
+
+    .wheel-stage {
+      position: relative;
+      height: 190px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .wheel-lens {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 50%;
+      height: 38px;
+      transform: translateY(-50%);
+      border-radius: 11px;
+      background: var(--glass-lens);
+      border: 1px solid var(--glass-lens-border);
+      box-shadow: inset 0 1px 0 var(--glass-inner-hi);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wheel-col {
+      position: relative;
+      height: 190px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 76px 0;
+      z-index: 2;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, #000 36%, #000 64%, rgba(0,0,0,0.45) 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, #000 36%, #000 64%, rgba(0,0,0,0.45) 82%, transparent 100%);
+    }
+
+    .wheel-col::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-item {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, color 0.14s ease, font-weight 0.14s ease;
+    }
+
+    .wheel-item.is-selected {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .wheel-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .wheel-btn-cancel {
+      appearance: none;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-lens-border);
+      background: var(--glass-pill);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .wheel-btn-ok {
+      appearance: none;
+      height: 42px;
+      border-radius: 12px;
+      border: none;
+      background: var(--charcoal);
+      color: var(--card);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -1423,15 +1962,17 @@
   <div class="auth-screen" id="auth-screen">
     <div class="auth-container" id="auth-container">
       <div class="auth-icon-box">
-        <img id="auth-icon-img" src="./icon.png?v=3" alt="个人资产">
+        <img id="auth-icon-img" src="./icon.png?v=4" alt="个人资产">
         <svg id="auth-icon-svg" class="hidden" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="120" height="120" fill="#F7F4EC"/>
-          <rect x="20" y="22" width="80" height="72" rx="12" fill="#FBF9F4" stroke="#33312E" stroke-width="3.2"/>
-          <rect x="30" y="32" width="60" height="52" rx="7" fill="#F4EEDB" stroke="#33312E" stroke-width="2.2"/>
-          <path d="M49 45L58 56L67 45M58 56V73M50 61H66M50 66H66" stroke="#33312E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="78" cy="58" r="5.5" fill="#FBF9F4" stroke="#33312E" stroke-width="2.2"/>
-          <rect x="28" y="94" width="13" height="5" rx="2.5" fill="#33312E"/>
-          <rect x="79" y="94" width="13" height="5" rx="2.5" fill="#33312E"/>
+          <rect width="120" height="120" fill="#EFEAE0"/>
+          <rect x="18" y="24" width="84" height="72" rx="14" fill="#2E2C29"/>
+          <rect x="26" y="32" width="68" height="56" rx="8" fill="#383531" stroke="#4D4842" stroke-width="1.6"/>
+          <rect x="44" y="20" width="32" height="8" rx="3" fill="#C9A25B"/>
+          <circle cx="57" cy="60" r="17" fill="#C9A25B" fill-opacity="0.22" stroke="#D5B26E" stroke-width="2.8"/>
+          <circle cx="57" cy="60" r="8" fill="#D5B26E"/>
+          <rect x="82" y="52" width="5" height="16" rx="2.5" fill="#D5B26E"/>
+          <rect x="27" y="96" width="13" height="5" rx="2.5" fill="#B6904B"/>
+          <rect x="80" y="96" width="13" height="5" rx="2.5" fill="#B6904B"/>
         </svg>
       </div>
 
@@ -1454,7 +1995,7 @@
       <form class="auth-form hidden" id="form-unlock" autocomplete="on">
         <input type="text" name="username" value="personal-asset-vault" autocomplete="username" class="hidden" aria-hidden="true">
         <div class="pw-wrap">
-          <input type="password" id="unlock-pw" class="input-ctrl" autocomplete="current-password" placeholder="输入密码" required>
+          <input type="password" id="unlock-pw" class="input-ctrl" autocomplete="current-password" enterkeyhint="go" placeholder="输入密码" required>
           <button type="button" class="pw-eye" data-eye="unlock-pw" aria-label="显示或隐藏密码"></button>
         </div>
         <div class="auth-err" id="unlock-err"></div>
@@ -1494,14 +2035,14 @@
       <h1 class="app-title">个人资产</h1>
       <div class="topbar-actions">
         <button type="button" class="icon-btn" id="btn-nav-vision" aria-label="截图识图">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 18.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3l1.6-2.5h5.8L16.5 7.5h3a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="13.5" r="3.6" fill="var(--card)"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></svg>
         </button>
         <button type="button" class="icon-btn" id="btn-nav-edit" aria-label="手动编辑">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20h7.5" stroke-opacity="0.55"/><path d="M16.2 3.8a2.1 2.1 0 0 1 3 3L8.2 17.8l-4.2 1.1 1.1-4.2L16.2 3.8z" fill="currentColor" fill-opacity="0.16"/><path d="M14.3 5.7l3 3"/></svg>
         </button>
         <button type="button" class="icon-btn" id="btn-toggle-theme" aria-label="切换深浅主题"></button>
         <button type="button" class="icon-btn" id="btn-nav-settings" aria-label="设置">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg>
         </button>
       </div>
     </header>
@@ -1517,13 +2058,11 @@
          TAB 1: 资产总览
          ===================================================== -->
     <section id="tab-overview" class="tab-pane" role="tabpanel">
-      <div class="card">
+      <div class="card card-vault">
         <div class="eyebrow-row">
           <span class="eyebrow">金融资产总计</span>
           <span class="inline-dates">
             <span>净值</span><strong id="ov-nav-date">12/23</strong>
-            <span class="inline-dates-sep">·</span>
-            <span>当前</span><strong id="ov-cur-date">12/24</strong>
           </span>
         </div>
 
@@ -1533,17 +2072,12 @@
           <span class="hero-dec" id="ov-total-dec">.00</span>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-box" id="ov-daily-box">
-            <span class="kpi-label">今日基金收益</span>
-            <span class="kpi-val num" id="ov-daily-val">0.00</span>
-            <span class="kpi-sub num" id="ov-daily-rate">0.00%</span>
-          </div>
-          <div class="kpi-box" id="ov-net-box">
-            <span class="kpi-label">较昨日净变动</span>
-            <span class="kpi-val num" id="ov-net-val">0.00</span>
-            <span class="kpi-sub num" id="ov-net-sub">已记录今日快照</span>
-          </div>
+        <div class="daily-strip" id="ov-daily-box">
+          <span class="daily-strip-label">今日基金收益</span>
+          <span class="daily-strip-right">
+            <span class="daily-strip-val num" id="ov-daily-val">0.00</span>
+            <span class="daily-strip-rate num" id="ov-daily-rate">0.00%</span>
+          </span>
         </div>
       </div>
 
@@ -1565,7 +2099,7 @@
           <span class="eyebrow num" id="ov-pnl-counts">0涨 · 0跌 · 0平</span>
         </div>
         <div class="pnl-bar" id="ov-pnl-bar"></div>
-        <div class="pnl-grid" id="ov-pnl-grid"></div>
+        <div class="pnl-list" id="ov-pnl-list"></div>
       </div>
     </section>
 
@@ -1686,19 +2220,23 @@
         <!-- Section 1: Dates & Goal -->
         <div class="card card-compact">
           <span class="eyebrow">日期与目标</span>
-          <div class="grid-2">
-            <div class="field-group">
-              <label class="field-label" for="ed-nav-date">净值截止 (MM/DD)</label>
-              <input type="text" id="ed-nav-date" class="input-ctrl num" placeholder="12/23">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="ed-cur-date">当前日期 (MM/DD)</label>
-              <input type="text" id="ed-cur-date" class="input-ctrl num" placeholder="12/24">
-            </div>
+          <div class="field-group">
+            <label class="field-label"><span>净值截止日期</span><span class="field-hint">滚轮选择</span></label>
+            <input type="hidden" id="ed-nav-date">
+            <button type="button" class="glass-date-trigger num" id="btn-ed-nav-date">
+              <span class="glass-date-trigger-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="ed-nav-date-text">12月 23日</span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
+            </button>
           </div>
           <div class="field-group">
-            <label class="field-label" for="ed-goal-amt">元旦目标金额 (元)</label>
-            <input type="text" inputmode="decimal" id="ed-goal-amt" class="input-ctrl num" placeholder="2200000">
+            <label class="field-label" for="ed-goal-amt"><span>元旦目标金额 (元)</span><span class="field-hint" id="hint-ed-goal-amt"></span></label>
+            <div class="num-wrap">
+              <input type="text" inputmode="decimal" id="ed-goal-amt" class="input-ctrl num" placeholder="直接输数字，如 2200000">
+              <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
+            </div>
           </div>
         </div>
 
@@ -1707,17 +2245,26 @@
           <span class="eyebrow">现金与在途</span>
           <div class="grid-2">
             <div class="field-group">
-              <label class="field-label" for="ed-yuebao">余额宝 (元)</label>
-              <input type="text" inputmode="decimal" id="ed-yuebao" class="input-ctrl num">
+              <label class="field-label" for="ed-yuebao"><span>余额宝</span><span class="field-hint" id="hint-ed-yuebao"></span></label>
+              <div class="num-wrap">
+                <input type="text" inputmode="decimal" id="ed-yuebao" class="input-ctrl num" placeholder="0">
+                <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
+              </div>
             </div>
             <div class="field-group">
-              <label class="field-label" for="ed-bank-cash">招行 0277 (元)</label>
-              <input type="text" inputmode="decimal" id="ed-bank-cash" class="input-ctrl num">
+              <label class="field-label" for="ed-bank-cash"><span>招行 0277</span><span class="field-hint" id="hint-ed-bank-cash"></span></label>
+              <div class="num-wrap">
+                <input type="text" inputmode="decimal" id="ed-bank-cash" class="input-ctrl num" placeholder="0">
+                <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
+              </div>
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label" for="ed-transit">转出在途 (元)</label>
-            <input type="text" inputmode="decimal" id="ed-transit" class="input-ctrl num">
+            <label class="field-label" for="ed-transit"><span>转出在途 (元)</span><span class="field-hint" id="hint-ed-transit"></span></label>
+            <div class="num-wrap">
+              <input type="text" inputmode="decimal" id="ed-transit" class="input-ctrl num" placeholder="0">
+              <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
+            </div>
           </div>
         </div>
 
@@ -1756,9 +2303,9 @@
         <div id="vision-step-upload" style="display:flex;flex-direction:column;gap:12px;">
           <input type="file" id="vision-file-input" accept="image/*" multiple class="hidden">
           <div class="upload-zone" id="vision-upload-trigger">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--taupe)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--taupe)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" fill="var(--taupe)" fill-opacity="0.14"/><circle cx="8.8" cy="8.8" r="1.7" fill="var(--gold)" stroke="none"/><path d="M21 15.5l-4.8-4.8a1.2 1.2 0 0 0-1.7 0L6 19.2"/></svg>
             <div style="font-size:14px;font-weight:600;color:var(--text);">点击选择截图（支持多选）</div>
-            <div style="font-size:12px;color:var(--text-sub);">支付宝基金持仓、余额宝与银行卡余额截图</div>
+            <div style="font-size:12px;color:var(--text-sub);">推荐截取带 6 位基金代码的持仓图，按代码精确更新零重复</div>
           </div>
           <div class="thumb-grid" id="vision-thumbs"></div>
           <div class="status-box" id="vision-status"></div>
@@ -1772,8 +2319,15 @@
               <strong class="num" id="rv-fund-sum" style="font-size:15px;">¥0.00</strong>
             </div>
             <div class="field-group">
-              <label class="field-label" for="rv-nav-date">净值截止日期 (MM/DD)</label>
-              <input type="text" id="rv-nav-date" class="input-ctrl num">
+              <label class="field-label"><span>净值截止日期</span><span class="field-hint">滚轮选择</span></label>
+              <input type="hidden" id="rv-nav-date">
+              <button type="button" class="glass-date-trigger num" id="btn-rv-nav-date">
+                <span class="glass-date-trigger-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span id="rv-nav-date-text">12月 23日</span>
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
+              </button>
             </div>
           </div>
 
@@ -1880,6 +2434,28 @@
     </div>
   </div>
 
+  <!-- Custom Liquid Glass Date Scroll-Wheel Modal -->
+  <div class="glass-wheel-overlay hidden" id="date-wheel-modal" role="dialog" aria-modal="true" aria-label="选择日期">
+    <div class="glass-wheel-sheet">
+      <div class="wheel-top-bar">
+        <span class="wheel-title">选择净值截止日期</span>
+        <div class="wheel-quick-chips">
+          <button type="button" class="wheel-chip" id="wheel-btn-yesterday">昨天</button>
+          <button type="button" class="wheel-chip" id="wheel-btn-today">今天</button>
+        </div>
+      </div>
+      <div class="wheel-stage">
+        <div class="wheel-lens" aria-hidden="true"></div>
+        <div class="wheel-col num" id="wheel-col-month" aria-label="月份"></div>
+        <div class="wheel-col num" id="wheel-col-day" aria-label="日期"></div>
+      </div>
+      <div class="wheel-actions">
+        <button type="button" class="wheel-btn-cancel" id="wheel-btn-cancel">取消</button>
+        <button type="button" class="wheel-btn-ok" id="wheel-btn-ok">确定</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1895,8 +2471,8 @@
 
       const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
       const EYE_OFF  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
-      const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      const ICON_SUN  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.2A8.6 8.6 0 1 1 10.8 3.4 6.8 6.8 0 0 0 20.6 13.2z" fill="currentColor" fill-opacity="0.18"/></svg>';
+      const ICON_SUN  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.6" fill="var(--gold)" fill-opacity="0.28"/><line x1="12" y1="2.2" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="21.8"/><line x1="5.1" y1="5.1" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="18.9" y2="18.9"/><line x1="2.2" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="21.8" y2="12"/><line x1="5.1" y1="18.9" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="18.9" y2="5.1"/></svg>';
 
       const API_PRESETS = {
         qwen: {
@@ -1917,18 +2493,46 @@
         }
       };
 
-      const VISION_PROMPT = [
-        '你是一个精准的中文金融截图提取助手。请从用户上传的支付宝基金持仓、余额宝或银行卡截图中提取数据，严格只返回纯 JSON，不要任何 markdown 标记或额外解释：',
-        '{',
-        '  "navDate": "MM/DD 或 null",',
-        '  "yuebao": 数字或null,',
-        '  "bankCash": 数字或null,',
-        '  "funds": [',
-        '    {"name": "基金全称", "category": "纯债|混合|权益", "amount": 持仓金额数字, "dailyPnl": 最新盈亏数字, "dailyRate": 涨跌幅数字(如0.05或-0.15)}',
-        '  ]',
-        '}',
-        '规则：1) 所有金额与盈亏保留两位小数，亏损为负数；2) 若未出现某项则填 null；3) 同名基金自动去重。'
-      ].join('\n');
+      function normalizeFundCode(raw) {
+        const m = String(raw || '').match(/\d{6}/);
+        return m ? m[0] : '';
+      }
+
+      function normalizeFundName(raw) {
+        return String(raw || '')
+          .replace(/[\s\u00A0]+/g, '')
+          .replace(/[（(][^）)]*[）)]/g, function (seg) {
+            return /\d{6}/.test(seg) ? '' : seg;
+          })
+          .replace(/[…\.·•\-—_]+$/g, '')
+          .toLowerCase();
+      }
+
+      function buildVisionPrompt() {
+        const existingList = (vault && vault.data && Array.isArray(vault.data.funds) && vault.data.funds.length)
+          ? vault.data.funds.map(function (f) {
+              return (f.code ? '[' + f.code + '] ' : '') + f.name + '（' + (f.category || '纯债') + '）';
+            }).join('；')
+          : '暂无';
+
+        return [
+          '你是一个精准的中文金融截图提取助手。请从用户上传的支付宝/天天基金等持仓截图、余额宝或银行卡截图中提取数据，严格只返回纯 JSON，不要任何 markdown 标记或额外解释：',
+          '{',
+          '  "navDate": "MM/DD 或 null",',
+          '  "yuebao": 数字或null,',
+          '  "bankCash": 数字或null,',
+          '  "funds": [',
+          '    {"code": "6位基金代码字符串或null", "name": "基金名称", "category": "纯债|混合|权益", "amount": 持仓金额数字, "dailyPnl": 最新盈亏数字, "dailyRate": 涨跌幅数字(如0.05或-0.15)}',
+          '  ]',
+          '}',
+          '用户账本已有基金参考：' + existingList,
+          '规则：',
+          '1) **优先精准提取 6 位基金代码**放入 code 字段（如 "001234"），若截图未出现代码则填 null；',
+          '2) 所有金额与盈亏保留两位小数，亏损填负数；未出现的字段填 null；',
+          '3) 多张翻页截图若拍到同一只基金（同代码或同名），必须自动合并去重，只保留一条；',
+          '4) 若识别到的基金与用户账本已有基金为同一只，请尽量沿用其标准名称与分类。'
+        ].join('\n');
+      }
 
       function $(id) { return document.getElementById(id); }
       function round2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
@@ -1964,6 +2568,119 @@
         });
       }
       function uid(p) { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+
+      function fmtDateLabel(mmdd) {
+        const m = String(mmdd || '').match(/(\d{1,2})[\/\-月](\d{1,2})/);
+        if (!m) return '选择日期';
+        const mon = Math.max(1, Math.min(12, parseInt(m[1], 10)));
+        const day = Math.max(1, Math.min(31, parseInt(m[2], 10)));
+        return String(mon).padStart(2, '0') + '月 ' + String(day).padStart(2, '0') + '日';
+      }
+
+      function setNavDateField(hiddenId, textId, mmdd) {
+        const clean = (function () {
+          const m = String(mmdd || '').match(/(\d{1,2})[\/\-月](\d{1,2})/);
+          if (!m) return '';
+          const mon = Math.max(1, Math.min(12, parseInt(m[1], 10)));
+          const day = Math.max(1, Math.min(31, parseInt(m[2], 10)));
+          return String(mon).padStart(2, '0') + '/' + String(day).padStart(2, '0');
+        })();
+        if ($(hiddenId)) $(hiddenId).value = clean;
+        if ($(textId)) $(textId).textContent = clean ? fmtDateLabel(clean) : '选择日期';
+      }
+
+      function formatEditableNum(n) {
+        const v = round2(n);
+        if (v === 0) return '0.00';
+        return v.toFixed(2);
+      }
+
+      function stripTrailingDecimalZeros(str) {
+        const v = parseNum(str, NaN);
+        if (isNaN(v) || v === 0) return '';
+        return String(round2(v));
+      }
+
+      function sanitizeDecimalInput(raw) {
+        let s = String(raw || '').replace(/[^\d.]/g, '');
+        const dotIdx = s.indexOf('.');
+        if (dotIdx !== -1) {
+          const intPart = s.slice(0, dotIdx);
+          const decPart = s.slice(dotIdx + 1).replace(/\./g, '').slice(0, 2);
+          s = (intPart === '' ? '0' : intPart) + '.' + decPart;
+        }
+        return s;
+      }
+
+      function formatNumHint(val, mode) {
+        const v = round2(val);
+        if (mode === 'rate') {
+          return v.toFixed(2) + '%';
+        }
+        if (v >= 10000) {
+          return '¥' + fmtMoney(v) + '（' + fmtWan(v) + '）';
+        }
+        return '¥' + fmtMoney(v);
+      }
+
+      function bindSmartNumberInput(inputEl, options) {
+        if (!inputEl || inputEl.dataset.smartBound === '1') return;
+        inputEl.dataset.smartBound = '1';
+        const opts = options || {};
+        const wrap = inputEl.closest('.num-wrap');
+        const clearBtn = wrap ? wrap.querySelector('.num-clear') : null;
+        const hintEl = opts.hintEl || null;
+        const mode = opts.mode || 'money';
+
+        function syncState() {
+          if (wrap) wrap.classList.toggle('has-val', inputEl.value.trim().length > 0);
+          if (hintEl) {
+            const numVal = parseNum(inputEl.value, 0);
+            hintEl.textContent = formatNumHint(numVal, mode);
+          }
+        }
+
+        inputEl.addEventListener('focus', function () {
+          if (wrap) wrap.classList.add('is-focused');
+          const clean = stripTrailingDecimalZeros(inputEl.value);
+          inputEl.value = clean;
+          syncState();
+          setTimeout(function () {
+            try { inputEl.select(); } catch (e) {}
+          }, 15);
+        });
+
+        inputEl.addEventListener('input', function () {
+          const sanitized = sanitizeDecimalInput(inputEl.value);
+          if (sanitized !== inputEl.value) {
+            inputEl.value = sanitized;
+          }
+          syncState();
+          if (opts.onChange) opts.onChange(parseNum(inputEl.value, 0));
+        });
+
+        inputEl.addEventListener('blur', function () {
+          setTimeout(function () {
+            if (wrap) wrap.classList.remove('is-focused');
+          }, 120);
+          const numVal = parseNum(inputEl.value, 0);
+          inputEl.value = formatEditableNum(numVal);
+          syncState();
+          if (opts.onChange) opts.onChange(numVal);
+        });
+
+        if (clearBtn) {
+          clearBtn.addEventListener('pointerdown', function (e) {
+            e.preventDefault();
+            inputEl.value = '';
+            inputEl.focus();
+            syncState();
+            if (opts.onChange) opts.onChange(0);
+          });
+        }
+
+        syncState();
+      }
 
       function createDefaultVault() {
         return {
@@ -2205,6 +2922,9 @@
         const out = v || def;
         if (!out.data) out.data = def.data;
         if (!Array.isArray(out.data.funds)) out.data.funds = [];
+        out.data.funds.forEach(function (f) {
+          f.code = normalizeFundCode(f.code);
+        });
         if (!Array.isArray(out.data.cashflows)) out.data.cashflows = [];
         if (!out.data.snapshots || typeof out.data.snapshots !== 'object') out.data.snapshots = {};
         if (!out.apiConfig) out.apiConfig = def.apiConfig;
@@ -2235,9 +2955,9 @@
         let fundDaily = 0;
         let upCnt = 0, dnCnt = 0, flatCnt = 0;
         const cats = {
-          '纯债': { sum: 0, count: 0 },
-          '混合': { sum: 0, count: 0 },
-          '权益': { sum: 0, count: 0 }
+          '纯债': { sum: 0, amount: 0, count: 0 },
+          '混合': { sum: 0, amount: 0, count: 0 },
+          '权益': { sum: 0, amount: 0, count: 0 }
         };
 
         (d.funds || []).forEach(function (f) {
@@ -2250,6 +2970,7 @@
           else flatCnt++;
           const c = cats[f.category] ? f.category : '纯债';
           cats[c].sum = round2(cats[c].sum + pnl);
+          cats[c].amount = round2(cats[c].amount + amt);
           cats[c].count++;
         });
 
@@ -2315,7 +3036,6 @@
 
         /* --- TAB 1: OVERVIEW --- */
         $('ov-nav-date').textContent = d.navDate || '--/--';
-        $('ov-cur-date').textContent = d.curDate || '--/--';
 
         const parts = fmtMoney(m.totalAssets).split('.');
         $('ov-total-int').textContent = parts[0];
@@ -2327,19 +3047,9 @@
         else if (m.fundDaily < 0) dailyBox.classList.add('is-dn');
 
         $('ov-daily-val').textContent = fmtSigned(m.fundDaily);
-        $('ov-daily-val').className = 'kpi-val num ' + toneCls(m.fundDaily);
+        $('ov-daily-val').className = 'daily-strip-val num ' + toneCls(m.fundDaily);
         $('ov-daily-rate').textContent = fmtRate(m.fundDailyRate);
-        $('ov-daily-rate').className = 'kpi-sub num ' + toneCls(m.fundDaily);
-
-        if (m.netDelta !== null) {
-          $('ov-net-val').textContent = fmtSigned(m.netDelta);
-          $('ov-net-val').className = 'kpi-val num ' + toneCls(m.netDelta);
-          $('ov-net-sub').textContent = '对比 ' + m.netDeltaDate;
-        } else {
-          $('ov-net-val').textContent = '0.00';
-          $('ov-net-val').className = 'kpi-val num c-muted';
-          $('ov-net-sub').textContent = '已记录今日快照';
-        }
+        $('ov-daily-rate').className = 'daily-strip-rate num ' + toneCls(m.fundDaily);
 
         // Asset Distribution
         const pFund = m.totalAssets > 0 ? (m.fundTotal / m.totalAssets) * 100 : 0;
@@ -2358,10 +3068,10 @@
           '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--stone);"></span>转出在途</span><span class="alloc-pct num">' + pTran.toFixed(2) + '%</span><span class="alloc-amt num">' + fmtMoney(m.inTransit) + '</span></div>';
 
         $('ov-cash-strip').innerHTML =
-          '<span class="cash-item">余额宝 <strong>' + fmtMoney(m.yuebao) + '</strong></span>' +
-          '<span class="cash-item">招行 0277 <strong>' + fmtMoney(m.bankCash) + '</strong></span>';
+          '<span class="cash-item"><span class="cash-label">余额宝</span><strong class="num">' + fmtMoney(m.yuebao) + '</strong></span>' +
+          '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + fmtMoney(m.bankCash) + '</strong></span>';
 
-        // Daily P&L Distribution
+        // Daily P&L Distribution (3-Row Refined List)
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
         const totalCnt = Math.max(1, m.upCnt + m.dnCnt + m.flatCnt);
         $('ov-pnl-bar').innerHTML =
@@ -2369,9 +3079,20 @@
           '<div class="pnl-seg-dn" style="width:' + ((m.dnCnt / totalCnt) * 100).toFixed(2) + '%;"></div>' +
           '<div class="pnl-seg-flat" style="width:' + ((m.flatCnt / totalCnt) * 100).toFixed(2) + '%;"></div>';
 
-        $('ov-pnl-grid').innerHTML = ['纯债', '混合', '权益'].map(function (cat) {
+        $('ov-pnl-list').innerHTML = ['纯债', '混合', '权益'].map(function (cat) {
           const c = m.cats[cat];
-          return '<div class="pnl-cell"><div class="pnl-cell-top"><span>' + cat + '</span><span class="num">' + c.count + '只</span></div><div class="pnl-cell-val num ' + toneCls(c.sum) + '">' + fmtSigned(c.sum) + '</div></div>';
+          const prevAmt = round2(c.amount - c.sum);
+          const catRate = prevAmt > 0 ? (c.sum / prevAmt) * 100 : 0;
+          const dotCls = c.sum > 0 ? 'is-up' : (c.sum < 0 ? 'is-dn' : 'is-flat');
+          return '<div class="pnl-row">' +
+            '<span class="pnl-cat-wrap">' +
+              '<span class="pnl-dot ' + dotCls + '"></span>' +
+              '<span class="pnl-cat-name">' + cat + '</span>' +
+              '<span class="pnl-cat-cnt num">' + c.count + '只</span>' +
+            '</span>' +
+            '<span class="pnl-cat-rate num ' + toneCls(c.sum) + '">' + (c.count > 0 ? fmtRate(catRate) : '--') + '</span>' +
+            '<span class="pnl-cat-val num ' + toneCls(c.sum) + '">' + fmtSigned(c.sum) + '</span>' +
+          '</div>';
         }).join('');
 
         /* --- TAB 2: GOAL & SIMULATOR --- */
@@ -2421,7 +3142,7 @@
             const row = document.createElement('div');
             row.className = 'fund-grid fund-row';
             row.innerHTML =
-              '<span class="f-name">' + esc(f.name) + '</span>' +
+              '<span class="f-name-wrap"><span class="f-name">' + esc(f.name) + '</span>' + (f.code ? '<span class="f-code num">' + esc(f.code) + '</span>' : '') + '</span>' +
               '<span class="f-hold num">' + fmtWan(f.amount) + '</span>' +
               '<span class="f-pnl num ' + toneCls(pnl) + '">' + fmtSigned(pnl) + '</span>' +
               '<span class="f-pct num' + pctCls + '">' + fmtRate(rate) + '</span>';
@@ -2510,7 +3231,10 @@
             '</div>' +
             '<div class="grid-2">' +
               '<input type="text" class="input-ctrl" data-cf-name="' + idx + '" value="' + esc(cf.name) + '" placeholder="名称">' +
-              '<input type="text" inputmode="decimal" class="input-ctrl num" data-cf-amt="' + idx + '" value="' + Math.abs(round2(cf.amount)).toFixed(2) + '" placeholder="正数金额">' +
+              '<div class="num-wrap">' +
+                '<input type="text" inputmode="decimal" class="input-ctrl num" data-cf-amt="' + idx + '" value="' + Math.abs(round2(cf.amount)).toFixed(2) + '" placeholder="0">' +
+                '<button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>' +
+              '</div>' +
             '</div>';
           root.appendChild(div);
         });
@@ -2533,8 +3257,10 @@
           });
         });
         root.querySelectorAll('[data-cf-amt]').forEach(function (inp) {
-          inp.addEventListener('input', function () {
-            editDraft.cashflows[Number(inp.dataset.cfAmt)].amount = Math.abs(parseNum(inp.value, 0));
+          const idx = Number(inp.dataset.cfAmt);
+          bindSmartNumberInput(inp, {
+            mode: 'money',
+            onChange: function (v) { editDraft.cashflows[idx].amount = Math.abs(v); }
           });
         });
       }
@@ -2560,12 +3286,15 @@
               '</div>' +
               '<button type="button" class="del-mini" data-f-del="' + idx + '">删除</button>' +
             '</div>' +
-            '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="基金名称">' +
-            '<div class="grid-2">' +
-              '<div class="field-group"><label class="field-label">持仓金额 (元)</label><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '"></div>' +
-              '<div class="field-group"><label class="field-label">最新盈亏 (元)</label><input type="text" inputmode="decimal" class="input-ctrl num" data-f-pnl="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '"></div>' +
+            '<div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;">' +
+              '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="基金名称">' +
+              '<input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-f-code="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码">' +
             '</div>' +
-            '<div class="field-group"><label class="field-label">涨跌幅 (%)</label><input type="text" inputmode="decimal" class="input-ctrl num" data-f-rate="' + idx + '" value="' + Math.abs(round2(f.dailyRate)).toFixed(2) + '"></div>';
+            '<div class="grid-2">' +
+              '<div class="field-group"><label class="field-label"><span>持仓金额</span><span class="field-hint" data-f-amt-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+              '<div class="field-group"><label class="field-label"><span>最新盈亏</span><span class="field-hint" data-f-pnl-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-pnl="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+            '</div>' +
+            '<div class="field-group"><label class="field-label"><span>涨跌幅 (%)</span><span class="field-hint" data-f-rate-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-rate="' + idx + '" value="' + Math.abs(round2(f.dailyRate)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>';
           root.appendChild(div);
         });
 
@@ -2590,21 +3319,43 @@
         root.querySelectorAll('[data-f-name]').forEach(function (el) {
           el.addEventListener('input', function () { editDraft.funds[Number(el.dataset.fName)].name = el.value; });
         });
+        root.querySelectorAll('[data-f-code]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const cleaned = el.value.replace(/\D/g, '').slice(0, 6);
+            if (cleaned !== el.value) el.value = cleaned;
+            editDraft.funds[Number(el.dataset.fCode)].code = cleaned;
+          });
+        });
         root.querySelectorAll('[data-f-amt]').forEach(function (el) {
-          el.addEventListener('input', function () { editDraft.funds[Number(el.dataset.fAmt)].amount = Math.abs(parseNum(el.value, 0)); });
+          const idx = Number(el.dataset.fAmt);
+          bindSmartNumberInput(el, {
+            mode: 'money',
+            hintEl: root.querySelector('[data-f-amt-hint="' + idx + '"]'),
+            onChange: function (v) { editDraft.funds[idx].amount = Math.abs(v); }
+          });
         });
         root.querySelectorAll('[data-f-pnl]').forEach(function (el) {
-          el.addEventListener('input', function () {
-            const f = editDraft.funds[Number(el.dataset.fPnl)];
-            const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
-            f.dailyPnl = round2(Math.abs(parseNum(el.value, 0)) * s);
+          const idx = Number(el.dataset.fPnl);
+          bindSmartNumberInput(el, {
+            mode: 'money',
+            hintEl: root.querySelector('[data-f-pnl-hint="' + idx + '"]'),
+            onChange: function (v) {
+              const f = editDraft.funds[idx];
+              const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
+              f.dailyPnl = round2(Math.abs(v) * s);
+            }
           });
         });
         root.querySelectorAll('[data-f-rate]').forEach(function (el) {
-          el.addEventListener('input', function () {
-            const f = editDraft.funds[Number(el.dataset.fRate)];
-            const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
-            f.dailyRate = round2(Math.abs(parseNum(el.value, 0)) * s);
+          const idx = Number(el.dataset.fRate);
+          bindSmartNumberInput(el, {
+            mode: 'rate',
+            hintEl: root.querySelector('[data-f-rate-hint="' + idx + '"]'),
+            onChange: function (v) {
+              const f = editDraft.funds[idx];
+              const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
+              f.dailyRate = round2(Math.abs(v) * s);
+            }
           });
         });
 
@@ -2617,15 +3368,18 @@
       function openEditSubpage(focusSection, focusFundId) {
         if (!vault) return;
         editDraft = JSON.parse(JSON.stringify(vault.data));
-        $('ed-nav-date').value = editDraft.navDate || '';
-        $('ed-cur-date').value = editDraft.curDate || '';
+        setNavDateField('ed-nav-date', 'ed-nav-date-text', editDraft.navDate || '');
         $('ed-goal-amt').value = round2(editDraft.goalAmount).toFixed(2);
         $('ed-yuebao').value = round2(editDraft.yuebao).toFixed(2);
         $('ed-bank-cash').value = round2(editDraft.bankCash).toFixed(2);
         $('ed-transit').value = round2(editDraft.inTransit).toFixed(2);
+        $('hint-ed-goal-amt').textContent = formatNumHint(editDraft.goalAmount, 'money');
+        $('hint-ed-yuebao').textContent = formatNumHint(editDraft.yuebao, 'money');
+        $('hint-ed-bank-cash').textContent = formatNumHint(editDraft.bankCash, 'money');
+        $('hint-ed-transit').textContent = formatNumHint(editDraft.inTransit, 'money');
 
         if (focusSection === 'add-fund') {
-          const nf = { id: uid('f'), name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
+          const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
           editDraft.funds.unshift(nf);
           focusFundId = nf.id;
         }
@@ -2712,10 +3466,11 @@
         if (!apiKey) throw new Error('请先在设置中填写 API Key');
         if (!endpoint) throw new Error('请先在设置中填写 Endpoint URL');
 
+        const promptText = buildVisionPrompt();
         let text = '';
         if (cfg.provider === 'gemini') {
           const url = endpoint + (endpoint.indexOf('?') === -1 ? '?key=' : '&key=') + encodeURIComponent(apiKey);
-          const parts = [{ text: VISION_PROMPT }];
+          const parts = [{ text: promptText }];
           images.forEach(function (img) { parts.push({ inline_data: { mime_type: img.mime, data: img.base64 } }); });
           const res = await fetch(url, {
             method: 'POST',
@@ -2727,7 +3482,7 @@
           const json = JSON.parse(raw);
           text = (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0].text) || '';
         } else {
-          const content = [{ type: 'text', text: VISION_PROMPT }];
+          const content = [{ type: 'text', text: promptText }];
           images.forEach(function (img) { content.push({ type: 'image_url', image_url: { url: img.dataUrl } }); });
           const res = await fetch(endpoint, {
             method: 'POST',
@@ -2746,12 +3501,25 @@
         return JSON.parse(m[0]);
       }
 
-      function matchFund(name) {
-        const n = String(name || '').replace(/\s+/g, '').toLowerCase();
-        if (!n || !vault) return null;
+      function matchFund(code, name) {
+        if (!vault || !vault.data || !Array.isArray(vault.data.funds)) return null;
+        const cleanCode = normalizeFundCode(code);
+        // 1. Strict 6-digit fund code match (100% exact, zero false duplicates)
+        if (cleanCode) {
+          const byCode = vault.data.funds.find(function (f) {
+            return normalizeFundCode(f.code) === cleanCode;
+          });
+          if (byCode) return byCode;
+        }
+        // 2. Fallback ONLY for legacy funds that haven't saved a 6-digit code yet (or when screenshot has no code)
+        const n = normalizeFundName(name);
+        if (!n) return null;
         return vault.data.funds.find(function (f) {
-          const fn = String(f.name || '').replace(/\s+/g, '').toLowerCase();
-          return fn === n || fn.indexOf(n) !== -1 || n.indexOf(fn) !== -1;
+          const fCode = normalizeFundCode(f.code);
+          if (cleanCode && fCode && fCode !== cleanCode) return false;
+          const fn = normalizeFundName(f.name);
+          if (!fn) return false;
+          return fn === n || (fn.length >= 4 && n.length >= 4 && (fn.indexOf(n) !== -1 || n.indexOf(fn) !== -1));
         }) || null;
       }
 
@@ -2768,47 +3536,101 @@
           if (visionReview.yuebao) {
             const d = document.createElement('div');
             d.className = 'edit-row-card';
-            d.innerHTML = '<label class="check-row"><input type="checkbox" id="rv-yb-c" checked><strong>余额宝</strong></label><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-yb-v" value="' + visionReview.yuebao.amount.toFixed(2) + '">';
+            d.innerHTML =
+              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-yb-c" checked><strong>余额宝</strong></label><span class="field-hint" id="hint-rv-yb"></span></div>' +
+              '<div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-yb-v" value="' + visionReview.yuebao.amount.toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div>';
             cashCard.appendChild(d);
             d.querySelector('#rv-yb-c').addEventListener('change', function (e) { visionReview.yuebao.apply = e.target.checked; });
-            d.querySelector('#rv-yb-v').addEventListener('input', function (e) { visionReview.yuebao.amount = parseNum(e.target.value, 0); });
+            bindSmartNumberInput(d.querySelector('#rv-yb-v'), {
+              mode: 'money',
+              hintEl: d.querySelector('#hint-rv-yb'),
+              onChange: function (v) { visionReview.yuebao.amount = Math.abs(v); }
+            });
           }
           if (visionReview.bankCash) {
             const d = document.createElement('div');
             d.className = 'edit-row-card';
-            d.innerHTML = '<label class="check-row"><input type="checkbox" id="rv-bk-c" checked><strong>招行 0277</strong></label><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-bk-v" value="' + visionReview.bankCash.amount.toFixed(2) + '">';
+            d.innerHTML =
+              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-bk-c" checked><strong>招行 0277</strong></label><span class="field-hint" id="hint-rv-bk"></span></div>' +
+              '<div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-bk-v" value="' + visionReview.bankCash.amount.toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div>';
             cashCard.appendChild(d);
             d.querySelector('#rv-bk-c').addEventListener('change', function (e) { visionReview.bankCash.apply = e.target.checked; });
-            d.querySelector('#rv-bk-v').addEventListener('input', function (e) { visionReview.bankCash.amount = parseNum(e.target.value, 0); });
+            bindSmartNumberInput(d.querySelector('#rv-bk-v'), {
+              mode: 'money',
+              hintEl: d.querySelector('#hint-rv-bk'),
+              onChange: function (v) { visionReview.bankCash.amount = Math.abs(v); }
+            });
           }
         }
 
         const hasFunds = visionReview.funds.length > 0;
         fundsCard.classList.toggle('hidden', !hasFunds);
         if (hasFunds) {
-          fundsCard.innerHTML = '<span class="eyebrow">基金核对（' + visionReview.funds.length + ' 只）</span>';
+          fundsCard.innerHTML = '<span class="eyebrow">基金核对（' + visionReview.funds.length + ' 只，已自动按代码去重）</span>';
           visionReview.funds.forEach(function (f, idx) {
+            const isNeg = round2(f.dailyPnl) < 0;
             const d = document.createElement('div');
             d.className = 'edit-row-card';
             d.innerHTML =
               '<div class="edit-row-top">' +
-                '<label class="check-row" style="min-width:0;flex:1;"><input type="checkbox" data-rvc="' + idx + '" checked><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(f.name) + '</span></label>' +
+                '<label class="check-row" style="min-width:0;flex:1;"><input type="checkbox" data-rvc="' + idx + '"' + (f.apply ? ' checked' : '') + '><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;">' + esc(f.name) + '</span></label>' +
+                (f.code ? '<span class="code-badge num">' + esc(f.code) + '</span>' : '') +
                 '<span class="status-pill">' + (f.matchedId ? '更新' : '新增') + '</span>' +
               '</div>' +
+              '<div style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;">' +
+                '<input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-rvcode="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码" style="min-height:34px;font-size:12.5px;padding:4px 8px;">' +
+                '<div class="sign-toggle" style="justify-self:end;">' +
+                  '<button type="button" class="sign-btn is-pos' + (!isNeg ? ' is-active' : '') + '" data-rvsign="' + idx + '" data-val="1">盈 +</button>' +
+                  '<button type="button" class="sign-btn is-neg' + (isNeg ? ' is-active' : '') + '" data-rvsign="' + idx + '" data-val="-1">亏 -</button>' +
+                '</div>' +
+              '</div>' +
               '<div class="grid-2">' +
-                '<div class="field-group"><label class="field-label">持仓金额</label><input type="text" inputmode="decimal" class="input-ctrl num" data-rva="' + idx + '" value="' + f.amount.toFixed(2) + '"></div>' +
-                '<div class="field-group"><label class="field-label">最新盈亏</label><input type="text" inputmode="decimal" class="input-ctrl num" data-rvp="' + idx + '" value="' + f.dailyPnl.toFixed(2) + '"></div>' +
+                '<div class="field-group"><label class="field-label"><span>持仓金额</span><span class="field-hint" data-rva-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-rva="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+                '<div class="field-group"><label class="field-label"><span>最新盈亏</span><span class="field-hint" data-rvp-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-rvp="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
               '</div>';
             fundsCard.appendChild(d);
           });
           fundsCard.querySelectorAll('[data-rvc]').forEach(function (el) {
             el.addEventListener('change', function () { visionReview.funds[Number(el.dataset.rvc)].apply = el.checked; updateVisionSum(); });
           });
+          fundsCard.querySelectorAll('[data-rvcode]').forEach(function (el) {
+            el.addEventListener('input', function () {
+              const idx = Number(el.dataset.rvcode);
+              const cleaned = el.value.replace(/\D/g, '').slice(0, 6);
+              if (cleaned !== el.value) el.value = cleaned;
+              visionReview.funds[idx].code = cleaned;
+              const matched = matchFund(cleaned, visionReview.funds[idx].name);
+              visionReview.funds[idx].matchedId = matched ? matched.id : null;
+              if (matched) visionReview.funds[idx].name = matched.name;
+            });
+          });
+          fundsCard.querySelectorAll('[data-rvsign]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              const idx = Number(b.dataset.rvsign);
+              const s = Number(b.dataset.val);
+              visionReview.funds[idx].dailyPnl = round2(Math.abs(round2(visionReview.funds[idx].dailyPnl)) * s);
+              visionReview.funds[idx].dailyRate = round2(Math.abs(round2(visionReview.funds[idx].dailyRate)) * s);
+              renderVisionReview();
+            });
+          });
           fundsCard.querySelectorAll('[data-rva]').forEach(function (el) {
-            el.addEventListener('input', function () { visionReview.funds[Number(el.dataset.rva)].amount = parseNum(el.value, 0); updateVisionSum(); });
+            const idx = Number(el.dataset.rva);
+            bindSmartNumberInput(el, {
+              mode: 'money',
+              hintEl: fundsCard.querySelector('[data-rva-hint="' + idx + '"]'),
+              onChange: function (v) { visionReview.funds[idx].amount = Math.abs(v); updateVisionSum(); }
+            });
           });
           fundsCard.querySelectorAll('[data-rvp]').forEach(function (el) {
-            el.addEventListener('input', function () { visionReview.funds[Number(el.dataset.rvp)].dailyPnl = parseNum(el.value, 0); });
+            const idx = Number(el.dataset.rvp);
+            bindSmartNumberInput(el, {
+              mode: 'money',
+              hintEl: fundsCard.querySelector('[data-rvp-hint="' + idx + '"]'),
+              onChange: function (v) {
+                const s = round2(visionReview.funds[idx].dailyPnl) < 0 ? -1 : 1;
+                visionReview.funds[idx].dailyPnl = round2(Math.abs(v) * s);
+              }
+            });
           });
         }
         updateVisionSum();
@@ -2828,7 +3650,7 @@
       $('auth-icon-img').addEventListener('error', function () {
         if (!triedJpg) {
           triedJpg = true;
-          $('auth-icon-img').src = './icon.jpg?v=3';
+          $('auth-icon-img').src = './icon.jpg?v=4';
         } else {
           $('auth-icon-img').classList.add('hidden');
           $('auth-icon-svg').classList.remove('hidden');
@@ -2967,20 +3789,24 @@
         renderEditFlows();
       });
       $('btn-ed-add-fund').addEventListener('click', function () {
-        const nf = { id: uid('f'), name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
+        const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
         editDraft.funds.unshift(nf);
         renderEditFunds(nf.id);
       });
       $('btn-edit-save').addEventListener('click', async function () {
         if (!vault || !editDraft) return;
         editDraft.navDate = $('ed-nav-date').value.trim() || editDraft.navDate;
-        editDraft.curDate = $('ed-cur-date').value.trim() || editDraft.curDate;
         editDraft.goalAmount = Math.abs(parseNum($('ed-goal-amt').value, 2200000));
         editDraft.yuebao = Math.abs(parseNum($('ed-yuebao').value, 0));
         editDraft.bankCash = Math.abs(parseNum($('ed-bank-cash').value, 0));
         editDraft.inTransit = Math.abs(parseNum($('ed-transit').value, 0));
         editDraft.cashflows = editDraft.cashflows.filter(function (c) { return c.name && c.name.trim(); });
-        editDraft.funds = editDraft.funds.filter(function (f) { return f.name && f.name.trim(); });
+        editDraft.funds = editDraft.funds
+          .filter(function (f) { return f.name && f.name.trim(); })
+          .map(function (f) {
+            f.code = normalizeFundCode(f.code);
+            return f;
+          });
         vault.data = editDraft;
         await persistVault();
         renderAll();
@@ -3009,30 +3835,56 @@
         box.textContent = '正在调用视觉模型解析截图...';
         try {
           const parsed = await callVisionApi(visionImages);
+          const rawFunds = Array.isArray(parsed.funds) ? parsed.funds : [];
+          const dedupedFunds = [];
+          const seenKeyMap = {};
+
+          rawFunds.forEach(function (f) {
+            const code = normalizeFundCode(f.code) || normalizeFundCode(f.name);
+            const m = matchFund(code, f.name);
+            const finalCode = code || (m ? normalizeFundCode(m.code) : '');
+            const amt = parseNum(f.amount, 0);
+            const pnl = parseNum(f.dailyPnl, 0);
+            const prev = round2(amt - pnl);
+            const rate = (f.dailyRate !== null && f.dailyRate !== undefined)
+              ? parseNum(f.dailyRate, 0)
+              : (prev > 0 ? round2((pnl / prev) * 100) : 0);
+
+            const entry = {
+              apply: true,
+              matchedId: m ? m.id : null,
+              code: finalCode,
+              name: m ? m.name : String(f.name || '未命名基金').replace(/\s*\d{6}\s*/g, '').trim() || '未命名基金',
+              category: (f.category === '纯债' || f.category === '混合' || f.category === '权益') ? f.category : (m ? m.category : '纯债'),
+              amount: amt,
+              dailyPnl: pnl,
+              dailyRate: rate
+            };
+
+            const dedupeKey = finalCode
+              ? 'code:' + finalCode
+              : (entry.matchedId ? 'id:' + entry.matchedId : 'name:' + normalizeFundName(entry.name));
+
+            if (seenKeyMap[dedupeKey] !== undefined) {
+              const prevEntry = dedupedFunds[seenKeyMap[dedupeKey]];
+              if (entry.amount > 0 && prevEntry.amount === 0) {
+                dedupedFunds[seenKeyMap[dedupeKey]] = entry;
+              } else if (!prevEntry.code && entry.code) {
+                prevEntry.code = entry.code;
+              }
+              return;
+            }
+            seenKeyMap[dedupeKey] = dedupedFunds.length;
+            dedupedFunds.push(entry);
+          });
+
           visionReview = {
             navDate: parsed.navDate || vault.data.navDate,
             yuebao: parsed.yuebao !== null && parsed.yuebao !== undefined ? { apply: true, amount: parseNum(parsed.yuebao, 0) } : null,
             bankCash: parsed.bankCash !== null && parsed.bankCash !== undefined ? { apply: true, amount: parseNum(parsed.bankCash, 0) } : null,
-            funds: (Array.isArray(parsed.funds) ? parsed.funds : []).map(function (f) {
-              const m = matchFund(f.name);
-              const amt = parseNum(f.amount, 0);
-              const pnl = parseNum(f.dailyPnl, 0);
-              const prev = round2(amt - pnl);
-              const rate = (f.dailyRate !== null && f.dailyRate !== undefined)
-                ? parseNum(f.dailyRate, 0)
-                : (prev > 0 ? round2((pnl / prev) * 100) : 0);
-              return {
-                apply: true,
-                matchedId: m ? m.id : null,
-                name: m ? m.name : String(f.name || '未命名基金'),
-                category: (f.category === '纯债' || f.category === '混合' || f.category === '权益') ? f.category : (m ? m.category : '纯债'),
-                amount: amt,
-                dailyPnl: pnl,
-                dailyRate: rate
-              };
-            })
+            funds: dedupedFunds
           };
-          $('rv-nav-date').value = visionReview.navDate || '';
+          setNavDateField('rv-nav-date', 'rv-nav-date-text', visionReview.navDate || '');
           renderVisionReview();
           $('vision-step-upload').classList.add('hidden');
           $('vision-step-review').classList.remove('hidden');
@@ -3058,14 +3910,33 @@
         const keep = {};
         visionReview.funds.forEach(function (f) {
           if (!f.apply) return;
+          const cleanCode = normalizeFundCode(f.code);
+          let target = null;
           if (f.matchedId) {
-            keep[f.matchedId] = true;
-            const t = d.funds.find(function (x) { return x.id === f.matchedId; });
-            if (t) { t.amount = f.amount; t.dailyPnl = f.dailyPnl; t.dailyRate = f.dailyRate; t.category = f.category; }
+            target = d.funds.find(function (x) { return x.id === f.matchedId; }) || null;
+          }
+          if (!target && cleanCode) {
+            target = d.funds.find(function (x) { return normalizeFundCode(x.code) === cleanCode; }) || null;
+          }
+          if (target) {
+            keep[target.id] = true;
+            if (cleanCode) target.code = cleanCode;
+            target.amount = f.amount;
+            target.dailyPnl = f.dailyPnl;
+            target.dailyRate = f.dailyRate;
+            target.category = f.category;
           } else {
             const nid = uid('f');
             keep[nid] = true;
-            d.funds.push({ id: nid, name: f.name, category: f.category, amount: f.amount, dailyPnl: f.dailyPnl, dailyRate: f.dailyRate });
+            d.funds.push({
+              id: nid,
+              code: cleanCode,
+              name: f.name,
+              category: f.category,
+              amount: f.amount,
+              dailyPnl: f.dailyPnl,
+              dailyRate: f.dailyRate
+            });
           }
         });
         if (removeMissing) d.funds = d.funds.filter(function (f) { return !!keep[f.id]; });
@@ -3187,6 +4058,204 @@
         $('chpw-new1').value = '';
         $('chpw-new2').value = '';
         showToast('密码已修改');
+      });
+
+      /* =========================================================
+         10b. iOS Auth Keyboard Avoidance + Liquid Glass Date Wheel
+         ========================================================= */
+      (function initAuthKeyboardAvoidance() {
+        const authEl = $('auth-screen');
+        const authInputs = ['unlock-pw', 'setup-pw1', 'setup-pw2']
+          .map(function (id) { return $(id); })
+          .filter(Boolean);
+
+        function syncAuthViewport() {
+          if (!authEl || authEl.classList.contains('hidden')) return;
+          const vv = window.visualViewport;
+          const focused = authInputs.indexOf(document.activeElement) !== -1;
+          if (vv) {
+            const kbVisible = focused || (window.innerHeight - vv.height > 120);
+            authEl.classList.toggle('is-kb-open', kbVisible);
+            authEl.style.height = kbVisible ? Math.round(vv.height) + 'px' : '';
+            authEl.style.top = kbVisible ? Math.round(vv.offsetTop) + 'px' : '0px';
+          } else {
+            authEl.classList.toggle('is-kb-open', focused);
+          }
+        }
+
+        authInputs.forEach(function (inp) {
+          inp.addEventListener('focus', function () {
+            syncAuthViewport();
+            setTimeout(syncAuthViewport, 160);
+            setTimeout(syncAuthViewport, 360);
+          });
+          inp.addEventListener('blur', function () {
+            setTimeout(syncAuthViewport, 120);
+          });
+        });
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', syncAuthViewport);
+          window.visualViewport.addEventListener('scroll', syncAuthViewport);
+        }
+      })();
+
+      // Bind static smart number inputs on Edit Subpage
+      bindSmartNumberInput($('ed-goal-amt'), { mode: 'money', hintEl: $('hint-ed-goal-amt') });
+      bindSmartNumberInput($('ed-yuebao'), { mode: 'money', hintEl: $('hint-ed-yuebao') });
+      bindSmartNumberInput($('ed-bank-cash'), { mode: 'money', hintEl: $('hint-ed-bank-cash') });
+      bindSmartNumberInput($('ed-transit'), { mode: 'money', hintEl: $('hint-ed-transit') });
+
+      // Custom Liquid Glass Date Scroll-Wheel Controller
+      const DateWheel = (function () {
+        const modal = $('date-wheel-modal');
+        const colM = $('wheel-col-month');
+        const colD = $('wheel-col-day');
+        const ITEM_H = 38;
+        let selMonth = 12;
+        let selDay = 24;
+        let onConfirmCb = null;
+        let scrollTimerM = null;
+        let scrollTimerD = null;
+
+        function daysInMonth(m) {
+          if (m === 2) return 29;
+          if (m === 4 || m === 6 || m === 9 || m === 11) return 30;
+          return 31;
+        }
+
+        function buildColumn(colEl, count, suffix, currentVal, onPick) {
+          colEl.innerHTML = '';
+          for (let i = 1; i <= count; i++) {
+            const div = document.createElement('div');
+            div.className = 'wheel-item' + (i === currentVal ? ' is-selected' : '');
+            div.dataset.val = String(i);
+            div.textContent = String(i).padStart(2, '0') + suffix;
+            div.addEventListener('click', function () {
+              onPick(i, true);
+            });
+            colEl.appendChild(div);
+          }
+        }
+
+        function highlightCol(colEl, val) {
+          colEl.querySelectorAll('.wheel-item').forEach(function (el) {
+            el.classList.toggle('is-selected', Number(el.dataset.val) === val);
+          });
+        }
+
+        function scrollColTo(colEl, val, smooth) {
+          const targetTop = (val - 1) * ITEM_H;
+          if (smooth) {
+            colEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+          } else {
+            colEl.scrollTop = targetTop;
+          }
+        }
+
+        function setMonth(m, smooth) {
+          selMonth = Math.max(1, Math.min(12, m));
+          highlightCol(colM, selMonth);
+          scrollColTo(colM, selMonth, smooth);
+          const maxD = daysInMonth(selMonth);
+          if (selDay > maxD) selDay = maxD;
+          buildColumn(colD, maxD, '日', selDay, setDay);
+          scrollColTo(colD, selDay, false);
+        }
+
+        function setDay(d, smooth) {
+          const maxD = daysInMonth(selMonth);
+          selDay = Math.max(1, Math.min(maxD, d));
+          highlightCol(colD, selDay);
+          scrollColTo(colD, selDay, smooth);
+        }
+
+        colM.addEventListener('scroll', function () {
+          const idx = Math.round(colM.scrollTop / ITEM_H) + 1;
+          const clamped = Math.max(1, Math.min(12, idx));
+          if (clamped !== selMonth) {
+            selMonth = clamped;
+            highlightCol(colM, selMonth);
+            clearTimeout(scrollTimerM);
+            scrollTimerM = setTimeout(function () {
+              const maxD = daysInMonth(selMonth);
+              if (selDay > maxD) selDay = maxD;
+              buildColumn(colD, maxD, '日', selDay, setDay);
+              scrollColTo(colD, selDay, false);
+            }, 90);
+          }
+        }, { passive: true });
+
+        colD.addEventListener('scroll', function () {
+          const maxD = daysInMonth(selMonth);
+          const idx = Math.round(colD.scrollTop / ITEM_H) + 1;
+          const clamped = Math.max(1, Math.min(maxD, idx));
+          if (clamped !== selDay) {
+            selDay = clamped;
+            highlightCol(colD, selDay);
+            clearTimeout(scrollTimerD);
+            scrollTimerD = setTimeout(function () {}, 60);
+          }
+        }, { passive: true });
+
+        function open(initialMmDd, callback) {
+          onConfirmCb = callback;
+          const now = new Date();
+          let initM = now.getMonth() + 1;
+          let initD = now.getDate();
+          const m = String(initialMmDd || '').match(/(\d{1,2})[\/\-月](\d{1,2})/);
+          if (m) {
+            initM = Math.max(1, Math.min(12, parseInt(m[1], 10)));
+            initD = Math.max(1, Math.min(daysInMonth(initM), parseInt(m[2], 10)));
+          }
+          selMonth = initM;
+          selDay = initD;
+          buildColumn(colM, 12, '月', selMonth, setMonth);
+          buildColumn(colD, daysInMonth(selMonth), '日', selDay, setDay);
+          modal.classList.remove('hidden');
+          requestAnimationFrame(function () {
+            scrollColTo(colM, selMonth, false);
+            scrollColTo(colD, selDay, false);
+          });
+        }
+
+        function close() {
+          modal.classList.add('hidden');
+          onConfirmCb = null;
+        }
+
+        $('wheel-btn-cancel').addEventListener('click', close);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) close();
+        });
+        $('wheel-btn-ok').addEventListener('click', function () {
+          const val = String(selMonth).padStart(2, '0') + '/' + String(selDay).padStart(2, '0');
+          if (onConfirmCb) onConfirmCb(val);
+          close();
+        });
+        $('wheel-btn-today').addEventListener('click', function () {
+          const d = new Date();
+          setMonth(d.getMonth() + 1, true);
+          setDay(d.getDate(), true);
+        });
+        $('wheel-btn-yesterday').addEventListener('click', function () {
+          const d = new Date(Date.now() - 86400000);
+          setMonth(d.getMonth() + 1, true);
+          setDay(d.getDate(), true);
+        });
+
+        return { open: open, close: close };
+      })();
+
+      $('btn-ed-nav-date').addEventListener('click', function () {
+        DateWheel.open($('ed-nav-date').value, function (val) {
+          setNavDateField('ed-nav-date', 'ed-nav-date-text', val);
+        });
+      });
+      $('btn-rv-nav-date').addEventListener('click', function () {
+        DateWheel.open($('rv-nav-date').value, function (val) {
+          setNavDateField('rv-nav-date', 'rv-nav-date-text', val);
+        });
       });
 
       /* =========================================================
