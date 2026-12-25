@@ -630,7 +630,7 @@
       line-height: 1.25;
     }
 
-    /* Flat Hairline Daily Return Row (Zero Nested Box · Exact 16px Left & Right Axis) */
+    /* Plan 1: Thin Hairline Divider + Full-Width Balanced Row + Unified Right Text (No Bubble) */
     .daily-strip {
       background: transparent;
       border: none;
@@ -639,54 +639,31 @@
       padding: 12px 0 0;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
     }
 
     .daily-strip-label {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-sub);
+      line-height: 1.3;
       white-space: nowrap;
     }
 
     .daily-strip-right {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      gap: 5px;
       min-width: 0;
     }
 
-    .daily-strip-val {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
+    .daily-strip-val,
     .daily-strip-rate {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 28px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: var(--surface-dim);
-      border: 1px solid var(--hairline);
-      line-height: 1;
+      line-height: 1.3;
       white-space: nowrap;
-    }
-
-    .daily-strip.is-up .daily-strip-rate {
-      background: var(--up-bg);
-      border-color: var(--up-border);
-    }
-
-    .daily-strip.is-dn .daily-strip-rate {
-      background: var(--dn-bg);
-      border-color: var(--dn-border);
     }
 
     /* Asset Distribution (Exact 3-Column Grid Lock Shared with P&L Card) */
@@ -872,7 +849,7 @@
     }
 
     /* =========================================================
-       5. Tab 2: 元旦目标 (Refined Editorial · Zero Nested Boxes · Gold Only on Bar)
+       5. Tab 2: 短期目标 (Refined Editorial · Zero Nested Boxes · Gold Only on Bar)
        ========================================================= */
     #tab-goal {
       gap: 11px;
@@ -883,7 +860,7 @@
       gap: 11px;
     }
 
-    /* Unified Left Goal Title: 元旦目标  ¥2,200,000 (Clean 8px Editorial Space, Zero Dot) */
+    /* Unified Left Goal Title: 短期目标  ¥2,200,000 (Clean 8px Editorial Space, Zero Dot) */
     .goal-title-group {
       display: inline-flex;
       align-items: baseline;
@@ -2162,7 +2139,7 @@
     <!-- 3-Tab Switcher -->
     <nav class="segmented-group" role="tablist" aria-label="视图切换">
       <button type="button" class="segmented-btn is-active" role="tab" aria-selected="true" data-tab="overview">资产总览</button>
-      <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-tab="goal">元旦目标</button>
+      <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-tab="goal">短期目标</button>
       <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-tab="funds">基金一览</button>
     </nav>
 
@@ -2186,7 +2163,7 @@
           <span class="daily-strip-label">今日基金收益</span>
           <span class="daily-strip-right">
             <span class="daily-strip-val num" id="ov-daily-val">0.00</span>
-            <span class="daily-strip-rate num" id="ov-daily-rate">0.00%</span>
+            <span class="daily-strip-rate num" id="ov-daily-rate">(0.00%)</span>
           </span>
         </div>
       </div>
@@ -2214,13 +2191,13 @@
     </section>
 
     <!-- =====================================================
-         TAB 2: 元旦目标
+         TAB 2: 短期目标
          ===================================================== -->
     <section id="tab-goal" class="tab-pane hidden" role="tabpanel">
       <div class="card">
         <div class="eyebrow-row">
           <div class="goal-title-group">
-            <span class="eyebrow">元旦目标</span>
+            <span class="eyebrow">短期目标</span>
             <span class="goal-target-val num" id="goal-target-val">¥2,200,000</span>
           </div>
         </div>
@@ -2347,7 +2324,7 @@
             </button>
           </div>
           <div class="field-group">
-            <label class="field-label" for="ed-goal-amt">元旦目标金额 (元)</label>
+            <label class="field-label" for="ed-goal-amt">短期目标金额 (元)</label>
             <div class="num-wrap">
               <input type="text" inputmode="decimal" id="ed-goal-amt" class="input-ctrl num" placeholder="直接输数字，如 2200000">
               <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
@@ -3210,7 +3187,7 @@
 
         $('ov-daily-val').textContent = fmtSigned(m.fundDaily);
         $('ov-daily-val').className = 'daily-strip-val num ' + toneCls(m.fundDaily);
-        $('ov-daily-rate').textContent = fmtRate(m.fundDailyRate);
+        $('ov-daily-rate').textContent = '(' + fmtRate(m.fundDailyRate) + ')';
         $('ov-daily-rate').className = 'daily-strip-rate num ' + toneCls(m.fundDaily);
 
         // Asset Distribution
@@ -3337,7 +3314,7 @@
         const diff = round2(expectedEnd - m.goalAmount);
         const achieved = m.goalAmount > 0 && expectedEnd >= m.goalAmount;
 
-        // Top Expected-Value Goal Card (Clean: 元旦目标 <-> ¥2,200,000, Gold ONLY on Progress Bar)
+        // Top Expected-Value Goal Card (Clean: 短期目标  ¥2,200,000, Gold ONLY on Progress Bar)
         $('goal-target-val').textContent = fmtGoalRMB(m.goalAmount);
 
         $('goal-pct').textContent = expectedPct.toFixed(2) + '%';
