@@ -174,7 +174,7 @@
     }
 
     body {
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 12px calc(26px + env(safe-area-inset-bottom, 0px));
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Fixed Opaque Top Safe-Area Shield (Clears iOS Status Bar & Scroll-Edge Feathering) */
@@ -846,14 +846,23 @@
     }
 
     /* =========================================================
-       5. Tab 2: 元旦目标 (Expected-Value Progress & Gold State)
+       5. Tab 2: 元旦目标 (One-Screen iPhone 17 Fit & Gold State)
        ========================================================= */
+    #tab-goal {
+      gap: 9px;
+    }
+
+    #tab-goal .card {
+      padding: 12px 15px;
+      gap: 9px;
+    }
+
     .goal-badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 3.5px 9.5px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       background: var(--charcoal);
       color: var(--card);
@@ -870,9 +879,9 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 2.5px 8.5px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       background: var(--surface-dim);
       color: var(--text-sub);
@@ -893,7 +902,7 @@
     }
 
     .goal-pct {
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 500;
       line-height: 1;
       color: var(--charcoal);
@@ -912,13 +921,13 @@
     }
 
     .goal-gap-k {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
       line-height: 1.2;
     }
 
     .goal-gap-v {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--text);
       line-height: 1.2;
@@ -930,7 +939,7 @@
 
     .goal-rail {
       width: 100%;
-      height: 9px;
+      height: 8px;
       border-radius: 999px;
       background: var(--surface-dim);
       box-shadow: var(--track-inset);
@@ -951,11 +960,11 @@
 
     .actual-ref-strip {
       background: var(--surface-dim);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 9px;
+      padding: 7px 11px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
       font-size: 12px;
       color: var(--text-sub);
@@ -970,19 +979,21 @@
     .flow-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
+      gap: 5px;
+      font-size: 12.5px;
     }
 
     .flow-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
+      line-height: 1.35;
     }
 
     .flow-row.is-total {
-      padding-top: 8px;
+      padding-top: 6px;
+      margin-top: 1px;
       border-top: 1px solid var(--hairline);
       font-weight: 600;
     }
@@ -995,9 +1006,9 @@
     .cushion-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 2.5px 8.5px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       background: var(--gold-bg);
       color: var(--gold);
@@ -1012,8 +1023,8 @@
 
     .sim-readout {
       background: var(--surface-dim);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 11px;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1023,17 +1034,17 @@
     .sim-left, .sim-right {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .sim-right { text-align: right; }
-    .sim-big { font-size: 21px; font-weight: 500; color: var(--text); line-height: 1.15; }
-    .sim-diff { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
-    .sim-tag { font-size: 12px; color: var(--text-sub); line-height: 1.2; }
+    .sim-big { font-size: 19.5px; font-weight: 500; color: var(--text); line-height: 1.15; }
+    .sim-diff { font-size: 14px; font-weight: 600; line-height: 1.2; }
+    .sim-tag { font-size: 11.5px; color: var(--text-sub); line-height: 1.2; }
 
     .chip-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
     }
 
@@ -1042,10 +1053,10 @@
       border: 1px solid var(--border);
       background: var(--surface-dim);
       color: var(--text-sub);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      height: 32px;
-      padding: 0 11px;
+      height: 28px;
+      padding: 0 8px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -1064,24 +1075,24 @@
 
     .slider-deck {
       background: var(--surface-dim);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border-radius: 11px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .slider-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .slider-val {
       font-weight: 600;
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .range-slider {
@@ -1121,29 +1132,29 @@
     }
 
     /* =========================================================
-       6. Tab 3: 基金一览 (Strict Shared 4-Column Grid)
+       6. Tab 3: 基金一览 (One-Screen Compact Flat 4-Column Ledger)
        ========================================================= */
+    #tab-funds {
+      gap: 9px;
+    }
+
     .funds-toolbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
     }
 
     .funds-filters {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
     }
-    .funds-filters::-webkit-scrollbar { display: none; }
 
     .ledger-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 17px;
-      padding: 12px 0;
+      padding: 8px 0 4px;
       display: flex;
       flex-direction: column;
       box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-card);
@@ -1152,7 +1163,7 @@
     /* ONE Shared Grid for Header and Every Fund Row */
     .fund-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 62px 72px 64px;
+      grid-template-columns: minmax(0, 1fr) 58px 68px 60px;
       column-gap: 6px;
       align-items: center;
       padding-left: 12px;
@@ -1160,60 +1171,25 @@
     }
 
     .fund-header {
-      padding-bottom: 8px;
-      font-size: 12px;
+      padding-bottom: 7px;
+      font-size: 11.5px;
       color: var(--text-sub);
       border-bottom: 1px solid var(--hairline);
     }
 
-    .fund-group-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 12px 6px;
-    }
-
-    .fund-group-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .fund-group-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: var(--surface-dim);
-      color: var(--text-sub);
-    }
-
-    .fund-group-badge.is-up {
-      background: var(--up-bg);
-      color: var(--up);
-    }
-
-    .fund-group-badge.is-dn {
-      background: var(--dn-bg);
-      color: var(--dn);
-    }
-
     .fund-row {
-      padding-top: 9px;
-      padding-bottom: 9px;
+      padding-top: 6.5px;
+      padding-bottom: 6.5px;
       border-top: 1px solid var(--hairline);
-      cursor: pointer;
-      transition: background 0.12s ease;
     }
 
-    .fund-row:active {
-      background: var(--surface-dim);
+    .fund-row:first-child {
+      border-top: none;
     }
 
     .f-name {
-      font-size: 13.5px;
+      font-size: 13px;
+      line-height: 1.3;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -1221,24 +1197,24 @@
     }
 
     .f-hold {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-sub);
       text-align: right;
       white-space: nowrap;
     }
 
     .f-pnl {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       text-align: right;
       white-space: nowrap;
     }
 
     .f-pct {
-      width: 64px;
-      padding: 3px 0;
+      width: 60px;
+      padding: 2.5px 0;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       text-align: center;
       background: var(--surface-dim);
@@ -1339,24 +1315,31 @@
       gap: 12px;
     }
 
-    /* Form Controls */
+    /* Form Controls (Strict Horizontal Labels & Uniform Box Alignment) */
     .field-group {
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
 
     .field-label {
       font-size: 12px;
       font-weight: 500;
+      line-height: 1.3;
       color: var(--text-sub);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .input-ctrl, .select-ctrl, .textarea-ctrl {
       width: 100%;
+      height: 40px;
       min-height: 40px;
       padding: 8px 11px;
       border-radius: 10px;
@@ -1365,6 +1348,16 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
+    }
+
+    .select-ctrl-mini {
+      width: auto;
+      height: 32px;
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 8px;
     }
 
     .textarea-ctrl {
@@ -2072,11 +2065,10 @@
         </div>
       </div>
 
-      <!-- Fixed Cashflows -->
+      <!-- Fixed Cashflows (Read-Only; all editing centralized in top-right pencil) -->
       <div class="card card-compact">
         <div class="eyebrow-row">
           <span class="eyebrow">既定现金流</span>
-          <button type="button" class="chip-btn" id="btn-goal-edit-flows" style="height:26px;padding:0 10px;font-size:11.5px;">编辑</button>
         </div>
         <div class="flow-list num" id="goal-flow-list"></div>
       </div>
@@ -2132,7 +2124,6 @@
           <button type="button" class="chip-btn" data-cat="混合" id="flt-mix">混合 0</button>
           <button type="button" class="chip-btn" data-cat="权益" id="flt-eq">权益 0</button>
         </div>
-        <button type="button" class="chip-btn" id="btn-add-fund-top" style="flex-shrink:0;">+ 新增</button>
       </div>
 
       <div class="ledger-card">
@@ -2173,7 +2164,7 @@
             </button>
           </div>
           <div class="field-group">
-            <label class="field-label" for="ed-goal-amt"><span>元旦目标金额 (元)</span><span class="field-hint" id="hint-ed-goal-amt"></span></label>
+            <label class="field-label" for="ed-goal-amt">元旦目标金额 (元)</label>
             <div class="num-wrap">
               <input type="text" inputmode="decimal" id="ed-goal-amt" class="input-ctrl num" placeholder="直接输数字，如 2200000">
               <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
@@ -2186,14 +2177,14 @@
           <span class="eyebrow">现金与在途</span>
           <div class="grid-2">
             <div class="field-group">
-              <label class="field-label" for="ed-yuebao"><span>余额宝</span><span class="field-hint" id="hint-ed-yuebao"></span></label>
+              <label class="field-label" for="ed-yuebao">余额宝 (元)</label>
               <div class="num-wrap">
                 <input type="text" inputmode="decimal" id="ed-yuebao" class="input-ctrl num" placeholder="0">
                 <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
               </div>
             </div>
             <div class="field-group">
-              <label class="field-label" for="ed-bank-cash"><span>招行 0277</span><span class="field-hint" id="hint-ed-bank-cash"></span></label>
+              <label class="field-label" for="ed-bank-cash">招行 0277 (元)</label>
               <div class="num-wrap">
                 <input type="text" inputmode="decimal" id="ed-bank-cash" class="input-ctrl num" placeholder="0">
                 <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
@@ -2201,7 +2192,7 @@
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label" for="ed-transit"><span>转出在途 (元)</span><span class="field-hint" id="hint-ed-transit"></span></label>
+            <label class="field-label" for="ed-transit">转出在途 (元)</label>
             <div class="num-wrap">
               <input type="text" inputmode="decimal" id="ed-transit" class="input-ctrl num" placeholder="0">
               <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
@@ -3067,15 +3058,6 @@
           const list = d.funds.filter(function (f) { return f.category === cat; });
           if (!list.length) return;
 
-          const grpSum = m.cats[cat].sum;
-          const head = document.createElement('div');
-          head.className = 'fund-group-head';
-          const badgeCls = grpSum > 0 ? ' is-up' : (grpSum < 0 ? ' is-dn' : '');
-          head.innerHTML =
-            '<span class="fund-group-title">' + cat + ' · ' + list.length + '只</span>' +
-            '<span class="fund-group-badge num' + badgeCls + '">' + fmtSigned(grpSum) + '</span>';
-          root.appendChild(head);
-
           list.forEach(function (f) {
             const pnl = round2(f.dailyPnl);
             const rate = round2(f.dailyRate);
@@ -3083,11 +3065,10 @@
             const row = document.createElement('div');
             row.className = 'fund-grid fund-row';
             row.innerHTML =
-              '<span class="f-name-wrap"><span class="f-name">' + esc(f.name) + '</span>' + (f.code ? '<span class="f-code num">' + esc(f.code) + '</span>' : '') + '</span>' +
+              '<span class="f-name">' + esc(f.name) + '</span>' +
               '<span class="f-hold num">' + fmtWan(f.amount) + '</span>' +
               '<span class="f-pnl num ' + toneCls(pnl) + '">' + fmtSigned(pnl) + '</span>' +
               '<span class="f-pct num' + pctCls + '">' + fmtRate(rate) + '</span>';
-            row.addEventListener('click', function () { openEditSubpage('fund', f.id); });
             root.appendChild(row);
           });
         });
@@ -3216,7 +3197,7 @@
           div.id = 'ed-fund-item-' + f.id;
           div.innerHTML =
             '<div class="edit-row-top">' +
-              '<select class="select-ctrl" data-f-cat="' + idx + '" style="width:auto;min-height:32px;padding:2px 8px;font-size:12.5px;">' +
+              '<select class="select-ctrl select-ctrl-mini" data-f-cat="' + idx + '">' +
                 '<option value="纯债"' + (f.category === '纯债' ? ' selected' : '') + '>纯债</option>' +
                 '<option value="混合"' + (f.category === '混合' ? ' selected' : '') + '>混合</option>' +
                 '<option value="权益"' + (f.category === '权益' ? ' selected' : '') + '>权益</option>' +
@@ -3227,15 +3208,18 @@
               '</div>' +
               '<button type="button" class="del-mini" data-f-del="' + idx + '">删除</button>' +
             '</div>' +
-            '<div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;">' +
-              '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="基金名称">' +
-              '<input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-f-code="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码">' +
+            '<div class="field-group">' +
+              '<label class="field-label">基金名称</label>' +
+              '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="输入基金名称">' +
             '</div>' +
             '<div class="grid-2">' +
-              '<div class="field-group"><label class="field-label"><span>持仓金额</span><span class="field-hint" data-f-amt-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
-              '<div class="field-group"><label class="field-label"><span>最新盈亏</span><span class="field-hint" data-f-pnl-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-pnl="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+              '<div class="field-group"><label class="field-label">持仓金额 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+              '<div class="field-group"><label class="field-label">最新盈亏 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-pnl="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
             '</div>' +
-            '<div class="field-group"><label class="field-label"><span>涨跌幅 (%)</span><span class="field-hint" data-f-rate-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-rate="' + idx + '" value="' + Math.abs(round2(f.dailyRate)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>';
+            '<div class="grid-2">' +
+              '<div class="field-group"><label class="field-label">涨跌幅 (%)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-rate="' + idx + '" value="' + Math.abs(round2(f.dailyRate)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+              '<div class="field-group"><label class="field-label">基金代码</label><input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-f-code="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码（可选）"></div>' +
+            '</div>';
           root.appendChild(div);
         });
 
@@ -3271,7 +3255,6 @@
           const idx = Number(el.dataset.fAmt);
           bindSmartNumberInput(el, {
             mode: 'money',
-            hintEl: root.querySelector('[data-f-amt-hint="' + idx + '"]'),
             onChange: function (v) { editDraft.funds[idx].amount = Math.abs(v); }
           });
         });
@@ -3279,7 +3262,6 @@
           const idx = Number(el.dataset.fPnl);
           bindSmartNumberInput(el, {
             mode: 'money',
-            hintEl: root.querySelector('[data-f-pnl-hint="' + idx + '"]'),
             onChange: function (v) {
               const f = editDraft.funds[idx];
               const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
@@ -3291,7 +3273,6 @@
           const idx = Number(el.dataset.fRate);
           bindSmartNumberInput(el, {
             mode: 'rate',
-            hintEl: root.querySelector('[data-f-rate-hint="' + idx + '"]'),
             onChange: function (v) {
               const f = editDraft.funds[idx];
               const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
@@ -3314,10 +3295,6 @@
         $('ed-yuebao').value = round2(editDraft.yuebao).toFixed(2);
         $('ed-bank-cash').value = round2(editDraft.bankCash).toFixed(2);
         $('ed-transit').value = round2(editDraft.inTransit).toFixed(2);
-        $('hint-ed-goal-amt').textContent = formatNumHint(editDraft.goalAmount, 'money');
-        $('hint-ed-yuebao').textContent = formatNumHint(editDraft.yuebao, 'money');
-        $('hint-ed-bank-cash').textContent = formatNumHint(editDraft.bankCash, 'money');
-        $('hint-ed-transit').textContent = formatNumHint(editDraft.inTransit, 'money');
 
         if (focusSection === 'add-fund') {
           const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
@@ -3478,13 +3455,12 @@
             const d = document.createElement('div');
             d.className = 'edit-row-card';
             d.innerHTML =
-              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-yb-c" checked><strong>余额宝</strong></label><span class="field-hint" id="hint-rv-yb"></span></div>' +
+              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-yb-c" checked><strong>余额宝 (元)</strong></label></div>' +
               '<div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-yb-v" value="' + visionReview.yuebao.amount.toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div>';
             cashCard.appendChild(d);
             d.querySelector('#rv-yb-c').addEventListener('change', function (e) { visionReview.yuebao.apply = e.target.checked; });
             bindSmartNumberInput(d.querySelector('#rv-yb-v'), {
               mode: 'money',
-              hintEl: d.querySelector('#hint-rv-yb'),
               onChange: function (v) { visionReview.yuebao.amount = Math.abs(v); }
             });
           }
@@ -3492,13 +3468,12 @@
             const d = document.createElement('div');
             d.className = 'edit-row-card';
             d.innerHTML =
-              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-bk-c" checked><strong>招行 0277</strong></label><span class="field-hint" id="hint-rv-bk"></span></div>' +
+              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-bk-c" checked><strong>招行 0277 (元)</strong></label></div>' +
               '<div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-bk-v" value="' + visionReview.bankCash.amount.toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div>';
             cashCard.appendChild(d);
             d.querySelector('#rv-bk-c').addEventListener('change', function (e) { visionReview.bankCash.apply = e.target.checked; });
             bindSmartNumberInput(d.querySelector('#rv-bk-v'), {
               mode: 'money',
-              hintEl: d.querySelector('#hint-rv-bk'),
               onChange: function (v) { visionReview.bankCash.amount = Math.abs(v); }
             });
           }
@@ -3526,8 +3501,8 @@
                 '</div>' +
               '</div>' +
               '<div class="grid-2">' +
-                '<div class="field-group"><label class="field-label"><span>持仓金额</span><span class="field-hint" data-rva-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-rva="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
-                '<div class="field-group"><label class="field-label"><span>最新盈亏</span><span class="field-hint" data-rvp-hint="' + idx + '"></span></label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-rvp="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+                '<div class="field-group"><label class="field-label">持仓金额 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-rva="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+                '<div class="field-group"><label class="field-label">最新盈亏 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-rvp="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
               '</div>';
             fundsCard.appendChild(d);
           });
@@ -3558,7 +3533,6 @@
             const idx = Number(el.dataset.rva);
             bindSmartNumberInput(el, {
               mode: 'money',
-              hintEl: fundsCard.querySelector('[data-rva-hint="' + idx + '"]'),
               onChange: function (v) { visionReview.funds[idx].amount = Math.abs(v); updateVisionSum(); }
             });
           });
@@ -3566,7 +3540,6 @@
             const idx = Number(el.dataset.rvp);
             bindSmartNumberInput(el, {
               mode: 'money',
-              hintEl: fundsCard.querySelector('[data-rvp-hint="' + idx + '"]'),
               onChange: function (v) {
                 const s = round2(visionReview.funds[idx].dailyPnl) < 0 ? -1 : 1;
                 visionReview.funds[idx].dailyPnl = round2(Math.abs(v) * s);
@@ -3691,11 +3664,9 @@
         b.addEventListener('click', function () { closeSubpage(b.dataset.closeSubpage); });
       });
 
-      // Topbar Actions
+      // Topbar Actions (All editing centralized in top-right pencil button)
       $('btn-nav-vision').addEventListener('click', openVisionSubpage);
       $('btn-nav-edit').addEventListener('click', function () { openEditSubpage(); });
-      $('btn-goal-edit-flows').addEventListener('click', function () { openEditSubpage('flows'); });
-      $('btn-add-fund-top').addEventListener('click', function () { openEditSubpage('add-fund'); });
 
       // Simulator Controls
       $('sim-slider').addEventListener('input', function (e) { updateGoalAndSimulator(e.target.value); });
@@ -4032,10 +4003,10 @@
       })();
 
       // Bind static smart number inputs on Edit Subpage
-      bindSmartNumberInput($('ed-goal-amt'), { mode: 'money', hintEl: $('hint-ed-goal-amt') });
-      bindSmartNumberInput($('ed-yuebao'), { mode: 'money', hintEl: $('hint-ed-yuebao') });
-      bindSmartNumberInput($('ed-bank-cash'), { mode: 'money', hintEl: $('hint-ed-bank-cash') });
-      bindSmartNumberInput($('ed-transit'), { mode: 'money', hintEl: $('hint-ed-transit') });
+      bindSmartNumberInput($('ed-goal-amt'), { mode: 'money' });
+      bindSmartNumberInput($('ed-yuebao'), { mode: 'money' });
+      bindSmartNumberInput($('ed-bank-cash'), { mode: 'money' });
+      bindSmartNumberInput($('ed-transit'), { mode: 'money' });
 
       // Custom Liquid Glass Date Scroll-Wheel Controller
       const DateWheel = (function () {
