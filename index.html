@@ -372,13 +372,13 @@
       overflow-x: hidden;
     }
 
-    /* Topbar: Optical Midline & Weight Harmony (21px Editorial Serif + 17px Solid SF-Style Icons) */
+    /* Topbar: Balanced Weight Harmony (21px Editorial Serif + 19px Solid SF-Style Icons) */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 2px 8.5px 0 17px;
+      padding: 2px 7.5px 0 17px;
       min-height: 38px;
     }
 
@@ -397,7 +397,7 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
@@ -409,7 +409,7 @@
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text);
+      color: var(--text-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -424,8 +424,8 @@
     }
 
     .icon-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
       display: block;
     }
 
@@ -448,6 +448,7 @@
       color: var(--text-sub);
       font-size: 13.5px;
       font-weight: 500;
+      line-height: 1;
       height: 35px;
       padding: 0 4px;
       border-radius: 9px;
@@ -526,16 +527,12 @@
     }
 
     .card-vault .inline-dates {
-      padding: 3px 9px;
+      height: 26px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--surface-dim);
       border: 1px solid var(--hairline);
-      color: var(--text-sub);
-    }
-
-    .card-vault .inline-dates strong {
       color: var(--text);
-      font-weight: 600;
     }
 
     /* Flat Hairline Daily Return Strip: Zero Nested Box Shadow */
@@ -570,22 +567,15 @@
     .inline-dates {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      color: var(--text-sub);
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .inline-dates strong {
-      color: var(--text);
-      font-weight: 500;
+      justify-content: center;
+      font-family: 'SF Pro Text', 'Helvetica Neue', -apple-system, sans-serif;
       font-variant-numeric: tabular-nums lining-nums;
-    }
-
-    .inline-dates-sep {
-      opacity: 0.45;
-      margin: 0 1px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1;
+      white-space: nowrap;
     }
 
     .hero-total {
@@ -670,18 +660,22 @@
     .daily-strip-val {
       font-size: 16px;
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1;
       white-space: nowrap;
     }
 
     .daily-strip-rate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
       font-size: 16px;
       font-weight: 600;
-      padding: 2px 9px;
+      padding: 0 10px;
       border-radius: 999px;
       background: var(--surface-dim);
       border: 1px solid var(--hairline);
-      line-height: 1.2;
+      line-height: 1;
       white-space: nowrap;
     }
 
@@ -849,12 +843,18 @@
     }
 
     .pnl-cat-cnt {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding: 1px 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 19px;
+      padding: 0 7px;
       border-radius: 999px;
       background: var(--surface-dim);
-      line-height: 1.3;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1;
+      white-space: nowrap;
     }
 
     .pnl-cat-rate {
@@ -883,21 +883,13 @@
       gap: 11px;
     }
 
-    /* Unified Left Goal Title: 元旦目标 · ¥2,200,000 (Identical 14.5px/700 Weight + Antique Bronze-Gold) */
+    /* Unified Left Goal Title: 元旦目标  ¥2,200,000 (Clean 8px Editorial Space, Zero Dot) */
     .goal-title-group {
       display: inline-flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
       white-space: nowrap;
-    }
-
-    .goal-title-sep {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.25;
-      user-select: none;
     }
 
     .goal-target-val {
@@ -913,13 +905,15 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      justify-content: center;
+      height: 21px;
+      padding: 0 8px;
       border-radius: 999px;
       background: var(--surface-dim);
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-sub);
-      line-height: 1.2;
+      line-height: 1;
       white-space: nowrap;
     }
 
@@ -1032,39 +1026,11 @@
     .flow-val { font-weight: 600; text-align: right; white-space: nowrap; }
     .flow-row.is-total .flow-val { font-weight: 700; }
 
-    /* Flush-Right Two-Tone Safety Cushion (Zero Bubble · Exact Pixel Lock with Right Column Below) */
-    .cushion-pill {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-      padding: 0;
-      background: transparent;
-      border: none;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    .cushion-k {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-sub);
-    }
-
-    .cushion-v {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-strong);
-    }
-
-    .cushion-pill.is-warn .cushion-v {
-      color: var(--up);
-    }
-
-    /* Flat Simulator Hero Row (Mirrors Goal Card Hero Row · Exact 16px Left & Right Axis) */
+    /* Flat Simulator Hero Row (Plan A: Mirrors Goal Card 1 Rhythm · Balanced Left/Right Visual Height) */
     .sim-readout {
       background: transparent;
       border-radius: 0;
-      padding: 0;
+      padding: 2px 0 1px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -1076,11 +1042,16 @@
       flex-direction: column;
       align-items: flex-end;
       text-align: right;
-      gap: 3px;
+      gap: 2px;
+    }
+
+    .sim-right .kpi-label {
+      font-size: 11.5px;
+      line-height: 1.15;
     }
 
     .sim-big {
-      font-size: 26px;
+      font-size: 29px;
       font-weight: 600;
       color: var(--text-strong);
       line-height: 1;
@@ -1088,9 +1059,9 @@
     }
 
     .sim-diff {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       white-space: nowrap;
     }
 
@@ -1108,6 +1079,8 @@
       color: var(--text-sub);
       font-size: 12.5px;
       font-weight: 500;
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
       height: 33px;
       padding: 0 8px;
       border-radius: 999px;
@@ -1331,12 +1304,16 @@
     }
 
     .f-pct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 62px;
-      padding: 3px 0;
+      height: 24px;
+      padding: 0;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
-      text-align: center;
+      line-height: 1;
       background: var(--surface-dim);
       color: var(--text-sub);
       white-space: nowrap;
@@ -1393,15 +1370,33 @@
       appearance: none;
       border: none;
       background: transparent;
-      color: var(--text);
-      font-size: 14px;
+      color: var(--text-strong);
+      font-size: 14.5px;
       font-weight: 500;
-      padding: 6px 2px;
+      line-height: 1;
+      height: 32px;
+      padding: 0 8px 0 2px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
       justify-self: start;
+      transition: background 0.14s ease, opacity 0.14s ease, transform 0.1s ease;
+    }
+
+    .subpage-back:active {
+      background: var(--surface-dim);
+      opacity: 0.72;
+      transform: scale(0.96);
+    }
+
+    .subpage-back svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      flex-shrink: 0;
+      transform: translateX(-1px);
     }
 
     .subpage-title {
@@ -1420,9 +1415,13 @@
       color: var(--card);
       font-size: 13px;
       font-weight: 600;
+      line-height: 1;
       height: 32px;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       justify-self: end;
       white-space: nowrap;
@@ -1576,9 +1575,13 @@
       color: var(--text-sub);
       font-size: 12px;
       font-weight: 600;
+      line-height: 1;
       height: 28px;
       padding: 0 8px;
       border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -1786,12 +1789,17 @@
     }
 
     .code-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 21px;
+      padding: 0 7px;
       border-radius: 6px;
       background: var(--card);
       border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
       color: var(--text-sub);
       letter-spacing: 0.02em;
       flex-shrink: 0;
@@ -1947,9 +1955,13 @@
       color: var(--text-sub);
       font-size: 12px;
       font-weight: 500;
+      line-height: 1;
       height: 26px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
@@ -2109,7 +2121,7 @@
   <div class="subpage hidden" id="page-reset">
     <div class="subpage-inner">
       <div class="subpage-header">
-        <button type="button" class="subpage-back" id="btn-reset-cancel">← 返回</button>
+        <button type="button" class="subpage-back" id="btn-reset-cancel"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.75L7.25 10l5.25 5.25"/></svg><span>返回</span></button>
         <h2 class="subpage-title">清空重置</h2>
         <span></span>
       </div>
@@ -2161,9 +2173,7 @@
       <div class="card card-vault">
         <div class="eyebrow-row">
           <span class="eyebrow">金融资产总计</span>
-          <span class="inline-dates">
-            <span>净值</span><strong id="ov-nav-date">2026/12/25</strong>
-          </span>
+          <span class="inline-dates num" id="ov-nav-date">2026/12/25</span>
         </div>
 
         <div class="hero-total serif-num">
@@ -2211,7 +2221,6 @@
         <div class="eyebrow-row">
           <div class="goal-title-group">
             <span class="eyebrow">元旦目标</span>
-            <span class="goal-title-sep" aria-hidden="true">·</span>
             <span class="goal-target-val num" id="goal-target-val">¥2,200,000</span>
           </div>
         </div>
@@ -2246,7 +2255,6 @@
       <div class="card card-compact">
         <div class="eyebrow-row">
           <span class="eyebrow">预计期末资产</span>
-          <span class="cushion-pill" id="sim-cushion-pill"><span class="cushion-k" id="sim-cushion-k">安全垫</span><strong class="cushion-v num" id="sim-cushion-v">0.00%</strong></span>
         </div>
 
         <div class="sim-readout">
@@ -2319,7 +2327,7 @@
   <div class="subpage hidden" id="page-edit">
     <div class="subpage-inner">
       <div class="subpage-header">
-        <button type="button" class="subpage-back" data-close-subpage="page-edit">← 返回</button>
+        <button type="button" class="subpage-back" data-close-subpage="page-edit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.75L7.25 10l5.25 5.25"/></svg><span>返回</span></button>
         <h2 class="subpage-title">编辑数据</h2>
         <button type="button" class="subpage-action" id="btn-edit-save">保存</button>
       </div>
@@ -2402,7 +2410,7 @@
   <div class="subpage hidden" id="page-vision">
     <div class="subpage-inner">
       <div class="subpage-header">
-        <button type="button" class="subpage-back" data-close-subpage="page-vision">← 返回</button>
+        <button type="button" class="subpage-back" data-close-subpage="page-vision"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.75L7.25 10l5.25 5.25"/></svg><span>返回</span></button>
         <h2 class="subpage-title">截图识图</h2>
         <span></span>
       </div>
@@ -2465,7 +2473,7 @@
   <div class="subpage hidden" id="page-settings">
     <div class="subpage-inner">
       <div class="subpage-header">
-        <button type="button" class="subpage-back" data-close-subpage="page-settings">← 返回</button>
+        <button type="button" class="subpage-back" data-close-subpage="page-settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.75L7.25 10l5.25 5.25"/></svg><span>返回</span></button>
         <h2 class="subpage-title">设置</h2>
         <span></span>
       </div>
@@ -3211,10 +3219,14 @@
         const pTran = m.totalAssets > 0 ? (m.inTransit / m.totalAssets) * 100 : 0;
 
         $('ov-alloc-total').textContent = fmtWan(m.totalAssets);
-        $('ov-alloc-bar').innerHTML =
-          '<div class="seg-1" style="width:' + pFund.toFixed(2) + '%;"></div>' +
-          '<div class="seg-2" style="width:' + pCash.toFixed(2) + '%;"></div>' +
-          '<div class="seg-3" style="width:' + pTran.toFixed(2) + '%;"></div>';
+        const allocSegs = [
+          { cls: 'seg-1', val: m.fundTotal },
+          { cls: 'seg-2', val: m.cashTotal },
+          { cls: 'seg-3', val: m.inTransit }
+        ].filter(function (s) { return s.val > 0; });
+        $('ov-alloc-bar').innerHTML = allocSegs.map(function (s) {
+          return '<div class="' + s.cls + '" style="flex:' + s.val.toFixed(2) + ' 1 0px;"></div>';
+        }).join('');
 
         $('ov-alloc-list').innerHTML =
           '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--charcoal);"></span>支付宝基金</span><span class="alloc-pct num">' + pFund.toFixed(2) + '%</span><span class="alloc-amt num">' + fmtMoney(m.fundTotal) + '</span></div>' +
@@ -3227,11 +3239,14 @@
 
         // Daily P&L Distribution (3-Row Refined List)
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
-        const totalCnt = Math.max(1, m.upCnt + m.dnCnt + m.flatCnt);
-        $('ov-pnl-bar').innerHTML =
-          '<div class="pnl-seg-up" style="width:' + ((m.upCnt / totalCnt) * 100).toFixed(2) + '%;"></div>' +
-          '<div class="pnl-seg-dn" style="width:' + ((m.dnCnt / totalCnt) * 100).toFixed(2) + '%;"></div>' +
-          '<div class="pnl-seg-flat" style="width:' + ((m.flatCnt / totalCnt) * 100).toFixed(2) + '%;"></div>';
+        const pnlSegs = [
+          { cls: 'pnl-seg-up', val: m.upCnt },
+          { cls: 'pnl-seg-dn', val: m.dnCnt },
+          { cls: 'pnl-seg-flat', val: m.flatCnt }
+        ].filter(function (s) { return s.val > 0; });
+        $('ov-pnl-bar').innerHTML = pnlSegs.map(function (s) {
+          return '<div class="' + s.cls + '" style="flex:' + s.val + ' 1 0px;"></div>';
+        }).join('');
 
         $('ov-pnl-list').innerHTML = ['纯债', '混合', '权益'].map(function (cat) {
           const c = m.cats[cat];
@@ -3257,11 +3272,6 @@
           '<div class="flow-row is-total"><span class="flow-name">净现金流合计</span><span class="flow-val ' + toneCls(m.netFlow) + '">' + fmtSigned(m.netFlow) + '</span></div>';
 
         const crit = Number(m.criticalRate.toFixed(2));
-        const critStr = (crit > 0 ? '+' : '') + crit.toFixed(2) + '%';
-        const cushionEl = $('sim-cushion-pill');
-        $('sim-cushion-k').textContent = crit > 0 ? '需涨' : '安全垫';
-        $('sim-cushion-v').textContent = critStr;
-        cushionEl.classList.toggle('is-warn', crit > 0);
         $('btn-sim-crit').textContent = '临界';
         $('btn-sim-crit').dataset.rate = crit.toFixed(2);
 
