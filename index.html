@@ -369,49 +369,23 @@
       overflow-x: hidden;
     }
 
-    /* Topbar (Plan 1: Black-Gold Mini Safe Emblem + Editorial Serif Title + Box-Free Icons) */
+    /* Topbar: Pure Editorial Serif "Asset Card" Locked to Exact 17px Left & Right Card Axis */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 2px 4px 0 6px;
+      padding: 2px 9.5px 0 17px;
       min-height: 38px;
-    }
-
-    .app-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .app-brand-icon {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      flex-shrink: 0;
-      display: block;
-      filter: drop-shadow(0 2px 4px rgba(46, 44, 41, 0.16));
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .app-brand-icon {
-        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.50));
-      }
-    }
-
-    html[data-theme="dark"] .app-brand-icon {
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.50));
     }
 
     .app-title {
       margin: 0;
-      font-family: 'Songti SC', 'STSong', 'Noto Serif SC', ui-serif, 'New York', Georgia, serif;
-      font-size: 21px;
+      font-family: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
+      font-size: 23px;
       font-weight: 600;
       color: var(--text-strong);
-      letter-spacing: 0.02em;
+      letter-spacing: -0.018em;
       line-height: 1.15;
       white-space: nowrap;
     }
@@ -559,19 +533,7 @@
       font-weight: 600;
     }
 
-    .card-vault .daily-strip {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .card-vault .daily-strip {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      }
-    }
-
-    html[data-theme="dark"] .card-vault .daily-strip {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
+    /* Flat Hairline Daily Return Strip: Zero Nested Box Shadow */
 
     .eyebrow-row {
       display: flex;
@@ -647,32 +609,24 @@
       color: var(--text-muted);
     }
 
-    /* Tab 1: Exact Zero-Scroll Single-Screen Fit on iPhone 17 (No Scrollbar) */
+    /* Tab 1: Exact Zero-Scroll Single-Screen Fit & Strict 16px Axis Lock */
     #tab-overview {
       gap: 11px;
     }
 
     #tab-overview .card {
-      padding: 16px 16px;
-      gap: 13px;
+      padding: 17px 16px;
+      gap: 14px;
     }
 
     #tab-overview .card-compact {
-      padding: 15px 16px;
-      gap: 11px;
+      padding: 16px 16px;
+      gap: 12px;
     }
 
     #tab-overview .alloc-list,
     #tab-overview .pnl-list {
-      gap: 8.5px;
-    }
-
-    #tab-overview .daily-strip {
-      padding: 10px 13px;
-    }
-
-    #tab-overview .cash-strip {
-      padding: 9px 12px;
+      gap: 9.5px;
     }
 
     .kpi-label {
@@ -681,26 +635,17 @@
       line-height: 1.25;
     }
 
-    /* Sleek Single-Row Daily Return Strip (Plan A) */
+    /* Flat Hairline Daily Return Row (Zero Nested Box · Exact 16px Left & Right Axis) */
     .daily-strip {
-      background: var(--surface-dim);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 10px 13px;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--hairline);
+      border-radius: 0;
+      padding: 12px 0 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-    }
-
-    .daily-strip.is-up {
-      background: var(--up-bg);
-      border-color: var(--up-border);
-    }
-
-    .daily-strip.is-dn {
-      background: var(--dn-bg);
-      border-color: var(--dn-border);
     }
 
     .daily-strip-label {
@@ -712,7 +657,7 @@
 
     .daily-strip-right {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       min-width: 0;
     }
@@ -729,25 +674,27 @@
       font-weight: 600;
       padding: 2px 9px;
       border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--surface-dim);
+      border: 1px solid var(--hairline);
       line-height: 1.2;
       white-space: nowrap;
     }
 
     .daily-strip.is-up .daily-strip-rate {
+      background: var(--up-bg);
       border-color: var(--up-border);
     }
 
     .daily-strip.is-dn .daily-strip-rate {
+      background: var(--dn-bg);
       border-color: var(--dn-border);
     }
 
-    /* Asset Distribution */
+    /* Asset Distribution (Exact 3-Column Grid Lock Shared with P&L Card) */
     .seg-bar {
       display: flex;
       width: 100%;
-      height: 8px;
+      height: 7.5px;
       border-radius: 999px;
       overflow: hidden;
       gap: 2px;
@@ -762,13 +709,13 @@
     .alloc-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .alloc-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 58px 96px;
-      align-items: baseline;
+      grid-template-columns: minmax(0, 1fr) 64px 98px;
+      align-items: center;
       column-gap: 6px;
       font-size: 13.5px;
       line-height: 1.35;
@@ -805,10 +752,12 @@
       text-align: right;
     }
 
+    /* Flat Hairline Cash Footer (Zero Nested Box · Exact 16px Left & Right Axis) */
     .cash-strip {
-      background: var(--surface-dim);
-      border-radius: 10px;
-      padding: 9px 12px;
+      background: transparent;
+      border-top: 1px solid var(--hairline);
+      border-radius: 0;
+      padding: 10px 0 0;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -839,11 +788,11 @@
       font-weight: 600;
     }
 
-    /* Daily P&L Distribution (3-Row Refined List Matching Asset Distribution) */
+    /* Daily P&L Distribution (Exact 3-Column & 8px Dot Lock with Asset Distribution) */
     .pnl-bar {
       display: flex;
       width: 100%;
-      height: 7px;
+      height: 7.5px;
       border-radius: 999px;
       overflow: hidden;
       gap: 2px;
@@ -863,8 +812,8 @@
 
     .pnl-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 64px 96px;
-      align-items: baseline;
+      grid-template-columns: minmax(0, 1fr) 64px 98px;
+      align-items: center;
       column-gap: 6px;
       font-size: 13.5px;
       line-height: 1.35;
@@ -872,18 +821,17 @@
 
     .pnl-cat-wrap {
       display: inline-flex;
-      align-items: baseline;
-      gap: 7px;
+      align-items: center;
+      gap: 8px;
       min-width: 0;
       white-space: nowrap;
     }
 
     .pnl-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
-      align-self: center;
     }
 
     .pnl-dot.is-up { background: var(--up); }
@@ -930,36 +878,27 @@
       gap: 11px;
     }
 
-    /* Clean Bold Charcoal Section Title (Matches 既定现金流 & 情景测算) */
-    .goal-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0;
-      background: transparent;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-strong);
-      letter-spacing: -0.012em;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    /* Clean Plain Status Text (Zero Colored Bubble) */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0;
-      background: transparent;
-      font-size: 12.5px;
-      font-weight: 500;
+    /* Right-Aligned Target Amount (¥2,200,000 — Matches Right Axis Cleanly) */
+    .goal-target-val {
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text-sub);
       line-height: 1.25;
       white-space: nowrap;
     }
 
-    .status-pill.is-achieved {
-      color: var(--text);
+    /* Keep .status-pill for Vision Review "更新/新增" badges */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-dim);
+      font-size: 11.5px;
       font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .goal-hero-row {
@@ -1071,45 +1010,60 @@
     .flow-val { font-weight: 600; text-align: right; white-space: nowrap; }
     .flow-row.is-total .flow-val { font-weight: 700; }
 
-    /* Clean Plain-Text Safety Cushion (Zero Blue · Zero Bubble) */
+    /* Subtle Warm-Linen Micro-Emphasis for Safety Cushion (Zero Foreign Color) */
     .cushion-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0;
-      background: transparent;
-      border: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-sub);
-      line-height: 1.25;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-dim);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-strong);
+      line-height: 1.2;
       white-space: nowrap;
     }
 
     .cushion-pill.is-warn {
-      color: var(--text-strong);
-      font-weight: 600;
+      background: var(--up-bg);
+      border-color: var(--up-border);
+      color: var(--up);
     }
 
-    /* Flat Simulator Readout (Zero Nested Grey Box · Exact 18px Left Axis Lock) */
+    /* Flat Simulator Hero Row (Mirrors Goal Card Hero Row · Exact 16px Left & Right Axis) */
     .sim-readout {
       background: transparent;
       border-radius: 0;
-      padding: 2px 0 0;
+      padding: 0;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 10px;
     }
 
-    .sim-left, .sim-right {
+    .sim-right {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: flex-end;
+      text-align: right;
+      gap: 3px;
     }
 
-    .sim-right { text-align: right; align-items: flex-end; }
-    .sim-big { font-size: 22px; font-weight: 600; color: var(--text-strong); line-height: 1.1; }
-    .sim-diff { font-size: 17px; font-weight: 700; line-height: 1.15; }
+    .sim-big {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-strong);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .sim-diff {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
 
     /* 4 Equal-Width Balanced Preset Pills ([ 持平 ] [ 临界 ] [ -1% ] [ +0.5% ]) */
     .chip-row {
@@ -1202,12 +1156,17 @@
       cursor: pointer;
     }
 
+    /* Exact 3-Column Grid so 0.00% Sits Dead-Center Under 50% Knob */
     .slider-ticks {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       font-size: 11.5px;
       color: var(--text-sub);
     }
+
+    .slider-ticks span:nth-child(1) { text-align: left; }
+    .slider-ticks span:nth-child(2) { text-align: center; }
+    .slider-ticks span:nth-child(3) { text-align: right; }
 
     /* =========================================================
        6. Tab 3: 基金一览 (One-Screen Compact Flat 4-Column Ledger)
@@ -1238,14 +1197,14 @@
       box-shadow: inset 0 1px 0 var(--card-inner-hi), var(--shadow-card);
     }
 
-    /* ONE Shared Grid for Header and Every Fund Row */
+    /* ONE Shared Grid for Header and Every Fund Row (Strict 16px Axis Lock with Tab 1 & 2) */
     .fund-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 64px 70px 64px;
+      grid-template-columns: minmax(0, 1fr) 62px 66px 62px;
       column-gap: 6px;
       align-items: center;
-      padding-left: 12px;
-      padding-right: 12px;
+      padding-left: 16px;
+      padding-right: 16px;
     }
 
     .fund-header {
@@ -1343,7 +1302,7 @@
     }
 
     .f-pct {
-      width: 64px;
+      width: 62px;
       padding: 3px 0;
       border-radius: 6px;
       font-size: 12px;
@@ -1632,19 +1591,14 @@
       cursor: pointer;
     }
 
-    /* Vision AI Warm-White Dual Picker Buttons (Album + Direct Camera) */
-    .vision-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
+    /* Vision AI Single Warm-White Album Picker Card Button */
     .vision-pick-btn {
       appearance: none;
+      width: 100%;
       border: 1px solid var(--border);
       background: linear-gradient(180deg, var(--btn-hi) 0%, var(--card) 100%);
-      border-radius: 15px;
-      padding: 18px 12px 16px;
+      border-radius: 17px;
+      padding: 22px 16px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1658,46 +1612,40 @@
 
     .vision-pick-btn:active {
       background: var(--surface-dim);
-      transform: scale(0.975);
+      transform: scale(0.985);
       box-shadow: var(--track-inset);
     }
 
     .vision-pick-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: var(--surface-dim);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--charcoal);
+      margin-bottom: 2px;
     }
 
     .vision-pick-icon svg {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
     }
 
     .vision-pick-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text-strong);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .vision-pick-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 400;
       color: var(--text-sub);
-      line-height: 1.2;
-    }
-
-    .vision-pick-tip {
-      font-size: 12px;
-      color: var(--text-sub);
+      line-height: 1.35;
       text-align: center;
-      line-height: 1.4;
-      padding: 0 4px;
     }
 
     .thumb-grid {
@@ -1743,6 +1691,10 @@
       line-height: 1.45;
       color: var(--text-sub);
       word-break: break-word;
+    }
+
+    .status-box:empty {
+      display: none;
     }
 
     .status-box.is-err {
@@ -2151,10 +2103,7 @@
   <div class="app-shell hidden" id="app-shell">
     <!-- Top Header: Title + 4 Equal Icon-Only Buttons -->
     <header class="topbar">
-      <div class="app-brand">
-        <img class="app-brand-icon" id="topbar-brand-icon" alt="" aria-hidden="true">
-        <h1 class="app-title">个人资产</h1>
-      </div>
+      <h1 class="app-title">Asset Card</h1>
       <div class="topbar-actions">
         <button type="button" class="icon-btn" id="btn-nav-vision" aria-label="截图识图">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 18.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3l1.6-2.5h5.8L16.5 7.5h3a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.10"/><circle cx="12" cy="13.5" r="3.6" fill="var(--bg)"/><circle cx="12" cy="13.5" r="1.35" fill="currentColor" stroke="none"/></svg>
@@ -2231,8 +2180,8 @@
     <section id="tab-goal" class="tab-pane hidden" role="tabpanel">
       <div class="card">
         <div class="eyebrow-row">
-          <span class="goal-badge num" id="goal-badge">元旦目标 220.00万</span>
-          <span class="status-pill" id="goal-status-pill">冲刺中</span>
+          <span class="eyebrow">元旦目标</span>
+          <span class="goal-target-val num" id="goal-target-val">¥2,200,000</span>
         </div>
 
         <div class="goal-hero-row">
@@ -2261,21 +2210,18 @@
         <div class="flow-list num" id="goal-flow-list"></div>
       </div>
 
-      <!-- Interactive Scenario Simulator -->
+      <!-- Interactive Expected Ending Assets Simulator -->
       <div class="card card-compact">
         <div class="eyebrow-row">
-          <span class="eyebrow">情景测算</span>
+          <span class="eyebrow">预计期末资产</span>
           <span class="cushion-pill num" id="sim-cushion-pill">安全垫 0.00%</span>
         </div>
 
         <div class="sim-readout">
-          <div class="sim-left">
-            <span class="kpi-label">预计期末资产</span>
-            <span class="sim-big serif-num" id="sim-end">0.00</span>
-          </div>
+          <span class="sim-big serif-num" id="sim-end">¥0.00</span>
           <div class="sim-right">
             <span class="kpi-label" id="sim-diff-label">超出目标</span>
-            <span class="sim-diff num" id="sim-diff">0.00</span>
+            <span class="sim-diff num" id="sim-diff">+¥0.00</span>
           </div>
         </div>
 
@@ -2350,7 +2296,7 @@
         <div class="card card-compact">
           <span class="eyebrow">日期与目标</span>
           <div class="field-group">
-            <label class="field-label"><span>净值截止日期</span><span class="field-hint">滚轮选择</span></label>
+            <label class="field-label">净值截止日期</label>
             <input type="hidden" id="ed-nav-date">
             <button type="button" class="glass-date-trigger num" id="btn-ed-nav-date">
               <span class="glass-date-trigger-left">
@@ -2431,24 +2377,13 @@
       <div class="subpage-body">
         <div id="vision-step-upload" style="display:flex;flex-direction:column;gap:12px;">
           <input type="file" id="vision-file-input" accept="image/*" multiple class="hidden">
-          <input type="file" id="vision-camera-input" accept="image/*" capture="environment" class="hidden">
-          <div class="vision-picker-grid">
-            <button type="button" class="vision-pick-btn" id="btn-vision-album">
-              <span class="vision-pick-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.8" cy="8.8" r="1.6" fill="currentColor" stroke="none"/><path d="M21 15.5l-4.8-4.8a1.2 1.2 0 0 0-1.7 0L6 19.2"/></svg>
-              </span>
-              <span class="vision-pick-title">选择相册截图</span>
-              <span class="vision-pick-sub">支持一次多选</span>
-            </button>
-            <button type="button" class="vision-pick-btn" id="btn-vision-camera">
-              <span class="vision-pick-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1.6-2.4h4.8L16 7h3a2 2 0 0 1 2 2z"/><circle cx="12" cy="13.5" r="3.4"/></svg>
-              </span>
-              <span class="vision-pick-title">直接拍照</span>
-              <span class="vision-pick-sub">立即调用相机</span>
-            </button>
-          </div>
-          <div class="vision-pick-tip">推荐截取带 6 位基金代码的持仓图，按代码精确更新零重复</div>
+          <button type="button" class="vision-pick-btn" id="btn-vision-album">
+            <span class="vision-pick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.8" cy="8.8" r="1.6" fill="currentColor" stroke="none"/><path d="M21 15.5l-4.8-4.8a1.2 1.2 0 0 0-1.7 0L6 19.2"/></svg>
+            </span>
+            <span class="vision-pick-title">选择持仓截图</span>
+            <span class="vision-pick-sub">从照片图库选取（支持多选）· 推荐带 6 位基金代码</span>
+          </button>
           <div class="thumb-grid" id="vision-thumbs"></div>
           <div class="status-box" id="vision-status"></div>
           <button type="button" class="btn-primary" id="btn-vision-run">开始识别</button>
@@ -2461,7 +2396,7 @@
               <strong class="num" id="rv-fund-sum" style="font-size:15px;">¥0.00</strong>
             </div>
             <div class="field-group">
-              <label class="field-label"><span>净值截止日期</span><span class="field-hint">滚轮选择</span></label>
+              <label class="field-label">净值截止日期</label>
               <input type="hidden" id="rv-nav-date">
               <button type="button" class="glass-date-trigger num" id="btn-rv-nav-date">
                 <span class="glass-date-trigger-left">
@@ -2694,6 +2629,13 @@
         return (v > 0 ? '+' : '-') + fmtMoney(Math.abs(v));
       }
       function fmtWan(n) { return (round2(n) / 10000).toFixed(2) + '万'; }
+      function fmtGoalRMB(n) {
+        const v = round2(Math.abs(n || 0));
+        if (Math.abs(v - Math.round(v)) < 0.005) {
+          return '¥' + Math.round(v).toLocaleString('en-US');
+        }
+        return '¥' + fmtMoney(v);
+      }
       function fmtRate(r) {
         const v = round2(r);
         if (v === 0) return '0.00%';
@@ -3352,11 +3294,8 @@
         const diff = round2(expectedEnd - m.goalAmount);
         const achieved = m.goalAmount > 0 && expectedEnd >= m.goalAmount;
 
-        // Top Expected-Value Goal Card (Restrained Editorial: Gold ONLY on Progress Bar, Red ONLY on Surplus)
-        $('goal-badge').textContent = '元旦目标 ' + fmtWan(m.goalAmount);
-
-        $('goal-status-pill').textContent = achieved ? '预计达标' : '冲刺中';
-        $('goal-status-pill').classList.toggle('is-achieved', achieved);
+        // Top Expected-Value Goal Card (Clean: 元旦目标 <-> ¥2,200,000, Gold ONLY on Progress Bar)
+        $('goal-target-val').textContent = fmtGoalRMB(m.goalAmount);
 
         $('goal-pct').textContent = expectedPct.toFixed(2) + '%';
 
@@ -3369,19 +3308,19 @@
 
         $('goal-actual-left').textContent = '当前实际 ' + fmtWan(m.totalAssets) + ' (' + m.actualPct.toFixed(2) + '%)';
         $('goal-actual-right').textContent = m.actualGap <= 0
-          ? ('已超额 ' + fmtMoney(Math.abs(m.actualGap)))
-          : ('距目标 ' + fmtMoney(m.actualGap));
+          ? ('已超额 ¥' + fmtMoney(Math.abs(m.actualGap)))
+          : ('距目标 ¥' + fmtMoney(m.actualGap));
 
-        // Simulator Readout & Slider
+        // Expected Ending Assets Simulator Readout & Slider
         const pct = ((simRate + 2) / 4) * 100;
         const slider = $('sim-slider');
         slider.value = simRate.toFixed(2);
         slider.style.setProperty('--progress', pct.toFixed(2) + '%');
         $('sim-rate-val').textContent = (simRate > 0 ? '+' : '') + simRate.toFixed(2) + '%';
 
-        $('sim-end').textContent = fmtMoney(expectedEnd);
+        $('sim-end').textContent = '¥' + fmtMoney(expectedEnd);
         $('sim-diff-label').textContent = diff >= 0 ? '超出目标' : '距目标差';
-        $('sim-diff').textContent = fmtSigned(diff);
+        $('sim-diff').textContent = (diff > 0 ? '+¥' : (diff < 0 ? '-¥' : '¥')) + fmtMoney(Math.abs(diff));
         $('sim-diff').className = 'sim-diff num ' + (diff >= 0 ? 'c-up' : 'c-dn');
 
         document.querySelectorAll('#sim-presets .chip-btn').forEach(function (b) {
@@ -3999,24 +3938,16 @@
         showToast('已保存');
       });
 
-      // Vision AI Actions (Warm-White Dual Buttons: Album + Direct Camera)
-      async function handleVisionFiles(fileList) {
-        const files = Array.from(fileList || []);
+      // Vision AI Actions (Single Warm-White Album Picker)
+      $('btn-vision-album').addEventListener('click', function () { $('vision-file-input').click(); });
+      $('vision-file-input').addEventListener('change', async function (e) {
+        const files = Array.from(e.target.files || []);
         const remain = Math.max(0, 8 - visionImages.length);
         for (let i = 0; i < Math.min(files.length, remain); i++) {
           try { visionImages.push(await compressImage(files[i])); } catch (ex) {}
         }
+        e.target.value = '';
         renderVisionThumbs();
-      }
-      $('btn-vision-album').addEventListener('click', function () { $('vision-file-input').click(); });
-      $('btn-vision-camera').addEventListener('click', function () { $('vision-camera-input').click(); });
-      $('vision-file-input').addEventListener('change', async function (e) {
-        await handleVisionFiles(e.target.files);
-        e.target.value = '';
-      });
-      $('vision-camera-input').addEventListener('change', async function (e) {
-        await handleVisionFiles(e.target.files);
-        e.target.value = '';
       });
       $('btn-vision-run').addEventListener('click', async function () {
         if (!visionImages.length) { showToast('请先选择截图'); return; }
@@ -4481,9 +4412,6 @@
         applyTheme(localStorage.getItem(THEME_KEY) || 'system');
       } catch (e) {
         syncThemeMeta();
-      }
-      if ($('topbar-brand-icon') && $('auth-icon-img')) {
-        $('topbar-brand-icon').src = $('auth-icon-img').src;
       }
       initAuth();
     });
