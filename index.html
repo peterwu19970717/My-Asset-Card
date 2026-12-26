@@ -669,7 +669,10 @@
     .vault-dial-art {
       position: absolute;
       right: 0;
-      top: 50%;
+      top: 75%;
+      opacity: .73;
+      -webkit-mask-image: linear-gradient(transparent 11%, #000 52%);
+      mask-image: linear-gradient(transparent 11%, #000 52%);
       transform: translateY(-50%);
       width: 188px;
       height: 116px;
@@ -711,32 +714,41 @@
     html[data-theme="dark"] .vault-dial-svg .vd-txt { fill: #D8B474; fill-opacity: 0.36; }
     html[data-theme="dark"] .vault-dial-svg .vd-ptr { fill: #D8B474; fill-opacity: 0.42; }
 
-    .card-vault .inline-dates {
-      position: relative;
+    /* Date text shares the heading axis. Only its hit area extends into the padding. */
+    .date-text {
       -webkit-appearance: none;
       appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0;
       margin: 0;
-      height: 20px;
-      padding: 0 7px 0.5px 6.5px;
-      border-radius: 999px;
-      background: var(--surface-dim);
-      border: 1px solid var(--hairline);
+      border: 0;
+      background: transparent;
       color: var(--text-sub);
+      font: 500 13px/20px 'PingFang SC', -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      transition: color .12s ease;
     }
-
-    .card-vault .inline-dates::after {
-      content: '';
-      position: absolute;
-      inset: -9px -6px;
+    .date-text::after { content: ""; position: absolute; inset: -12px -5px; }
+    .eyebrow-hero-row .date-text::after { inset: -14px -6px -10px; }
+    .date-text:active, .date-text[aria-expanded="true"] { color: var(--text-strong); }
+    .date-text:focus-visible { outline: 2px solid var(--taupe); outline-offset: 3px; border-radius: 3px; }
+    @media (hover: hover) and (pointer: fine) {
+      .date-text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     }
-
-    .card-vault .inline-dates:active {
-      transform: scale(0.95);
-      border-color: var(--taupe);
-      color: var(--text);
+    .date-line {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 6px; min-height: 32px; padding-top: 7px; border-top: 1px solid var(--hairline);
+      font-size: 13px; color: var(--text-sub);
     }
+    .date-note { font-size: 12px; color: var(--text-sub); margin-top: -4px; line-height: 1.45; }
+    .date-line .date-text { color: var(--text); }
+    .date-line .date-text:active { color: var(--gold-deep); }
 
     .eyebrow-row {
       display: flex;
@@ -747,7 +759,7 @@
     }
 
     .eyebrow-hero-row {
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
       gap: 7px;
     }
@@ -769,21 +781,6 @@
       line-height: 1;
       display: inline-flex;
       align-items: center;
-      white-space: nowrap;
-    }
-
-    .inline-dates {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-      font-variant-numeric: proportional-nums lining-nums;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      color: var(--text-sub);
-      line-height: 1;
-      text-align: center;
       white-space: nowrap;
     }
 
@@ -818,9 +815,9 @@
     }
 
     .hero-dec {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 400;
-      color: var(--text-muted);
+      color: var(--text-sub);
     }
 
     /* Tab 1: Classic 3-Card Full-Screen Balance & Crisp Compact Card 1 Proportion */
@@ -853,16 +850,16 @@
     .seg-bar {
       display: flex;
       width: 100%;
-      height: 7.5px;
+      height: 6px;
       border-radius: 999px;
       overflow: hidden;
       gap: 2px;
       background: var(--surface-dim);
-      box-shadow: var(--track-inset);
+      box-shadow: none;
     }
 
-    .seg-1 { background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0.06) 100%), var(--charcoal); height: 100%; }
-    .seg-2 { background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.06) 100%), var(--taupe); height: 100%; }
+    .seg-1 { background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.03) 100%), var(--charcoal); height: 100%; }
+    .seg-2 { background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(0,0,0,0.03) 100%), var(--taupe); height: 100%; }
     .seg-3 { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.05) 100%), var(--stone); height: 100%; }
 
     .alloc-list {
@@ -951,17 +948,17 @@
     .pnl-bar {
       display: flex;
       width: 100%;
-      height: 7.5px;
+      height: 6px;
       border-radius: 999px;
       overflow: hidden;
       gap: 2px;
       background: var(--surface-dim);
-      box-shadow: var(--track-inset);
+      box-shadow: none;
     }
 
-    .pnl-seg-up { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.08) 100%), var(--up); height: 100%; }
-    .pnl-seg-dn { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.08) 100%), var(--dn); height: 100%; }
-    .pnl-seg-flat { background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(0,0,0,0.06) 100%), var(--stone); height: 100%; }
+    .pnl-seg-up { background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.04) 100%), var(--up); height: 100%; }
+    .pnl-seg-dn { background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.04) 100%), var(--dn); height: 100%; }
+    .pnl-seg-flat { background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.03) 100%), var(--stone); height: 100%; }
 
     .pnl-list {
       display: flex;
@@ -1003,17 +1000,8 @@
     }
 
     .pnl-cat-cnt {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 19px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--surface-dim);
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      line-height: 1;
+      font: 400 12px/19px 'PingFang SC', -apple-system, sans-serif;
+      color: var(--text-sub);
       white-space: nowrap;
     }
 
@@ -1031,23 +1019,34 @@
       white-space: nowrap;
     }
 
-    /* Card 3 P&L Header: Strict Single Horizontal Center Axis (Title + Unbolded Meta Date + Counts) */
-    .eyebrow-pnl-group {
+    .pnl-heading { flex-wrap: wrap; gap: 5px 8px; }
+    .pnl-info {
+      margin-left: auto;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-width: 0;
-      white-space: nowrap;
-    }
-
-    .pnl-date-sub {
-      font-size: 12.5px;
-      font-weight: 500;
+      gap: 9px;
       color: var(--text-sub);
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
       white-space: nowrap;
+      font: 500 12.5px/18px 'PingFang SC', -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .pnl-date-sub { font-weight: 400; }
+    .pnl-date-sub:not(:empty)::after {
+      content: "";
+      display: inline-block;
+      height: 11px;
+      margin-left: 9px;
+      vertical-align: -1px;
+      border-right: 1px solid var(--border);
+    }
+    .pnl-date-sub:empty { display: none; }
+    @media (max-width: 374px) {
+      .vault-dial-art { right: -31px; }
+      .hero-int { font-size: 34px; }
+      .hero-dec { font-size: 20px; }
+      .pnl-info { font-size: 12px; gap: 6px; }
+      .pnl-date-sub:not(:empty)::after { margin-left: 6px; }
+      .cash-strip { flex-wrap: wrap; }
     }
 
     /* Statement-Grade Aligned P&L Total Footer Row (Exact 3-Column Lock · Refined Weight) */
@@ -1450,6 +1449,9 @@
 
     .sort-th.is-active {
       color: var(--text-strong);
+      text-decoration: underline;
+      text-decoration-color: var(--taupe);
+      text-underline-offset: 4px;
       font-weight: 700;
     }
 
@@ -1537,11 +1539,13 @@
 
     .f-pct.is-up {
       background: var(--up-bg);
+      background: color-mix(in srgb, var(--up-bg) 55%, transparent);
       color: var(--up);
     }
 
     .f-pct.is-dn {
       background: var(--dn-bg);
+      background: color-mix(in srgb, var(--dn-bg) 55%, transparent);
       color: var(--dn);
     }
 
@@ -2492,7 +2496,7 @@
         </div>
         <div class="eyebrow-row eyebrow-hero-row">
           <span class="eyebrow">金融资产总计</span>
-          <button type="button" class="inline-dates" id="ov-nav-date" aria-label="修改净值截止日期">2026/12/25</button>
+          <button type="button" class="date-text" id="ov-nav-date" aria-label="修改资产日期" aria-haspopup="dialog" aria-controls="date-wheel-modal">选择日期</button>
         </div>
 
         <div class="hero-total serif-num" id="ov-hero-total" role="button" tabindex="0" aria-label="轻点隐藏或显示金额">
@@ -2515,12 +2519,12 @@
 
       <!-- Card 3: Fund Trading-Day P&L Statement (Strict Horizontal Center-Axis Lock) -->
       <div class="card card-compact">
-        <div class="eyebrow-row">
-          <span class="eyebrow-pnl-group">
-            <span class="eyebrow">基金盈亏</span>
-            <span class="eyebrow-meta pnl-date-sub num" id="ov-pnl-date">今日</span>
+        <div class="eyebrow-row pnl-heading">
+          <span class="eyebrow">基金盈亏</span>
+          <span class="pnl-info">
+            <span class="pnl-date-sub" id="ov-pnl-date"></span>
+            <span id="ov-pnl-counts">0涨 · 0跌 · 0平</span>
           </span>
-          <span class="eyebrow-meta num" id="ov-pnl-counts">0涨 · 0跌 · 0平</span>
         </div>
         <div class="pnl-bar" id="ov-pnl-bar"></div>
         <div class="pnl-list" id="ov-pnl-list"></div>
@@ -2702,6 +2706,10 @@
             <span class="eyebrow">基金明细</span>
             <button type="button" class="chip-btn" id="btn-ed-add-fund" style="height:28px;padding:0 10px;">+ 新增基金</button>
           </div>
+          <div class="date-line" id="ed-date-line">
+            <span>基金净值日期</span>
+            <button type="button" id="ed-fund-date" class="date-text" aria-haspopup="dialog" aria-controls="date-wheel-modal">选择日期</button>
+          </div>
           <div id="ed-funds-list" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
       </div>
@@ -2739,6 +2747,11 @@
               <span class="eyebrow">识别基金总计</span>
               <strong class="num" id="rv-fund-sum" style="font-size:15px;">¥0.00</strong>
             </div>
+            <div class="date-line" id="rv-date-line">
+              <span>基金净值日期</span>
+              <button type="button" id="rv-fund-date" class="date-text" aria-haspopup="dialog" aria-controls="date-wheel-modal">选择日期</button>
+            </div>
+            <div class="date-note hidden" id="rv-date-note">未识别到明确日期，沿用上次记录。轻点日期可修改。</div>
           </div>
 
           <div class="card card-compact hidden" id="rv-cash-card"></div>
@@ -2827,10 +2840,10 @@
   </div>
 
   <!-- Custom Liquid Glass Date Scroll-Wheel Modal -->
-  <div class="glass-wheel-overlay hidden" id="date-wheel-modal" role="dialog" aria-modal="true" aria-label="选择日期">
+  <div class="glass-wheel-overlay hidden" id="date-wheel-modal" role="dialog" aria-modal="true" aria-labelledby="wheel-title">
     <div class="glass-wheel-sheet">
       <div class="wheel-top-bar">
-        <span class="wheel-title">选择净值截止日期</span>
+        <span class="wheel-title" id="wheel-title">选择资产日期</span>
       </div>
       <div class="wheel-stage">
         <div class="wheel-lens" aria-hidden="true"></div>
@@ -2910,6 +2923,7 @@
           '{',
           '  "yuebao": 数字或null,',
           '  "bankCash": 数字或null,',
+          '  "fundNavDate": null,',
           '  "funds": [',
           '    {"code": "6位基金代码字符串或null", "name": "基金名称", "category": "纯债|混合|权益", "amount": 持仓金额数字, "dailyPnl": 最新盈亏数字, "dailyRate": 涨跌幅数字(如0.05或-0.15)}',
           '  ]',
@@ -2920,7 +2934,8 @@
           '2) **严禁误填现金字段**：仅当截图中明确出现“余额宝”字样及其余额数字时才填写 yuebao，否则必须填 null；仅当截图中明确出现银行卡余额时才填写 bankCash，否则必须填 null；绝不可把基金总金额、持仓总计或收益金额填入 yuebao 或 bankCash；',
           '3) 所有金额与盈亏保留两位小数，亏损填负数；未出现的字段严格填 null（不要填字符串 "null" 或 0）；',
           '4) 多张翻页截图若拍到同一只基金（同代码或同名），必须自动合并去重，只保留一条；',
-          '5) 若识别到的基金与用户账本已有基金为同一只，请尽量沿用其标准名称与分类。'
+          '5) 若识别到的基金与用户账本已有基金为同一只，请尽量沿用其标准名称与分类。',
+          '6) fundNavDate 只取基金最新盈亏对应的明确净值日期或收益日期。完整日期以 YYYY-MM-DD 字符串返回，只有月日则返回 MM-DD，不猜年份。日期缺失、无法确定、多图日期冲突或只有现金截图时返回 null。不要采用状态栏、截图时间、系统日期、持有起始日或转账时间。'
         ].join('\n');
       }
 
@@ -2987,58 +3002,94 @@
       }
       function uid(p) { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
 
-      function parseNavDateParts(raw) {
-        const str = String(raw || '').trim();
-        const nowYear = new Date().getFullYear();
-        const full = str.match(/(\d{4})[\/\-年\.\s]+(\d{1,2})[\/\-月\.\s]+(\d{1,2})/);
-        if (full) {
-          const y = Math.max(2020, Math.min(2035, parseInt(full[1], 10)));
-          const m = Math.max(1, Math.min(12, parseInt(full[2], 10)));
-          const d = Math.max(1, Math.min(31, parseInt(full[3], 10)));
-          return { year: y, month: m, day: d };
-        }
-        const shortM = str.match(/(\d{1,2})[\/\-月](\d{1,2})/);
-        if (shortM) {
-          const m = Math.max(1, Math.min(12, parseInt(shortM[1], 10)));
-          const d = Math.max(1, Math.min(31, parseInt(shortM[2], 10)));
-          return { year: nowYear, month: m, day: d };
-        }
-        return null;
+      // Work in local calendar days. Never parse a bare ISO date as UTC.
+      function dateKey(dt) {
+        return [dt.getFullYear(), String(dt.getMonth()+1).padStart(2,'0'), String(dt.getDate()).padStart(2,'0')].join('/');
       }
 
-      function normalizeNavDate(raw) {
+      function parseNavDateParts(raw, reference = new Date()) {
+        const text = String(raw || '').trim();
+        const m = text.match(/^(?:(\d{4})\s*[-/.年 ]\s*)?(\d{1,2})\s*[-/.月 ]\s*(\d{1,2})\s*日?$/);
+        if (!m) return null;
+        const month = Number(m[2]), day = Number(m[3]);
+        let year = m[1] ? Number(m[1]) : reference.getFullYear();
+        if (!m[1] && month === 12 && reference.getMonth() === 0) year--;
+        const dt = new Date(year, month - 1, day, 12);
+        if (year < 1901 || year > 2099 || dt.getFullYear() !== year ||
+            dt.getMonth() !== month-1 || dt.getDate() !== day) return null;
+        return { year, month, day };
+      }
+
+      function normalizeNavDate(raw, reference) {
+        const p = parseNavDateParts(raw, reference);
+        return p ? dateKey(new Date(p.year, p.month - 1, p.day, 12)) : '';
+      }
+
+      function dateText(raw, compactYear) {
         const p = parseNavDateParts(raw);
-        if (!p) return '';
-        return String(p.year) + '/' + String(p.month).padStart(2, '0') + '/' + String(p.day).padStart(2, '0');
+        if (!p) return '选择日期';
+        return (p.year === compactYear ? '' : p.year + '年') + p.month + '月' + p.day + '日';
       }
 
-      function resolveFundTradingDate(raw) {
-        const p = parseNavDateParts(raw);
-        const now = new Date();
-        const dt = p
-          ? new Date(p.year, p.month - 1, p.day)
-          : new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const dow = dt.getDay();
-        if (dow === 6) dt.setDate(dt.getDate() - 1);      // Saturday -> Friday
-        else if (dow === 0) dt.setDate(dt.getDate() - 2); // Sunday -> Friday
-        return {
-          year: dt.getFullYear(),
-          month: dt.getMonth() + 1,
-          day: dt.getDate()
-        };
+      function readScreenshotDate(raw, now = new Date()) {
+        if (typeof raw !== 'string') return '';
+        const val = normalizeNavDate(raw, now);
+        return val && val <= dateKey(now) ? val : '';
       }
 
-      function formatFundPnlDate(raw) {
-        const td = resolveFundTradingDate(raw);
-        const now = new Date();
-        const isToday = td.year === now.getFullYear() && td.month === (now.getMonth() + 1) && td.day === now.getDate();
-        if (isToday) {
-          return '今日';
+      // Old backups had just one date. Retain their previously displayed
+      // weekday once. Subsequent asset edits never infer a NAV date.
+      function normalizeDates(d) {
+        const asset = normalizeNavDate(d.navDate) || normalizeNavDate(d.curDate);
+        if (!Object.prototype.hasOwnProperty.call(d, 'fundNavDate') && asset) {
+          const p = parseNavDateParts(asset);
+          const dt = new Date(p.year, p.month - 1, p.day, 12);
+          if (dt.getDay() === 6) dt.setDate(dt.getDate()-1);
+          else if (dt.getDay() === 0) dt.setDate(dt.getDate()-2);
+          d.fundNavDate = dateKey(dt);
         }
-        return td.month + '月' + td.day + '日';
+        d.fundNavDate = normalizeNavDate(d.fundNavDate);
+        setAssetDate(d, asset);
       }
 
+      function setAssetDate(d, value) {
+        d.navDate = normalizeNavDate(value);
+        d.curDate = d.navDate.slice(5);
+      }
 
+      function labelDate(id, raw, name) {
+        const btn = $(id);
+        btn.textContent = dateText(raw);
+        btn.setAttribute('aria-label', '修改' + name + '，' + btn.textContent);
+      }
+
+      function renderOverviewDates(d) {
+        labelDate('ov-nav-date', d.navDate, '资产日期');
+        const asset = parseNavDateParts(d.navDate);
+        const different = d.fundNavDate && d.fundNavDate !== d.navDate;
+        $('ov-pnl-date').setAttribute('aria-label', different ? '基金净值日期，' + dateText(d.fundNavDate) : '');
+        $('ov-pnl-date').textContent = different ? dateText(d.fundNavDate, asset && asset.year) : '';
+      }
+
+      function holdingValues(funds) {
+        return JSON.stringify(funds.map(f => [f.id,round2(f.amount),round2(f.dailyPnl),round2(f.dailyRate)])
+          .sort((a,b) => String(a[0]).localeCompare(String(b[0]))));
+      }
+
+      function applyManualEdit(d, change) {
+        const moved = ['yuebao','bankCash','inTransit'].some(k =>
+          k in change && round2(change[k]) !== round2(d[k])) ||
+          ('funds' in change && holdingValues(d.funds) !== holdingValues(change.funds));
+        Object.assign(d, change);
+        if (moved) setAssetDate(d, dateKey(new Date()));
+      }
+
+      function commitScreenshotDates(d, review) {
+        const fundsSelected = review.funds.some(f => f.apply);
+        const cashSelected = (review.yuebao && review.yuebao.apply) || (review.bankCash && review.bankCash.apply);
+        if (fundsSelected || cashSelected) setAssetDate(d, dateKey(new Date()));
+        if (fundsSelected && review.fundNavDate) d.fundNavDate = review.fundNavDate;
+      }
 
       function formatEditableNum(n) {
         const v = round2(n);
@@ -3155,7 +3206,7 @@
         return {
           data: {
             navDate: '2026/12/25',
-            curDate: '12/24',
+            curDate: '12/25',
             goalAmount: 2200000,
             yuebao: 625232.34,
             bankCash: 500.00,
@@ -3583,6 +3634,7 @@
       }
 
       function lockApp() {
+        DateWheel.close();
         ['page-edit', 'page-vision', 'page-settings', 'page-reset'].forEach(closeSubpage);
         vault = null;
         sessionSecret = null;
@@ -3598,6 +3650,7 @@
         const def = createDefaultVault();
         const out = v || def;
         if (!out.data) out.data = def.data;
+        normalizeDates(out.data);
         if (!Array.isArray(out.data.funds)) out.data.funds = [];
         out.data.funds.forEach(function (f) {
           f.code = normalizeFundCode(f.code);
@@ -3715,7 +3768,7 @@
 
         /* --- TAB 1: OVERVIEW --- */
         const hideAmt = isPrivacyMasked;
-        $('ov-nav-date').textContent = normalizeNavDate(d.navDate) || '----/--/--';
+        renderOverviewDates(d);
 
         if (hideAmt) {
           $('ov-total-int').textContent = '****';
@@ -3757,7 +3810,6 @@
           '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.bankCash)) + '</strong></span>';
 
         // Fund Trading-Day P&L Statement (Dynamic Trading Date + Aligned Total Footer)
-        $('ov-pnl-date').textContent = formatFundPnlDate(d.navDate);
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
         const pnlSegs = [
           { cls: 'pnl-seg-up', val: m.upCnt },
@@ -4137,6 +4189,7 @@
         if (latest) vault = latest;
         editDraft = JSON.parse(JSON.stringify(vault.data));
         editDirty = { goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
+        labelDate('ed-fund-date', editDraft.fundNavDate, '基金净值日期');
         $('ed-goal-amt').value = round2(editDraft.goalAmount).toFixed(2);
         $('ed-yuebao').value = round2(editDraft.yuebao).toFixed(2);
         $('ed-bank-cash').value = round2(editDraft.bankCash).toFixed(2);
@@ -4419,6 +4472,15 @@
         if (!visionReview) return;
         const sum = visionReview.funds.reduce(function (acc, f) { return f.apply ? round2(acc + f.amount) : acc; }, 0);
         $('rv-fund-sum').textContent = '¥' + fmtMoney(sum);
+        const show = visionReview.funds.some(f => f.apply);
+        $('rv-date-line').classList.toggle('hidden', !show);
+        $('rv-remove-missing').disabled = !show;
+        if (!show) $('rv-remove-missing').checked = false;
+        labelDate('rv-fund-date', visionReview.fundNavDate, '基金净值日期');
+        $('rv-date-note').classList.toggle('hidden', !show || visionReview.dateSource !== 'previous');
+        $('rv-date-note').textContent = visionReview.fundNavDate
+          ? '未识别到明确日期，沿用上次记录。轻点日期可修改。'
+          : '未识别到明确日期，轻点上方选择日期。';
       }
 
       /* =========================================================
@@ -4717,14 +4779,16 @@
               return f;
             });
 
+          const changes = {};
+          if (changedGoal) changes.goalAmount = nextGoalAmt;
+          if (changedYb) changes.yuebao = nextYuebao;
+          if (changedBk) changes.bankCash = nextBankCash;
+          if (changedTr) changes.inTransit = nextTransit;
+          if (changedFlows) changes.cashflows = cleanedFlows;
+          if (changedFunds) changes.funds = cleanedFunds;
+          if (editDirty.fundNavDate) changes.fundNavDate = editDraft.fundNavDate;
           const ok = await atomicCommitVault(function (latestVault) {
-            const d = latestVault.data;
-            if (changedGoal) d.goalAmount = nextGoalAmt;
-            if (changedYb) d.yuebao = nextYuebao;
-            if (changedBk) d.bankCash = nextBankCash;
-            if (changedTr) d.inTransit = nextTransit;
-            if (changedFlows) d.cashflows = cleanedFlows;
-            if (changedFunds) d.funds = cleanedFunds;
+            applyManualEdit(latestVault.data, changes);
           });
 
           if (!ok) {
@@ -4806,7 +4870,10 @@
 
           const parsedYb = parseOptionalMoney(parsed.yuebao);
           const parsedBk = parseOptionalMoney(parsed.bankCash);
+          const detectedDate = readScreenshotDate(parsed.fundNavDate);
           visionReview = {
+            fundNavDate: detectedDate || vault.data.fundNavDate,
+            dateSource: detectedDate ? 'image' : 'previous',
             yuebao: parsedYb !== null ? { apply: true, amount: parsedYb } : null,
             bankCash: parsedBk !== null ? { apply: true, amount: parsedBk } : null,
             funds: dedupedFunds
@@ -4839,6 +4906,12 @@
         try {
           const removeMissing = $('rv-remove-missing').checked;
           const reviewSnap = JSON.parse(JSON.stringify(visionReview));
+          const hasFunds = reviewSnap.funds.some(f => f.apply);
+          if (!hasFunds && !(reviewSnap.yuebao && reviewSnap.yuebao.apply) &&
+              !(reviewSnap.bankCash && reviewSnap.bankCash.apply)) {
+            showToast('请先勾选要写入的数据');
+            return;
+          }
 
           const ok = await atomicCommitVault(function (latestVault) {
             const d = latestVault.data;
@@ -4888,7 +4961,8 @@
                 });
               }
             });
-            if (removeMissing) d.funds = d.funds.filter(function (f) { return !!keep[f.id]; });
+            if (hasFunds && removeMissing) d.funds = d.funds.filter(function (f) { return !!keep[f.id]; });
+            commitScreenshotDates(d, reviewSnap);
           });
 
           if (!ok) {
@@ -4904,6 +4978,15 @@
           btn.textContent = '确认写入';
         }
       });
+
+      async function restoreAssetData(parsed) {
+        const data = Object.assign(createDefaultVault().data, parsed);
+        if (!parsed.navDate) data.navDate = parsed.curDate || '';
+        if (!parsed.navDate && !parsed.curDate) data.curDate = '';
+        normalizeDates(data);
+        const restored = normalizeVault({ data }).data;
+        return atomicCommitVault(function (latest) { latest.data = restored; });
+      }
 
       // Settings Subpage
       $('btn-nav-settings').addEventListener('click', function () {
@@ -4974,8 +5057,7 @@
           try {
             const parsed = JSON.parse(ev.target.result);
             if (!parsed || !Array.isArray(parsed.funds)) throw new Error('格式不正确');
-            vault.data = Object.assign(createDefaultVault().data, parsed);
-            await persistVault();
+            if (!await restoreAssetData(parsed)) { showToast('备份写入失败，请重试'); return; }
             renderAll();
             closeSubpage('page-settings');
             showToast('备份已恢复');
@@ -4994,8 +5076,7 @@
         try {
           const parsed = JSON.parse($('input-paste-json').value.trim());
           if (!parsed || !Array.isArray(parsed.funds)) throw new Error('格式不正确');
-          vault.data = Object.assign(createDefaultVault().data, parsed);
-          await persistVault();
+          if (!await restoreAssetData(parsed)) { showToast('备份写入失败，请重试'); return; }
           renderAll();
           $('input-paste-json').value = '';
           $('paste-import-wrap').classList.add('hidden');
@@ -5060,8 +5141,8 @@
         const colM = $('wheel-col-month');
         const colD = $('wheel-col-day');
         const ITEM_H = 38;
-        const YEAR_START = 2024;
-        const YEAR_END = 2032;
+        let YEAR_START, YEAR_END;
+        let opener = null;
         let selYear = new Date().getFullYear();
         let selMonth = new Date().getMonth() + 1;
         let selDay = new Date().getDate();
@@ -5161,10 +5242,16 @@
           }
         }, { passive: true });
 
-        function open(initialRaw, callback) {
+        function open(trigger, title, initialRaw, callback) {
+          opener = trigger;
+          opener.setAttribute('aria-expanded', 'true');
+          $('wheel-title').textContent = title;
           onConfirmCb = callback;
           const now = new Date();
-          let initY = Math.max(YEAR_START, Math.min(YEAR_END, now.getFullYear()));
+          const initialYear = (parseNavDateParts(initialRaw) || {}).year || now.getFullYear();
+          YEAR_START = Math.min(2024, initialYear, now.getFullYear() - 2);
+          YEAR_END = Math.max(2032, initialYear, now.getFullYear() + 5);
+          let initY = now.getFullYear();
           let initM = now.getMonth() + 1;
           let initD = now.getDate();
           const parsed = parseNavDateParts(initialRaw);
@@ -5181,6 +5268,8 @@
           buildRangeColumn(colD, 1, daysInMonth(selYear, selMonth), '日', 2, selDay, setDay);
           modal.classList.remove('hidden');
           requestAnimationFrame(function () {
+            if (modal.classList.contains('hidden')) return;
+            $('wheel-btn-cancel').focus({ preventScroll: true });
             scrollColToIndex(colY, selYear - YEAR_START, false);
             scrollColToIndex(colM, selMonth - 1, false);
             scrollColToIndex(colD, selDay - 1, false);
@@ -5188,16 +5277,26 @@
         }
 
         function close() {
+          clearTimeout(scrollTimerYM);
           modal.classList.add('hidden');
           onConfirmCb = null;
+          if (opener) {
+            opener.setAttribute('aria-expanded', 'false');
+            opener.focus({ preventScroll: true });
+            opener = null;
+          }
         }
+        document.addEventListener('keydown', function (e) {
+          if (!modal.classList.contains('hidden') && e.key === 'Escape') close();
+        });
 
         $('wheel-btn-cancel').addEventListener('click', close);
         modal.addEventListener('click', function (e) {
           if (e.target === modal) close();
         });
         $('wheel-btn-ok').addEventListener('click', function () {
-          const val = String(selYear) + '/' + String(selMonth).padStart(2, '0') + '/' + String(selDay).padStart(2, '0');
+          const day = Math.min(selDay, daysInMonth(selYear, selMonth));
+          const val = dateKey(new Date(selYear, selMonth - 1, day, 12));
           if (onConfirmCb) onConfirmCb(val);
           close();
         });
@@ -5205,19 +5304,36 @@
         return { open: open, close: close };
       })();
 
-      // Homepage Date Pill: The ONLY Nav-Date Editor Across the Entire App
+      // Top date edits the asset record only. Review and edit dates stay in drafts until saved.
       $('ov-nav-date').addEventListener('click', function () {
         if (!vault) return;
-        DateWheel.open(vault.data.navDate || '', async function (val) {
+        DateWheel.open(this, '选择资产日期', vault.data.navDate, async function (val) {
+          if (!vault || val === vault.data.navDate) return;
           const ok = await atomicCommitVault(function (latestVault) {
-            latestVault.data.navDate = val;
+            setAssetDate(latestVault.data, val);
           });
           if (ok) {
             renderAll();
-            showToast('净值日期已更新');
+            showToast('资产日期已更新');
           } else {
             showToast('日期保存失败，请重试');
           }
+        });
+      });
+      $('ed-fund-date').addEventListener('click', function () {
+        if (!vault || !editDraft) return;
+        DateWheel.open(this, '选择基金净值日期', editDraft.fundNavDate, function (val) {
+          editDraft.fundNavDate = val;
+          editDirty.fundNavDate = true;
+          labelDate('ed-fund-date', val, '基金净值日期');
+        });
+      });
+      $('rv-fund-date').addEventListener('click', function () {
+        if (!vault || !visionReview) return;
+        DateWheel.open(this, '选择基金净值日期', visionReview.fundNavDate, function (val) {
+          visionReview.fundNavDate = val;
+          visionReview.dateSource = 'manual';
+          updateVisionSum();
         });
       });
 
