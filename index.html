@@ -655,12 +655,20 @@
     }
 
     .card-vault .inline-dates {
+      appearance: none;
       height: 26px;
       padding: 0 11px;
       border-radius: 999px;
       background: var(--surface-dim);
       border: 1px solid var(--hairline);
       color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .card-vault .inline-dates:active {
+      transform: scale(0.95);
+      border-color: var(--taupe);
     }
 
     /* Flat Hairline Daily Return Strip: Zero Nested Box Shadow */
@@ -711,6 +719,14 @@
       align-items: baseline;
       line-height: 1.1;
       color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: opacity 0.14s ease;
+    }
+
+    .hero-total:active {
+      opacity: 0.72;
     }
 
     .hero-ccy {
@@ -1128,8 +1144,9 @@
 
     .flow-name { color: var(--text-sub); font-weight: 500; }
     .flow-row.is-total .flow-name { color: var(--text-strong); font-weight: 700; }
-    .flow-val { font-weight: 600; text-align: right; white-space: nowrap; }
-    .flow-row.is-total .flow-val { font-weight: 700; }
+    .flow-val { font-weight: 600; text-align: right; white-space: nowrap; color: var(--text-strong); }
+    .flow-val.is-out { color: var(--text-sub); font-weight: 500; }
+    .flow-row.is-total .flow-val { color: var(--text-strong); font-weight: 700; }
 
     /* Flat Simulator Hero Row (Plan A: Mirrors Goal Card 1 Rhythm · Balanced Left/Right Visual Height) */
     .sim-readout {
@@ -1307,7 +1324,7 @@
     /* ONE Shared Grid for Header and Every Fund Row (Strict 16px Axis Lock with Tab 1 & 2) */
     .fund-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 62px 66px 62px;
+      grid-template-columns: minmax(0, 1fr) 58px 64px 62px;
       column-gap: 6px;
       align-items: center;
       padding-left: 16px;
@@ -1374,9 +1391,15 @@
     .sort-th.is-desc .sort-tri-dn { opacity: 1; }
 
     .fund-row {
-      padding-top: 7.5px;
-      padding-bottom: 7.5px;
+      padding-top: 8px;
+      padding-bottom: 8px;
       border-top: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .fund-row:active {
+      background: var(--surface-dim);
     }
 
     .fund-row:first-child {
@@ -1728,6 +1751,107 @@
       cursor: pointer;
     }
 
+    /* Collapsible Fund Accordion on Edit Subpage */
+    .edit-fund-acc {
+      background: var(--surface-dim);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .edit-fund-acc.is-open {
+      border-color: var(--border);
+    }
+
+    .edit-fund-head {
+      appearance: none;
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .edit-fund-head:active {
+      background: var(--hairline);
+    }
+
+    .edit-fund-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .edit-fund-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .edit-fund-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .edit-fund-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .edit-fund-sum-amt {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .edit-fund-chev {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+
+    .edit-fund-acc.is-open .edit-fund-chev {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .edit-fund-body {
+      padding: 10px 11px 11px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     /* Vision AI Single Warm-White Album Picker Card Button */
     .vision-pick-btn {
       appearance: none;
@@ -1955,46 +2079,7 @@
       display: inline-flex;
     }
 
-    /* Custom Liquid Glass Date Trigger & Wheel Modal */
-    .glass-date-trigger {
-      appearance: none;
-      width: 100%;
-      height: 40px;
-      min-height: 40px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--glass-inner-hi), 0 1px 3px rgba(46, 44, 41, 0.05);
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .glass-date-trigger:active {
-      transform: scale(0.985);
-      border-color: var(--taupe);
-    }
-
-    .glass-date-trigger-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .glass-date-trigger svg {
-      width: 15px;
-      height: 15px;
-      color: var(--taupe);
-      flex-shrink: 0;
-    }
-
+    /* Custom Liquid Glass Pure Date Scroll-Wheel Modal */
     .glass-wheel-overlay {
       position: fixed;
       inset: 0;
@@ -2037,42 +2122,16 @@
 
     .wheel-top-bar {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 8px;
+      padding-top: 2px;
     }
 
     .wheel-title {
       font-size: 14.5px;
       font-weight: 600;
-      color: var(--text);
-    }
-
-    .wheel-quick-chips {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .wheel-chip {
-      appearance: none;
-      border: 1px solid var(--glass-lens-border);
-      background: var(--glass-pill);
-      color: var(--text-sub);
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1;
-      height: 26px;
-      padding: 0 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .wheel-chip:active {
-      background: var(--glass-lens);
-      color: var(--text);
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
     }
 
     .wheel-stage {
@@ -2284,10 +2343,10 @@
       <div class="card card-vault">
         <div class="eyebrow-row">
           <span class="eyebrow">金融资产总计</span>
-          <span class="inline-dates num" id="ov-nav-date">2026/12/25</span>
+          <button type="button" class="inline-dates num" id="ov-nav-date" aria-label="修改净值截止日期">2026/12/25</button>
         </div>
 
-        <div class="hero-total serif-num">
+        <div class="hero-total serif-num" id="ov-hero-total" role="button" tabindex="0" aria-label="轻点隐藏或显示金额">
           <span class="hero-ccy">¥</span>
           <span class="hero-int" id="ov-total-int">0</span>
           <span class="hero-dec" id="ov-total-dec">.00</span>
@@ -2328,7 +2387,7 @@
          TAB 2: 短期目标
          ===================================================== -->
     <section id="tab-goal" class="tab-pane hidden" role="tabpanel">
-      <div class="card">
+      <div class="card card-vault">
         <div class="eyebrow-row">
           <div class="goal-title-group">
             <span class="eyebrow">短期目标</span>
@@ -2413,17 +2472,17 @@
 
       <div class="ledger-card">
         <div class="fund-grid fund-header">
-          <span>基金名称</span>
-          <button type="button" class="sort-th is-right" data-sort="amount" aria-label="按持仓金额排序">
-            <span>持仓金额</span>
+          <span>名称</span>
+          <button type="button" class="sort-th is-right is-active is-desc" data-sort="amount" aria-label="按持仓金额排序">
+            <span>持仓</span>
             <span class="sort-arrows" aria-hidden="true"><span class="sort-tri sort-tri-up"></span><span class="sort-tri sort-tri-dn"></span></span>
           </button>
           <button type="button" class="sort-th is-right" data-sort="dailyPnl" aria-label="按最新盈亏排序">
-            <span>最新盈亏</span>
+            <span>盈亏</span>
             <span class="sort-arrows" aria-hidden="true"><span class="sort-tri sort-tri-up"></span><span class="sort-tri sort-tri-dn"></span></span>
           </button>
           <button type="button" class="sort-th is-center" data-sort="dailyRate" aria-label="按涨跌幅排序">
-            <span>涨跌幅</span>
+            <span>涨跌</span>
             <span class="sort-arrows" aria-hidden="true"><span class="sort-tri sort-tri-up"></span><span class="sort-tri sort-tri-dn"></span></span>
           </button>
         </div>
@@ -2443,22 +2502,11 @@
         <button type="button" class="subpage-action" id="btn-edit-save">保存</button>
       </div>
       <div class="subpage-body">
-        <!-- Section 1: Dates & Goal -->
+        <!-- Section 1: Short-Term Goal -->
         <div class="card card-compact">
-          <span class="eyebrow">日期与目标</span>
+          <span class="eyebrow">短期目标</span>
           <div class="field-group">
-            <label class="field-label">净值截止日期</label>
-            <input type="hidden" id="ed-nav-date">
-            <button type="button" class="glass-date-trigger num" id="btn-ed-nav-date">
-              <span class="glass-date-trigger-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span id="ed-nav-date-text">2026年12月25日</span>
-              </span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
-            </button>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="ed-goal-amt">短期目标金额 (元)</label>
+            <label class="field-label" for="ed-goal-amt">目标金额 (元)</label>
             <div class="num-wrap">
               <input type="text" inputmode="decimal" id="ed-goal-amt" class="input-ctrl num" placeholder="直接输数字，如 2200000">
               <button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button>
@@ -2545,17 +2593,6 @@
             <div class="eyebrow-row">
               <span class="eyebrow">识别基金总计</span>
               <strong class="num" id="rv-fund-sum" style="font-size:15px;">¥0.00</strong>
-            </div>
-            <div class="field-group">
-              <label class="field-label">净值截止日期</label>
-              <input type="hidden" id="rv-nav-date">
-              <button type="button" class="glass-date-trigger num" id="btn-rv-nav-date">
-                <span class="glass-date-trigger-left">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  <span id="rv-nav-date-text">2026年12月25日</span>
-                </span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
-              </button>
             </div>
           </div>
 
@@ -2649,10 +2686,6 @@
     <div class="glass-wheel-sheet">
       <div class="wheel-top-bar">
         <span class="wheel-title">选择净值截止日期</span>
-        <div class="wheel-quick-chips">
-          <button type="button" class="wheel-chip" id="wheel-btn-yesterday">昨天</button>
-          <button type="button" class="wheel-chip" id="wheel-btn-today">今天</button>
-        </div>
       </div>
       <div class="wheel-stage">
         <div class="wheel-lens" aria-hidden="true"></div>
@@ -2730,7 +2763,6 @@
         return [
           '你是一个精准的中文金融截图提取助手。请从用户上传的支付宝/天天基金等持仓截图、余额宝或银行卡截图中提取数据，严格只返回纯 JSON，不要任何 markdown 标记或额外解释：',
           '{',
-          '  "navDate": "YYYY/MM/DD 或 MM/DD 或 null",',
           '  "yuebao": 数字或null,',
           '  "bankCash": 数字或null,',
           '  "funds": [',
@@ -2835,17 +2867,7 @@
         return String(p.year) + '/' + String(p.month).padStart(2, '0') + '/' + String(p.day).padStart(2, '0');
       }
 
-      function fmtDateLabel(raw) {
-        const p = parseNavDateParts(raw);
-        if (!p) return '选择日期';
-        return p.year + '年' + String(p.month).padStart(2, '0') + '月' + String(p.day).padStart(2, '0') + '日';
-      }
 
-      function setNavDateField(hiddenId, textId, raw) {
-        const clean = normalizeNavDate(raw);
-        if ($(hiddenId)) $(hiddenId).value = clean;
-        if ($(textId)) $(textId).textContent = clean ? fmtDateLabel(clean) : '选择日期';
-      }
 
       function formatEditableNum(n) {
         const v = round2(n);
@@ -3221,12 +3243,14 @@
       let sessionAuthMode = 'faceid';
       let pendingMigratedVault = null;
       let activeFundCat = 'all';
-      let fundSortField = null; // null | 'amount' | 'dailyPnl' | 'dailyRate'
+      let fundSortField = 'amount'; // 'amount' (default) | 'dailyPnl' | 'dailyRate'
       let fundSortDir = 'desc'; // 'desc' | 'asc'
       let simRate = 0;
+      let isPrivacyMasked = false;
       let hiddenAt = null;
       let editDraft = null;
-      let editDirty = { navDate: false, goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
+      let expandedEditFundId = null;
+      let editDirty = { goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
       let visionImages = [];
       let visionReview = null;
       let resetFromSettings = false;
@@ -3394,6 +3418,8 @@
         pendingMigratedVault = null;
         visionImages = [];
         visionReview = null;
+        isPrivacyMasked = false;
+        expandedEditFundId = null;
         initAuth();
       }
 
@@ -3517,28 +3543,34 @@
         if (d.curDate) d.snapshots[d.curDate] = m.totalAssets;
 
         /* --- TAB 1: OVERVIEW --- */
+        const hideAmt = isPrivacyMasked;
         $('ov-nav-date').textContent = normalizeNavDate(d.navDate) || '----/--/--';
 
-        const parts = fmtMoney(m.totalAssets).split('.');
-        $('ov-total-int').textContent = parts[0];
-        $('ov-total-dec').textContent = '.' + parts[1];
+        if (hideAmt) {
+          $('ov-total-int').textContent = '****';
+          $('ov-total-dec').textContent = '.**';
+        } else {
+          const parts = fmtMoney(m.totalAssets).split('.');
+          $('ov-total-int').textContent = parts[0];
+          $('ov-total-dec').textContent = '.' + parts[1];
+        }
 
         const dailyBox = $('ov-daily-box');
         dailyBox.classList.remove('is-up', 'is-dn');
         if (m.fundDaily > 0) dailyBox.classList.add('is-up');
         else if (m.fundDaily < 0) dailyBox.classList.add('is-dn');
 
-        $('ov-daily-val').textContent = fmtSigned(m.fundDaily);
+        $('ov-daily-val').textContent = hideAmt ? '****' : fmtSigned(m.fundDaily);
         $('ov-daily-val').className = 'daily-strip-val num ' + toneCls(m.fundDaily);
         $('ov-daily-rate').textContent = '(' + fmtRate(m.fundDailyRate) + ')';
         $('ov-daily-rate').className = 'daily-strip-rate num ' + toneCls(m.fundDaily);
 
-        // Asset Distribution
+        // Asset Distribution (Auto-hide 转出在途 when 0)
         const pFund = m.totalAssets > 0 ? (m.fundTotal / m.totalAssets) * 100 : 0;
         const pCash = m.totalAssets > 0 ? (m.cashTotal / m.totalAssets) * 100 : 0;
         const pTran = m.totalAssets > 0 ? (m.inTransit / m.totalAssets) * 100 : 0;
 
-        $('ov-alloc-total').textContent = fmtWan(m.totalAssets);
+        $('ov-alloc-total').textContent = hideAmt ? '****万' : fmtWan(m.totalAssets);
         const allocSegs = [
           { cls: 'seg-1', val: m.fundTotal },
           { cls: 'seg-2', val: m.cashTotal },
@@ -3548,14 +3580,18 @@
           return '<div class="' + s.cls + '" style="flex:' + s.val.toFixed(2) + ' 1 0px;"></div>';
         }).join('');
 
-        $('ov-alloc-list').innerHTML =
-          '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--charcoal);"></span>支付宝基金</span><span class="alloc-pct num">' + pFund.toFixed(2) + '%</span><span class="alloc-amt num">' + fmtMoney(m.fundTotal) + '</span></div>' +
-          '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--taupe);"></span>可用资金</span><span class="alloc-pct num">' + pCash.toFixed(2) + '%</span><span class="alloc-amt num">' + fmtMoney(m.cashTotal) + '</span></div>' +
-          '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--stone);"></span>转出在途</span><span class="alloc-pct num">' + pTran.toFixed(2) + '%</span><span class="alloc-amt num">' + fmtMoney(m.inTransit) + '</span></div>';
+        const allocRows = [
+          '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--charcoal);"></span>支付宝基金</span><span class="alloc-pct num">' + pFund.toFixed(2) + '%</span><span class="alloc-amt num">' + (hideAmt ? '****' : fmtMoney(m.fundTotal)) + '</span></div>',
+          '<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--taupe);"></span>可用资金</span><span class="alloc-pct num">' + pCash.toFixed(2) + '%</span><span class="alloc-amt num">' + (hideAmt ? '****' : fmtMoney(m.cashTotal)) + '</span></div>'
+        ];
+        if (m.inTransit > 0) {
+          allocRows.push('<div class="alloc-row"><span class="alloc-name"><span class="swatch" style="background:var(--stone);"></span>转出在途</span><span class="alloc-pct num">' + pTran.toFixed(2) + '%</span><span class="alloc-amt num">' + (hideAmt ? '****' : fmtMoney(m.inTransit)) + '</span></div>');
+        }
+        $('ov-alloc-list').innerHTML = allocRows.join('');
 
         $('ov-cash-strip').innerHTML =
-          '<span class="cash-item"><span class="cash-label">余额宝</span><strong class="num">' + fmtMoney(m.yuebao) + '</strong></span>' +
-          '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + fmtMoney(m.bankCash) + '</strong></span>';
+          '<span class="cash-item"><span class="cash-label">余额宝</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.yuebao)) + '</strong></span>' +
+          '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.bankCash)) + '</strong></span>';
 
         // Daily P&L Distribution (3-Row Refined List)
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
@@ -3580,16 +3616,17 @@
               '<span class="pnl-cat-cnt num">' + c.count + '只</span>' +
             '</span>' +
             '<span class="pnl-cat-rate num ' + toneCls(c.sum) + '">' + (c.count > 0 ? fmtRate(catRate) : '--') + '</span>' +
-            '<span class="pnl-cat-val num ' + toneCls(c.sum) + '">' + fmtSigned(c.sum) + '</span>' +
+            '<span class="pnl-cat-val num ' + toneCls(c.sum) + '">' + (hideAmt ? '****' : fmtSigned(c.sum)) + '</span>' +
           '</div>';
         }).join('');
 
-        /* --- TAB 2: GOAL & SIMULATOR --- */
+        /* --- TAB 2: GOAL & SIMULATOR (Neutral Editorial Cashflows) --- */
         $('goal-flow-list').innerHTML = (d.cashflows || []).map(function (cf) {
           const signed = cf.type === 'out' ? -Math.abs(round2(cf.amount)) : Math.abs(round2(cf.amount));
-          return '<div class="flow-row"><span class="flow-name">' + esc(cf.name) + '</span><span class="flow-val ' + toneCls(signed) + '">' + fmtSigned(signed) + '</span></div>';
+          const flowCls = cf.type === 'out' ? 'is-out' : 'is-in';
+          return '<div class="flow-row"><span class="flow-name">' + esc(cf.name) + '</span><span class="flow-val ' + flowCls + '">' + (hideAmt ? '****' : fmtSigned(signed)) + '</span></div>';
         }).join('') +
-          '<div class="flow-row is-total"><span class="flow-name">净现金流合计</span><span class="flow-val ' + toneCls(m.netFlow) + '">' + fmtSigned(m.netFlow) + '</span></div>';
+          '<div class="flow-row is-total"><span class="flow-name">净现金流合计</span><span class="flow-val">' + (hideAmt ? '****' : fmtSigned(m.netFlow)) + '</span></div>';
 
         const crit = Number(m.criticalRate.toFixed(2));
         $('btn-sim-crit').textContent = '临界';
@@ -3597,7 +3634,7 @@
 
         updateGoalAndSimulator(simRate, m);
 
-        /* --- TAB 3: FUNDS LEDGER --- */
+        /* --- TAB 3: FUNDS LEDGER (Default Sort: Holding Amount Desc · Tap Row to Edit) --- */
         $('flt-all').textContent = '全部 ' + d.funds.length;
         $('flt-bond').textContent = '纯债 ' + m.cats['纯债'].count;
         $('flt-mix').textContent = '混合 ' + m.cats['混合'].count;
@@ -3622,15 +3659,14 @@
           });
         });
 
-        if (fundSortField) {
-          const dir = fundSortDir === 'asc' ? 1 : -1;
-          visibleFunds.sort(function (a, b) {
-            const va = round2(a[fundSortField] || 0);
-            const vb = round2(b[fundSortField] || 0);
-            if (va === vb) return 0;
-            return (va - vb) * dir;
-          });
-        }
+        const sortKey = fundSortField || 'amount';
+        const dir = fundSortDir === 'asc' ? 1 : -1;
+        visibleFunds.sort(function (a, b) {
+          const va = round2(a[sortKey] || 0);
+          const vb = round2(b[sortKey] || 0);
+          if (va !== vb) return (va - vb) * dir;
+          return round2(b.amount || 0) - round2(a.amount || 0);
+        });
 
         visibleFunds.forEach(function (f) {
           const pnl = round2(f.dailyPnl);
@@ -3638,11 +3674,16 @@
           const pctCls = rate > 0 ? ' is-up' : (rate < 0 ? ' is-dn' : '');
           const row = document.createElement('div');
           row.className = 'fund-grid fund-row';
+          row.setAttribute('role', 'button');
+          row.setAttribute('tabindex', '0');
           row.innerHTML =
             '<span class="f-name">' + esc(f.name) + '</span>' +
-            '<span class="f-hold num">' + fmtWan(f.amount) + '</span>' +
-            '<span class="f-pnl num ' + toneCls(pnl) + '">' + fmtSigned(pnl) + '</span>' +
+            '<span class="f-hold num">' + (hideAmt ? '****' : fmtWan(f.amount)) + '</span>' +
+            '<span class="f-pnl num ' + toneCls(pnl) + '">' + (hideAmt ? '****' : fmtSigned(pnl)) + '</span>' +
             '<span class="f-pct num' + pctCls + '">' + fmtRate(rate) + '</span>';
+          row.addEventListener('click', function () {
+            openEditSubpage('fund', f.id);
+          });
           root.appendChild(row);
         });
       }
@@ -3657,22 +3698,27 @@
         const diff = round2(expectedEnd - m.goalAmount);
         const achieved = m.goalAmount > 0 && expectedEnd >= m.goalAmount;
 
+        const hideAmt = isPrivacyMasked;
         // Top Expected-Value Goal Card (Clean: 短期目标  ¥2,200,000, Gold ONLY on Progress Bar)
-        $('goal-target-val').textContent = fmtGoalRMB(m.goalAmount);
+        $('goal-target-val').textContent = hideAmt ? '¥****' : fmtGoalRMB(m.goalAmount);
 
         $('goal-pct').textContent = expectedPct.toFixed(2) + '%';
 
         $('goal-gap-label').textContent = achieved ? '预计超额' : '预计暂差';
-        $('goal-gap-val').textContent = achieved ? ('+¥' + fmtMoney(Math.abs(diff))) : ('¥' + fmtMoney(Math.abs(diff)));
+        $('goal-gap-val').textContent = hideAmt
+          ? '¥****'
+          : (achieved ? ('+¥' + fmtMoney(Math.abs(diff))) : ('¥' + fmtMoney(Math.abs(diff))));
         $('goal-gap-val').classList.toggle('is-surplus', achieved);
 
         $('goal-fill').style.width = Math.max(0, Math.min(100, expectedPct)).toFixed(2) + '%';
         $('goal-fill').classList.toggle('is-gold', achieved);
 
-        $('goal-actual-left').textContent = '当前实际 ' + fmtWan(m.totalAssets) + ' (' + m.actualPct.toFixed(2) + '%)';
-        $('goal-actual-right').textContent = m.actualGap <= 0
-          ? ('已超额 ¥' + fmtMoney(Math.abs(m.actualGap)))
-          : ('距目标 ¥' + fmtMoney(m.actualGap));
+        $('goal-actual-left').textContent = '当前实际 ' + (hideAmt ? '****万' : fmtWan(m.totalAssets)) + ' (' + m.actualPct.toFixed(2) + '%)';
+        $('goal-actual-right').textContent = hideAmt
+          ? (m.actualGap <= 0 ? '已超额 ¥****' : '距目标 ¥****')
+          : (m.actualGap <= 0
+              ? ('已超额 ¥' + fmtMoney(Math.abs(m.actualGap)))
+              : ('距目标 ¥' + fmtMoney(m.actualGap)));
 
         // Expected Ending Assets Simulator Readout & Slider
         const pct = ((simRate + 2) / 4) * 100;
@@ -3681,9 +3727,11 @@
         slider.style.setProperty('--progress', pct.toFixed(2) + '%');
         $('sim-rate-val').textContent = (simRate > 0 ? '+' : '') + simRate.toFixed(2) + '%';
 
-        $('sim-end').textContent = '¥' + fmtMoney(expectedEnd);
+        $('sim-end').textContent = hideAmt ? '¥****.**' : ('¥' + fmtMoney(expectedEnd));
         $('sim-diff-label').textContent = diff >= 0 ? '超出目标' : '距目标差';
-        $('sim-diff').textContent = (diff > 0 ? '+¥' : (diff < 0 ? '-¥' : '¥')) + fmtMoney(Math.abs(diff));
+        $('sim-diff').textContent = hideAmt
+          ? '¥****'
+          : ((diff > 0 ? '+¥' : (diff < 0 ? '-¥' : '¥')) + fmtMoney(Math.abs(diff)));
         $('sim-diff').className = 'sim-diff num ' + (diff >= 0 ? 'c-up' : 'c-dn');
 
         document.querySelectorAll('#sim-presets .chip-btn').forEach(function (b) {
@@ -3761,41 +3809,77 @@
       function renderEditFunds(focusId) {
         const root = $('ed-funds-list');
         root.innerHTML = '';
+        const CHEV_SVG = '<svg class="edit-fund-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.75L10 12.25l4.5-4.5"/></svg>';
+
         editDraft.funds.forEach(function (f, idx) {
+          const isOpen = expandedEditFundId === f.id;
           const isNeg = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0;
           const div = document.createElement('div');
-          div.className = 'edit-row-card';
+          div.className = 'edit-fund-acc' + (isOpen ? ' is-open' : '');
           div.id = 'ed-fund-item-' + f.id;
-          div.innerHTML =
-            '<div class="edit-row-top">' +
-              '<select class="select-ctrl select-ctrl-mini" data-f-cat="' + idx + '">' +
-                '<option value="纯债"' + (f.category === '纯债' ? ' selected' : '') + '>纯债</option>' +
-                '<option value="混合"' + (f.category === '混合' ? ' selected' : '') + '>混合</option>' +
-                '<option value="权益"' + (f.category === '权益' ? ' selected' : '') + '>权益</option>' +
-              '</select>' +
-              '<div class="sign-toggle">' +
-                '<button type="button" class="sign-btn is-pos' + (!isNeg ? ' is-active' : '') + '" data-f-sign="' + idx + '" data-val="1">盈 +</button>' +
-                '<button type="button" class="sign-btn is-neg' + (isNeg ? ' is-active' : '') + '" data-f-sign="' + idx + '" data-val="-1">亏 -</button>' +
-              '</div>' +
-              '<button type="button" class="del-mini" data-f-del="' + idx + '">删除</button>' +
-            '</div>' +
-            '<div class="field-group">' +
-              '<label class="field-label">基金名称</label>' +
-              '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="输入基金名称">' +
-            '</div>' +
-            '<div class="grid-2">' +
-              '<div class="field-group"><label class="field-label">持仓金额 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
-              '<div class="field-group"><label class="field-label">最新盈亏 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-pnl="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
-            '</div>' +
-            '<div class="grid-2">' +
-              '<div class="field-group"><label class="field-label">涨跌幅 (%)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-rate="' + idx + '" value="' + Math.abs(round2(f.dailyRate)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
-              '<div class="field-group"><label class="field-label">基金代码</label><input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-f-code="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码（可选）"></div>' +
-            '</div>';
+
+          let inner =
+            '<button type="button" class="edit-fund-head" data-f-toggle="' + esc(f.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+              '<span class="edit-fund-head-left">' +
+                '<span class="edit-fund-cat-tag" data-sum-cat="' + idx + '">' + esc(f.category || '纯债') + '</span>' +
+                '<span class="edit-fund-title" data-sum-name="' + idx + '">' + esc(f.name && f.name.trim() ? f.name : '未命名基金') + '</span>' +
+              '</span>' +
+              '<span class="edit-fund-head-right">' +
+                '<span class="edit-fund-sum-amt num" data-sum-amt="' + idx + '">' + fmtWan(f.amount) + '</span>' +
+                CHEV_SVG +
+              '</span>' +
+            '</button>';
+
+          if (isOpen) {
+            inner +=
+              '<div class="edit-fund-body">' +
+                '<div class="edit-row-top">' +
+                  '<select class="select-ctrl select-ctrl-mini" data-f-cat="' + idx + '">' +
+                    '<option value="纯债"' + (f.category === '纯债' ? ' selected' : '') + '>纯债</option>' +
+                    '<option value="混合"' + (f.category === '混合' ? ' selected' : '') + '>混合</option>' +
+                    '<option value="权益"' + (f.category === '权益' ? ' selected' : '') + '>权益</option>' +
+                  '</select>' +
+                  '<div class="sign-toggle">' +
+                    '<button type="button" class="sign-btn is-pos' + (!isNeg ? ' is-active' : '') + '" data-f-sign="' + idx + '" data-val="1">盈 +</button>' +
+                    '<button type="button" class="sign-btn is-neg' + (isNeg ? ' is-active' : '') + '" data-f-sign="' + idx + '" data-val="-1">亏 -</button>' +
+                  '</div>' +
+                  '<button type="button" class="del-mini" data-f-del="' + idx + '">删除</button>' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label class="field-label">基金名称</label>' +
+                  '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="输入基金名称">' +
+                '</div>' +
+                '<div class="grid-2">' +
+                  '<div class="field-group"><label class="field-label">持仓金额 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+                  '<div class="field-group"><label class="field-label">最新盈亏 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-pnl="' + idx + '" value="' + Math.abs(round2(f.dailyPnl)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+                '</div>' +
+                '<div class="grid-2">' +
+                  '<div class="field-group"><label class="field-label">涨跌幅 (%)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-rate="' + idx + '" value="' + Math.abs(round2(f.dailyRate)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
+                  '<div class="field-group"><label class="field-label">基金代码</label><input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-f-code="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码（可选）"></div>' +
+                '</div>' +
+              '</div>';
+          }
+
+          div.innerHTML = inner;
           root.appendChild(div);
         });
 
+        root.querySelectorAll('[data-f-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.dataset.fToggle;
+            expandedEditFundId = expandedEditFundId === id ? null : id;
+            renderEditFunds(expandedEditFundId);
+          });
+        });
+
         root.querySelectorAll('[data-f-cat]').forEach(function (el) {
-          el.addEventListener('change', function () { editDirty.funds = true; editDraft.funds[Number(el.dataset.fCat)].category = el.value; });
+          el.addEventListener('change', function () {
+            const idx = Number(el.dataset.fCat);
+            editDirty.funds = true;
+            editDraft.funds[idx].category = el.value;
+            const badge = root.querySelector('[data-sum-cat="' + idx + '"]');
+            if (badge) badge.textContent = el.value;
+          });
         });
         root.querySelectorAll('[data-f-sign]').forEach(function (b) {
           b.addEventListener('click', function () {
@@ -3810,12 +3894,21 @@
         root.querySelectorAll('[data-f-del]').forEach(function (b) {
           b.addEventListener('click', function () {
             editDirty.funds = true;
-            editDraft.funds.splice(Number(b.dataset.fDel), 1);
+            const idx = Number(b.dataset.fDel);
+            const removed = editDraft.funds[idx];
+            editDraft.funds.splice(idx, 1);
+            if (removed && expandedEditFundId === removed.id) expandedEditFundId = null;
             renderEditFunds();
           });
         });
         root.querySelectorAll('[data-f-name]').forEach(function (el) {
-          el.addEventListener('input', function () { editDirty.funds = true; editDraft.funds[Number(el.dataset.fName)].name = el.value; });
+          el.addEventListener('input', function () {
+            const idx = Number(el.dataset.fName);
+            editDirty.funds = true;
+            editDraft.funds[idx].name = el.value;
+            const titleEl = root.querySelector('[data-sum-name="' + idx + '"]');
+            if (titleEl) titleEl.textContent = el.value.trim() || '未命名基金';
+          });
         });
         root.querySelectorAll('[data-f-code]').forEach(function (el) {
           el.addEventListener('input', function () {
@@ -3829,7 +3922,12 @@
           const idx = Number(el.dataset.fAmt);
           bindSmartNumberInput(el, {
             mode: 'money',
-            onChange: function (v) { editDirty.funds = true; editDraft.funds[idx].amount = Math.abs(v); }
+            onChange: function (v) {
+              editDirty.funds = true;
+              editDraft.funds[idx].amount = Math.abs(v);
+              const amtEl = root.querySelector('[data-sum-amt="' + idx + '"]');
+              if (amtEl) amtEl.textContent = fmtWan(Math.abs(v));
+            }
           });
         });
         root.querySelectorAll('[data-f-pnl]').forEach(function (el) {
@@ -3859,7 +3957,7 @@
 
         if (focusId) {
           const target = $('ed-fund-item-' + focusId);
-          if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+          if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 70);
         }
       }
 
@@ -3869,18 +3967,21 @@
         const latest = await loadLatestVaultFromStorage();
         if (latest) vault = latest;
         editDraft = JSON.parse(JSON.stringify(vault.data));
-        editDirty = { navDate: false, goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
-        setNavDateField('ed-nav-date', 'ed-nav-date-text', editDraft.navDate || '');
+        editDirty = { goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
         $('ed-goal-amt').value = round2(editDraft.goalAmount).toFixed(2);
         $('ed-yuebao').value = round2(editDraft.yuebao).toFixed(2);
         $('ed-bank-cash').value = round2(editDraft.bankCash).toFixed(2);
         $('ed-transit').value = round2(editDraft.inTransit).toFixed(2);
 
+        expandedEditFundId = null;
         if (focusSection === 'add-fund') {
           editDirty.funds = true;
           const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
           editDraft.funds.unshift(nf);
           focusFundId = nf.id;
+          expandedEditFundId = nf.id;
+        } else if (focusSection === 'fund' && focusFundId) {
+          expandedEditFundId = focusFundId;
         }
 
         renderEditFlows();
@@ -4377,18 +4478,27 @@
         });
       });
 
-      // Fund Bidirectional Column Sorting (desc -> asc -> default)
+      // Fund Column Sorting (Default: amount desc; P&L/Rate cycle desc -> asc -> back to amount desc)
       document.querySelectorAll('.sort-th[data-sort]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const field = btn.dataset.sort;
-          if (fundSortField !== field) {
-            fundSortField = field;
-            fundSortDir = 'desc';
-          } else if (fundSortDir === 'desc') {
-            fundSortDir = 'asc';
+          if (field === 'amount') {
+            if (fundSortField !== 'amount') {
+              fundSortField = 'amount';
+              fundSortDir = 'desc';
+            } else {
+              fundSortDir = fundSortDir === 'desc' ? 'asc' : 'desc';
+            }
           } else {
-            fundSortField = null;
-            fundSortDir = 'desc';
+            if (fundSortField !== field) {
+              fundSortField = field;
+              fundSortDir = 'desc';
+            } else if (fundSortDir === 'desc') {
+              fundSortDir = 'asc';
+            } else {
+              fundSortField = 'amount';
+              fundSortDir = 'desc';
+            }
           }
           renderAll();
         });
@@ -4404,6 +4514,7 @@
         editDirty.funds = true;
         const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
         editDraft.funds.unshift(nf);
+        expandedEditFundId = nf.id;
         renderEditFunds(nf.id);
       });
       $('btn-edit-save').addEventListener('click', async function () {
@@ -4417,13 +4528,11 @@
         btn.textContent = '保存中...';
 
         try {
-          const nextNavDate = $('ed-nav-date').value.trim() || editDraft.navDate;
           const nextGoalAmt = Math.abs(parseNum($('ed-goal-amt').value, 2200000));
           const nextYuebao = Math.abs(parseNum($('ed-yuebao').value, 0));
           const nextBankCash = Math.abs(parseNum($('ed-bank-cash').value, 0));
           const nextTransit = Math.abs(parseNum($('ed-transit').value, 0));
 
-          const changedNav = editDirty.navDate || nextNavDate !== editDraft.navDate;
           const changedGoal = editDirty.goalAmount || nextGoalAmt !== round2(editDraft.goalAmount);
           const changedYb = editDirty.yuebao || nextYuebao !== round2(editDraft.yuebao);
           const changedBk = editDirty.bankCash || nextBankCash !== round2(editDraft.bankCash);
@@ -4441,7 +4550,6 @@
 
           const ok = await atomicCommitVault(function (latestVault) {
             const d = latestVault.data;
-            if (changedNav) d.navDate = nextNavDate;
             if (changedGoal) d.goalAmount = nextGoalAmt;
             if (changedYb) d.yuebao = nextYuebao;
             if (changedBk) d.bankCash = nextBankCash;
@@ -4529,14 +4637,11 @@
 
           const parsedYb = parseOptionalMoney(parsed.yuebao);
           const parsedBk = parseOptionalMoney(parsed.bankCash);
-          const parsedNavDate = normalizeNavDate(parsed.navDate);
           visionReview = {
-            navDate: parsedNavDate || '',
             yuebao: parsedYb !== null ? { apply: true, amount: parsedYb } : null,
             bankCash: parsedBk !== null ? { apply: true, amount: parsedBk } : null,
             funds: dedupedFunds
           };
-          setNavDateField('rv-nav-date', 'rv-nav-date-text', visionReview.navDate || vault.data.navDate || '');
           renderVisionReview();
           $('vision-step-upload').classList.add('hidden');
           $('vision-step-review').classList.remove('hidden');
@@ -4563,13 +4668,11 @@
         btn.textContent = '写入中...';
 
         try {
-          const rvNavDate = $('rv-nav-date').value.trim();
           const removeMissing = $('rv-remove-missing').checked;
           const reviewSnap = JSON.parse(JSON.stringify(visionReview));
 
           const ok = await atomicCommitVault(function (latestVault) {
             const d = latestVault.data;
-            if (rvNavDate) d.navDate = rvNavDate;
             // Strictly touch cash ONLY when user kept the cash checkbox checked
             if (reviewSnap.yuebao && reviewSnap.yuebao.apply) d.yuebao = Math.abs(round2(reviewSnap.yuebao.amount));
             if (reviewSnap.bankCash && reviewSnap.bankCash.apply) d.bankCash = Math.abs(round2(reviewSnap.bankCash.amount));
@@ -4929,32 +5032,38 @@
           if (onConfirmCb) onConfirmCb(val);
           close();
         });
-        $('wheel-btn-today').addEventListener('click', function () {
-          const d = new Date();
-          setYear(d.getFullYear(), true);
-          setMonth(d.getMonth() + 1, true);
-          setDay(d.getDate(), true);
-        });
-        $('wheel-btn-yesterday').addEventListener('click', function () {
-          const d = new Date(Date.now() - 86400000);
-          setYear(d.getFullYear(), true);
-          setMonth(d.getMonth() + 1, true);
-          setDay(d.getDate(), true);
-        });
 
         return { open: open, close: close };
       })();
 
-      $('btn-ed-nav-date').addEventListener('click', function () {
-        DateWheel.open($('ed-nav-date').value, function (val) {
-          editDirty.navDate = true;
-          setNavDateField('ed-nav-date', 'ed-nav-date-text', val);
+      // Homepage Date Pill: The ONLY Nav-Date Editor Across the Entire App
+      $('ov-nav-date').addEventListener('click', function () {
+        if (!vault) return;
+        DateWheel.open(vault.data.navDate || '', async function (val) {
+          const ok = await atomicCommitVault(function (latestVault) {
+            latestVault.data.navDate = val;
+          });
+          if (ok) {
+            renderAll();
+            showToast('净值日期已更新');
+          } else {
+            showToast('日期保存失败，请重试');
+          }
         });
       });
-      $('btn-rv-nav-date').addEventListener('click', function () {
-        DateWheel.open($('rv-nav-date').value, function (val) {
-          setNavDateField('rv-nav-date', 'rv-nav-date-text', val);
-        });
+
+      // Tap Hero Total to Toggle Zero-Footprint Privacy Mask
+      function togglePrivacyMask() {
+        if (!vault) return;
+        isPrivacyMasked = !isPrivacyMasked;
+        renderAll();
+      }
+      $('ov-hero-total').addEventListener('click', togglePrivacyMask);
+      $('ov-hero-total').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          togglePrivacyMask();
+        }
       });
 
       /* =========================================================
