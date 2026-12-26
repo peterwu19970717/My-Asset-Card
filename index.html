@@ -718,7 +718,8 @@
     .hero-total {
       display: flex;
       align-items: baseline;
-      line-height: 1.1;
+      padding: 4px 0 2px;
+      line-height: 1.06;
       color: var(--text);
       cursor: pointer;
       user-select: none;
@@ -731,20 +732,21 @@
     }
 
     .hero-ccy {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 500;
       color: var(--text-sub);
-      margin-right: 4px;
+      margin-right: 5px;
     }
 
     .hero-int {
-      font-size: 37px;
+      font-size: 42px;
       font-weight: 600;
+      letter-spacing: -0.025em;
       color: var(--text-strong);
     }
 
     .hero-dec {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 400;
       color: var(--text-muted);
     }
@@ -755,8 +757,8 @@
     }
 
     #tab-overview .card {
-      padding: 17px 16px;
-      gap: 14px;
+      padding: 18px 16px;
+      gap: 12px;
     }
 
     #tab-overview .card-compact {
@@ -773,42 +775,6 @@
       font-size: 12px;
       color: var(--text-sub);
       line-height: 1.25;
-    }
-
-    /* Plan 1: Thin Hairline Divider + Full-Width Balanced Row + Unified Right Text (No Bubble) */
-    .daily-strip {
-      background: transparent;
-      border: none;
-      border-top: 1px solid var(--hairline);
-      border-radius: 0;
-      padding: 12px 0 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .daily-strip-label {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-sub);
-      line-height: 1.3;
-      white-space: nowrap;
-    }
-
-    .daily-strip-right {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .daily-strip-val,
-    .daily-strip-rate {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.3;
-      white-space: nowrap;
     }
 
     /* Asset Distribution (Exact 3-Column Grid Lock Shared with P&L Card) */
@@ -989,6 +955,67 @@
     .pnl-cat-val {
       font-size: 13.5px;
       font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Micro-Typographic Single-Line Trading Date + CJK Title Lock */
+    .eyebrow-pnl {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .pnl-title-date {
+      display: inline-flex;
+      align-items: baseline;
+      color: var(--text-strong);
+    }
+
+    .pnl-title-num {
+      font-family: 'SF Pro Text', 'Helvetica Neue', -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 13.75px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .pnl-title-unit {
+      font-size: 13.75px;
+      font-weight: 600;
+      margin: 0 1.5px 0 1px;
+    }
+
+    .pnl-title-unit:last-child {
+      margin-right: 0;
+    }
+
+    /* Plan 2: Statement-Grade Aligned P&L Total Footer Row (Exact 3-Column Lock) */
+    .pnl-total-row {
+      border-top: 1px solid var(--hairline);
+      padding: 10px 0 0;
+      align-items: baseline;
+    }
+
+    .pnl-total-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      white-space: nowrap;
+    }
+
+    .pnl-total-rate {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pnl-total-val {
+      font-size: 14.5px;
+      font-weight: 700;
       text-align: right;
       white-space: nowrap;
     }
@@ -2352,14 +2379,6 @@
           <span class="hero-int" id="ov-total-int">0</span>
           <span class="hero-dec" id="ov-total-dec">.00</span>
         </div>
-
-        <div class="daily-strip" id="ov-daily-box">
-          <span class="daily-strip-label">今日基金收益</span>
-          <span class="daily-strip-right">
-            <span class="daily-strip-val num" id="ov-daily-val">0.00</span>
-            <span class="daily-strip-rate num" id="ov-daily-rate">(0.00%)</span>
-          </span>
-        </div>
       </div>
 
       <!-- Asset Distribution -->
@@ -2373,14 +2392,15 @@
         <div class="cash-strip num" id="ov-cash-strip"></div>
       </div>
 
-      <!-- Daily P&L Distribution -->
+      <!-- Fund Trading-Day P&L Statement (Plan 2: Strict 3-Column Alignment) -->
       <div class="card card-compact">
         <div class="eyebrow-row">
-          <span class="eyebrow">今日盈亏分布</span>
+          <span class="eyebrow eyebrow-pnl" id="ov-pnl-title">今日基金盈亏</span>
           <span class="eyebrow-meta num" id="ov-pnl-counts">0涨 · 0跌 · 0平</span>
         </div>
         <div class="pnl-bar" id="ov-pnl-bar"></div>
         <div class="pnl-list" id="ov-pnl-list"></div>
+        <div class="pnl-row pnl-total-row" id="ov-pnl-total"></div>
       </div>
     </section>
 
@@ -2866,6 +2886,38 @@
         const p = parseNavDateParts(raw);
         if (!p) return '';
         return String(p.year) + '/' + String(p.month).padStart(2, '0') + '/' + String(p.day).padStart(2, '0');
+      }
+
+      function resolveFundTradingDate(raw) {
+        const p = parseNavDateParts(raw);
+        const now = new Date();
+        const dt = p
+          ? new Date(p.year, p.month - 1, p.day)
+          : new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dow = dt.getDay();
+        if (dow === 6) dt.setDate(dt.getDate() - 1);      // Saturday -> Friday
+        else if (dow === 0) dt.setDate(dt.getDate() - 2); // Sunday -> Friday
+        return {
+          year: dt.getFullYear(),
+          month: dt.getMonth() + 1,
+          day: dt.getDate()
+        };
+      }
+
+      function buildFundPnlTitleHtml(raw) {
+        const td = resolveFundTradingDate(raw);
+        const now = new Date();
+        const isToday = td.year === now.getFullYear() && td.month === (now.getMonth() + 1) && td.day === now.getDate();
+        if (isToday) {
+          return '今日基金盈亏';
+        }
+        return '<span class="pnl-title-date">' +
+          '<span class="pnl-title-num">' + td.month + '</span>' +
+          '<span class="pnl-title-unit">月</span>' +
+          '<span class="pnl-title-num">' + td.day + '</span>' +
+          '<span class="pnl-title-unit">日</span>' +
+          '</span>' +
+          '<span>基金盈亏</span>';
       }
 
 
@@ -3556,15 +3608,7 @@
           $('ov-total-dec').textContent = '.' + parts[1];
         }
 
-        const dailyBox = $('ov-daily-box');
-        dailyBox.classList.remove('is-up', 'is-dn');
-        if (m.fundDaily > 0) dailyBox.classList.add('is-up');
-        else if (m.fundDaily < 0) dailyBox.classList.add('is-dn');
 
-        $('ov-daily-val').textContent = hideAmt ? '****' : fmtSigned(m.fundDaily);
-        $('ov-daily-val').className = 'daily-strip-val num ' + toneCls(m.fundDaily);
-        $('ov-daily-rate').textContent = '(' + fmtRate(m.fundDailyRate) + ')';
-        $('ov-daily-rate').className = 'daily-strip-rate num ' + toneCls(m.fundDaily);
 
         // Asset Distribution (Auto-hide 转出在途 when 0)
         const pFund = m.totalAssets > 0 ? (m.fundTotal / m.totalAssets) * 100 : 0;
@@ -3594,7 +3638,8 @@
           '<span class="cash-item"><span class="cash-label">余额宝</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.yuebao)) + '</strong></span>' +
           '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.bankCash)) + '</strong></span>';
 
-        // Daily P&L Distribution (3-Row Refined List)
+        // Fund Trading-Day P&L Statement (Dynamic Trading Date + Aligned Total Footer)
+        $('ov-pnl-title').innerHTML = buildFundPnlTitleHtml(d.navDate);
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
         const pnlSegs = [
           { cls: 'pnl-seg-up', val: m.upCnt },
@@ -3620,6 +3665,11 @@
             '<span class="pnl-cat-val num ' + toneCls(c.sum) + '">' + (hideAmt ? '****' : fmtSigned(c.sum)) + '</span>' +
           '</div>';
         }).join('');
+
+        $('ov-pnl-total').innerHTML =
+          '<span class="pnl-total-label">收益合计</span>' +
+          '<span class="pnl-total-rate num ' + toneCls(m.fundDaily) + '">' + (d.funds.length > 0 ? fmtRate(m.fundDailyRate) : '--') + '</span>' +
+          '<span class="pnl-total-val num ' + toneCls(m.fundDaily) + '">' + (hideAmt ? '****' : fmtSigned(m.fundDaily)) + '</span>';
 
         /* --- TAB 2: GOAL & SIMULATOR (Neutral Editorial Cashflows) --- */
         $('goal-flow-list').innerHTML = (d.cashflows || []).map(function (cf) {
