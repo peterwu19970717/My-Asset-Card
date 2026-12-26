@@ -348,6 +348,42 @@
       background: var(--surface-dim);
     }
 
+    .safari-gate-card {
+      width: 100%;
+      margin-top: 14px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .safari-gate-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-strong);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .safari-gate-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      margin: 0;
+    }
+
+    .rv-cash-diff {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
     /* Frameless Transparent Safe Sitting Directly on Background (Zero Double Beige Box) */
     .auth-icon-box {
       width: 148px;
@@ -2160,6 +2196,13 @@
 
       <h1 class="auth-brand-title">Asset Card</h1>
 
+      <!-- iOS Safari Non-Standalone Gate: Never Store Data in Safari, Home Screen App Only -->
+      <div class="safari-gate-card hidden" id="panel-safari-gate">
+        <p class="safari-gate-title">请从主屏幕图标打开</p>
+        <p class="safari-gate-desc">数据仅保存在桌面「Asset Card」中，Safari 浏览器不存储个人账本，避免两边数据互相覆盖。如尚未添加到桌面，请点击底部「分享 → 添加到主屏幕」。</p>
+        <button type="button" class="auth-local-btn hidden" id="btn-safari-clear-residual">清理 Safari 残留缓存</button>
+      </div>
+
       <!-- Pure Face ID Entry (First-Time Setup & Daily Unlock) -->
       <div class="auth-faceid-panel hidden" id="panel-faceid">
         <p class="auth-sub-hint" id="faceid-hint"></p>
@@ -2697,9 +2740,10 @@
           '用户账本已有基金参考：' + existingList,
           '规则：',
           '1) **优先精准提取 6 位基金代码**放入 code 字段（如 "001234"），若截图未出现代码则填 null；',
-          '2) 所有金额与盈亏保留两位小数，亏损填负数；未出现的字段填 null；',
-          '3) 多张翻页截图若拍到同一只基金（同代码或同名），必须自动合并去重，只保留一条；',
-          '4) 若识别到的基金与用户账本已有基金为同一只，请尽量沿用其标准名称与分类。'
+          '2) **严禁误填现金字段**：仅当截图中明确出现“余额宝”字样及其余额数字时才填写 yuebao，否则必须填 null；仅当截图中明确出现银行卡余额时才填写 bankCash，否则必须填 null；绝不可把基金总金额、持仓总计或收益金额填入 yuebao 或 bankCash；',
+          '3) 所有金额与盈亏保留两位小数，亏损填负数；未出现的字段严格填 null（不要填字符串 "null" 或 0）；',
+          '4) 多张翻页截图若拍到同一只基金（同代码或同名），必须自动合并去重，只保留一条；',
+          '5) 若识别到的基金与用户账本已有基金为同一只，请尽量沿用其标准名称与分类。'
         ].join('\n');
       }
 
@@ -2710,6 +2754,27 @@
         if (v === null || v === undefined || v === '') return fb !== undefined ? fb : 0;
         const n = parseFloat(String(v).replace(/[¥￥,%\s+]/g, ''));
         return isNaN(n) ? (fb !== undefined ? fb : 0) : round2(n);
+      }
+      function parseOptionalMoney(v) {
+        if (v === null || v === undefined) return null;
+        if (typeof v === 'number') return isFinite(v) ? round2(Math.abs(v)) : null;
+        const s = String(v).trim();
+        if (!s || /^(null|none|n\/a|nan|undefined|-|--)$/i.test(s)) return null;
+        const cleaned = s.replace(/[¥￥,\s+]/g, '');
+        if (!/^\d+(?:\.\d+)?$/.test(cleaned)) return null;
+        const n = parseFloat(cleaned);
+        return isFinite(n) ? round2(Math.abs(n)) : null;
+      }
+      function isIosDevice() {
+        return /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+      function isStandaloneApp() {
+        return window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      }
+      function shouldBlockInSafari() {
+        return isIosDevice() && !isStandaloneApp();
       }
       function fmtMoney(n) {
         return round2(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -3161,22 +3226,69 @@
       let simRate = 0;
       let hiddenAt = null;
       let editDraft = null;
+      let editDirty = { navDate: false, goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
       let visionImages = [];
       let visionReview = null;
       let resetFromSettings = false;
+      let isPersisting = false;
+      let writeQueue = Promise.resolve();
+
+      async function loadLatestVaultFromStorage() {
+        if (!sessionSecret) return vault;
+        const raw = localStorage.getItem(VAULT_KEY);
+        if (!raw) return vault;
+        try {
+          const dec = await decryptVaultWithSecret(raw, sessionSecret);
+          return normalizeVault(dec);
+        } catch (e) {
+          return vault;
+        }
+      }
+
+      async function persistVaultObj(targetVault) {
+        if (!targetVault || !sessionSecret) return false;
+        try {
+          const m = computeMetrics(targetVault.data);
+          if (!targetVault.data.snapshots) targetVault.data.snapshots = {};
+          const curKey = (targetVault.data.curDate || '').trim();
+          if (curKey) targetVault.data.snapshots[curKey] = m.totalAssets;
+          const enc = await encryptVaultWithSecret(targetVault, sessionSecret, sessionAuthMode);
+          localStorage.setItem(VAULT_KEY, enc);
+          // Read-back verification: ensure storage truly persisted our exact ciphertext
+          if (localStorage.getItem(VAULT_KEY) !== enc) {
+            throw new Error('localStorage 写入校验失败');
+          }
+          vault = targetVault;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function atomicCommitVault(mutatorFn) {
+        const task = writeQueue.then(async function () {
+          if (!vault || !sessionSecret) return false;
+          isPersisting = true;
+          try {
+            const latest = await loadLatestVaultFromStorage();
+            const base = normalizeVault(JSON.parse(JSON.stringify(latest || vault)));
+            mutatorFn(base);
+            return await persistVaultObj(base);
+          } finally {
+            isPersisting = false;
+          }
+        });
+        writeQueue = task.catch(function () { return false; });
+        return task;
+      }
 
       async function persistVault() {
-        if (!vault || !sessionSecret) return;
-        try {
-          const m = computeMetrics(vault.data);
-          if (!vault.data.snapshots) vault.data.snapshots = {};
-          const curKey = (vault.data.curDate || '').trim();
-          if (curKey) vault.data.snapshots[curKey] = m.totalAssets;
-          const enc = await encryptVaultWithSecret(vault, sessionSecret, sessionAuthMode);
-          localStorage.setItem(VAULT_KEY, enc);
-        } catch (e) {
-          showToast('保存失败，请导出备份');
-        }
+        return await atomicCommitVault(function (base) {
+          if (vault) {
+            base.data = JSON.parse(JSON.stringify(vault.data));
+            base.apiConfig = JSON.parse(JSON.stringify(vault.apiConfig || {}));
+          }
+        });
       }
 
       /* =========================================================
@@ -3218,9 +3330,6 @@
       }
 
       function initAuth() {
-        const state = pendingMigratedVault ? 'migrate_bind' : getAuthState();
-        const webAuthnOK = isWebAuthnAvailable();
-
         $('auth-screen').classList.remove('hidden');
         $('app-shell').classList.add('hidden');
         $('page-reset').classList.add('hidden');
@@ -3228,6 +3337,21 @@
         $('migrate-err').textContent = '';
         $('faceid-hint').textContent = '';
         $('btn-local-fallback').classList.add('hidden');
+
+        // iOS Safari (non-standalone): never store or edit vault here; Home Screen App only
+        if (shouldBlockInSafari()) {
+          $('panel-safari-gate').classList.remove('hidden');
+          $('panel-faceid').classList.add('hidden');
+          $('form-migrate').classList.add('hidden');
+          const hasSafariResidual = !!(localStorage.getItem(VAULT_KEY) || localStorage.getItem(FACEID_META_KEY));
+          $('btn-safari-clear-residual').classList.toggle('hidden', !hasSafariResidual);
+          syncThemeMeta();
+          return;
+        }
+        $('panel-safari-gate').classList.add('hidden');
+
+        const state = pendingMigratedVault ? 'migrate_bind' : getAuthState();
+        const webAuthnOK = isWebAuthnAvailable();
 
         if (state === 'migrate') {
           $('panel-faceid').classList.add('hidden');
@@ -3607,18 +3731,21 @@
 
         root.querySelectorAll('[data-cf-type]').forEach(function (b) {
           b.addEventListener('click', function () {
+            editDirty.cashflows = true;
             editDraft.cashflows[Number(b.dataset.cfType)].type = b.dataset.val;
             renderEditFlows();
           });
         });
         root.querySelectorAll('[data-cf-del]').forEach(function (b) {
           b.addEventListener('click', function () {
+            editDirty.cashflows = true;
             editDraft.cashflows.splice(Number(b.dataset.cfDel), 1);
             renderEditFlows();
           });
         });
         root.querySelectorAll('[data-cf-name]').forEach(function (inp) {
           inp.addEventListener('input', function () {
+            editDirty.cashflows = true;
             editDraft.cashflows[Number(inp.dataset.cfName)].name = inp.value;
           });
         });
@@ -3626,7 +3753,7 @@
           const idx = Number(inp.dataset.cfAmt);
           bindSmartNumberInput(inp, {
             mode: 'money',
-            onChange: function (v) { editDraft.cashflows[idx].amount = Math.abs(v); }
+            onChange: function (v) { editDirty.cashflows = true; editDraft.cashflows[idx].amount = Math.abs(v); }
           });
         });
       }
@@ -3668,10 +3795,11 @@
         });
 
         root.querySelectorAll('[data-f-cat]').forEach(function (el) {
-          el.addEventListener('change', function () { editDraft.funds[Number(el.dataset.fCat)].category = el.value; });
+          el.addEventListener('change', function () { editDirty.funds = true; editDraft.funds[Number(el.dataset.fCat)].category = el.value; });
         });
         root.querySelectorAll('[data-f-sign]').forEach(function (b) {
           b.addEventListener('click', function () {
+            editDirty.funds = true;
             const f = editDraft.funds[Number(b.dataset.fSign)];
             const s = Number(b.dataset.val);
             f.dailyPnl = round2(Math.abs(round2(f.dailyPnl)) * s);
@@ -3681,15 +3809,17 @@
         });
         root.querySelectorAll('[data-f-del]').forEach(function (b) {
           b.addEventListener('click', function () {
+            editDirty.funds = true;
             editDraft.funds.splice(Number(b.dataset.fDel), 1);
             renderEditFunds();
           });
         });
         root.querySelectorAll('[data-f-name]').forEach(function (el) {
-          el.addEventListener('input', function () { editDraft.funds[Number(el.dataset.fName)].name = el.value; });
+          el.addEventListener('input', function () { editDirty.funds = true; editDraft.funds[Number(el.dataset.fName)].name = el.value; });
         });
         root.querySelectorAll('[data-f-code]').forEach(function (el) {
           el.addEventListener('input', function () {
+            editDirty.funds = true;
             const cleaned = el.value.replace(/\D/g, '').slice(0, 6);
             if (cleaned !== el.value) el.value = cleaned;
             editDraft.funds[Number(el.dataset.fCode)].code = cleaned;
@@ -3699,7 +3829,7 @@
           const idx = Number(el.dataset.fAmt);
           bindSmartNumberInput(el, {
             mode: 'money',
-            onChange: function (v) { editDraft.funds[idx].amount = Math.abs(v); }
+            onChange: function (v) { editDirty.funds = true; editDraft.funds[idx].amount = Math.abs(v); }
           });
         });
         root.querySelectorAll('[data-f-pnl]').forEach(function (el) {
@@ -3707,6 +3837,7 @@
           bindSmartNumberInput(el, {
             mode: 'money',
             onChange: function (v) {
+              editDirty.funds = true;
               const f = editDraft.funds[idx];
               const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
               f.dailyPnl = round2(Math.abs(v) * s);
@@ -3718,6 +3849,7 @@
           bindSmartNumberInput(el, {
             mode: 'rate',
             onChange: function (v) {
+              editDirty.funds = true;
               const f = editDraft.funds[idx];
               const s = round2(f.dailyPnl) < 0 || round2(f.dailyRate) < 0 ? -1 : 1;
               f.dailyRate = round2(Math.abs(v) * s);
@@ -3731,9 +3863,13 @@
         }
       }
 
-      function openEditSubpage(focusSection, focusFundId) {
+      async function openEditSubpage(focusSection, focusFundId) {
         if (!vault) return;
+        // Always hydrate from latest persisted storage before opening edit form
+        const latest = await loadLatestVaultFromStorage();
+        if (latest) vault = latest;
         editDraft = JSON.parse(JSON.stringify(vault.data));
+        editDirty = { navDate: false, goalAmount: false, yuebao: false, bankCash: false, inTransit: false, cashflows: false, funds: false };
         setNavDateField('ed-nav-date', 'ed-nav-date-text', editDraft.navDate || '');
         $('ed-goal-amt').value = round2(editDraft.goalAmount).toFixed(2);
         $('ed-yuebao').value = round2(editDraft.yuebao).toFixed(2);
@@ -3741,6 +3877,7 @@
         $('ed-transit').value = round2(editDraft.inTransit).toFixed(2);
 
         if (focusSection === 'add-fund') {
+          editDirty.funds = true;
           const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
           editDraft.funds.unshift(nf);
           focusFundId = nf.id;
@@ -3804,8 +3941,20 @@
         });
       }
 
-      function openVisionSubpage() {
+      function resetVisionState() {
+        visionImages = [];
+        visionReview = null;
+        if ($('rv-remove-missing')) $('rv-remove-missing').checked = false;
+        if ($('vision-thumbs')) $('vision-thumbs').innerHTML = '';
+        if ($('rv-cash-card')) $('rv-cash-card').innerHTML = '';
+        if ($('rv-funds-card')) $('rv-funds-card').innerHTML = '';
+      }
+
+      async function openVisionSubpage() {
         if (!vault) return;
+        const latest = await loadLatestVaultFromStorage();
+        if (latest) vault = latest;
+        resetVisionState();
         $('vision-step-upload').classList.remove('hidden');
         $('vision-step-review').classList.add('hidden');
         const cfg = vault.apiConfig || {};
@@ -3894,12 +4043,14 @@
         const hasCash = !!(visionReview.yuebao || visionReview.bankCash);
         cashCard.classList.toggle('hidden', !hasCash);
         if (hasCash) {
-          cashCard.innerHTML = '<span class="eyebrow">现金核对</span>';
+          const curYb = vault && vault.data ? round2(vault.data.yuebao) : 0;
+          const curBk = vault && vault.data ? round2(vault.data.bankCash) : 0;
+          cashCard.innerHTML = '<span class="eyebrow">现金核对（不勾选则保持原金额不变）</span>';
           if (visionReview.yuebao) {
             const d = document.createElement('div');
             d.className = 'edit-row-card';
             d.innerHTML =
-              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-yb-c" checked><strong>余额宝 (元)</strong></label></div>' +
+              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-yb-c"' + (visionReview.yuebao.apply ? ' checked' : '') + '><strong>余额宝 (元)</strong></label><span class="rv-cash-diff num">当前 ¥' + fmtMoney(curYb) + '</span></div>' +
               '<div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-yb-v" value="' + visionReview.yuebao.amount.toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div>';
             cashCard.appendChild(d);
             d.querySelector('#rv-yb-c').addEventListener('change', function (e) { visionReview.yuebao.apply = e.target.checked; });
@@ -3912,7 +4063,7 @@
             const d = document.createElement('div');
             d.className = 'edit-row-card';
             d.innerHTML =
-              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-bk-c" checked><strong>招行 0277 (元)</strong></label></div>' +
+              '<div class="edit-row-top"><label class="check-row"><input type="checkbox" id="rv-bk-c"' + (visionReview.bankCash.apply ? ' checked' : '') + '><strong>招行 0277 (元)</strong></label><span class="rv-cash-diff num">当前 ¥' + fmtMoney(curBk) + '</span></div>' +
               '<div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" id="rv-bk-v" value="' + visionReview.bankCash.amount.toFixed(2) + '"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div>';
             cashCard.appendChild(d);
             d.querySelector('#rv-bk-c').addEventListener('change', function (e) { visionReview.bankCash.apply = e.target.checked; });
@@ -4160,7 +4311,15 @@
         showToast('已清空所有本地数据');
       });
 
-      // 60s Background Auto-Lock
+      // Safari Residual Cache Cleanup (Affects Safari only, never touches Home Screen App)
+      $('btn-safari-clear-residual').addEventListener('click', function () {
+        localStorage.removeItem(VAULT_KEY);
+        localStorage.removeItem(FACEID_META_KEY);
+        $('btn-safari-clear-residual').classList.add('hidden');
+        showToast('已清理 Safari 残留缓存');
+      });
+
+      // Background Auto-Lock (60s normal · 300s grace period while editing or taking screenshots · never lock mid-save)
       document.addEventListener('visibilitychange', function () {
         if (!vault) return;
         if (document.hidden) {
@@ -4168,7 +4327,10 @@
         } else if (hiddenAt !== null) {
           const sec = (Date.now() - hiddenAt) / 1000;
           hiddenAt = null;
-          if (sec >= 60) lockApp();
+          if (isPersisting) return;
+          const inActiveWorkflow = !$('page-edit').classList.contains('hidden') || !$('page-vision').classList.contains('hidden');
+          const limitSec = inActiveWorkflow ? 300 : 60;
+          if (sec >= limitSec) lockApp();
         }
       });
 
@@ -4185,9 +4347,13 @@
         b.addEventListener('click', function () { switchTab(b.dataset.tab); });
       });
 
-      // Subpage Close Buttons
+      // Subpage Close Buttons (Auto-clear unsubmitted vision images on back)
       document.querySelectorAll('[data-close-subpage]').forEach(function (b) {
-        b.addEventListener('click', function () { closeSubpage(b.dataset.closeSubpage); });
+        b.addEventListener('click', function () {
+          const targetId = b.dataset.closeSubpage;
+          if (targetId === 'page-vision') resetVisionState();
+          closeSubpage(targetId);
+        });
       });
 
       // Topbar Actions (All editing centralized in top-right pencil button)
@@ -4230,33 +4396,71 @@
 
       // Edit Subpage Actions
       $('btn-ed-add-flow').addEventListener('click', function () {
+        editDirty.cashflows = true;
         editDraft.cashflows.push({ id: uid('cf'), name: '', type: 'out', amount: 0 });
         renderEditFlows();
       });
       $('btn-ed-add-fund').addEventListener('click', function () {
+        editDirty.funds = true;
         const nf = { id: uid('f'), code: '', name: '', category: '纯债', amount: 0, dailyPnl: 0, dailyRate: 0 };
         editDraft.funds.unshift(nf);
         renderEditFunds(nf.id);
       });
       $('btn-edit-save').addEventListener('click', async function () {
         if (!vault || !editDraft) return;
-        editDraft.navDate = $('ed-nav-date').value.trim() || editDraft.navDate;
-        editDraft.goalAmount = Math.abs(parseNum($('ed-goal-amt').value, 2200000));
-        editDraft.yuebao = Math.abs(parseNum($('ed-yuebao').value, 0));
-        editDraft.bankCash = Math.abs(parseNum($('ed-bank-cash').value, 0));
-        editDraft.inTransit = Math.abs(parseNum($('ed-transit').value, 0));
-        editDraft.cashflows = editDraft.cashflows.filter(function (c) { return c.name && c.name.trim(); });
-        editDraft.funds = editDraft.funds
-          .filter(function (f) { return f.name && f.name.trim(); })
-          .map(function (f) {
-            f.code = normalizeFundCode(f.code);
-            return f;
+        const btn = $('btn-edit-save');
+        if (btn.disabled) return;
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        btn.disabled = true;
+        btn.textContent = '保存中...';
+
+        try {
+          const nextNavDate = $('ed-nav-date').value.trim() || editDraft.navDate;
+          const nextGoalAmt = Math.abs(parseNum($('ed-goal-amt').value, 2200000));
+          const nextYuebao = Math.abs(parseNum($('ed-yuebao').value, 0));
+          const nextBankCash = Math.abs(parseNum($('ed-bank-cash').value, 0));
+          const nextTransit = Math.abs(parseNum($('ed-transit').value, 0));
+
+          const changedNav = editDirty.navDate || nextNavDate !== editDraft.navDate;
+          const changedGoal = editDirty.goalAmount || nextGoalAmt !== round2(editDraft.goalAmount);
+          const changedYb = editDirty.yuebao || nextYuebao !== round2(editDraft.yuebao);
+          const changedBk = editDirty.bankCash || nextBankCash !== round2(editDraft.bankCash);
+          const changedTr = editDirty.inTransit || nextTransit !== round2(editDraft.inTransit);
+          const changedFlows = !!editDirty.cashflows;
+          const changedFunds = !!editDirty.funds;
+
+          const cleanedFlows = editDraft.cashflows.filter(function (c) { return c.name && c.name.trim(); });
+          const cleanedFunds = editDraft.funds
+            .filter(function (f) { return f.name && f.name.trim(); })
+            .map(function (f) {
+              f.code = normalizeFundCode(f.code);
+              return f;
+            });
+
+          const ok = await atomicCommitVault(function (latestVault) {
+            const d = latestVault.data;
+            if (changedNav) d.navDate = nextNavDate;
+            if (changedGoal) d.goalAmount = nextGoalAmt;
+            if (changedYb) d.yuebao = nextYuebao;
+            if (changedBk) d.bankCash = nextBankCash;
+            if (changedTr) d.inTransit = nextTransit;
+            if (changedFlows) d.cashflows = cleanedFlows;
+            if (changedFunds) d.funds = cleanedFunds;
           });
-        vault.data = editDraft;
-        await persistVault();
-        renderAll();
-        closeSubpage('page-edit');
-        showToast('已保存');
+
+          if (!ok) {
+            showToast('保存失败，请重试或导出备份');
+            return;
+          }
+          renderAll();
+          closeSubpage('page-edit');
+          showToast('已保存');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '保存';
+        }
       });
 
       // Vision AI Actions (Single Warm-White Album Picker)
@@ -4323,13 +4527,16 @@
             dedupedFunds.push(entry);
           });
 
+          const parsedYb = parseOptionalMoney(parsed.yuebao);
+          const parsedBk = parseOptionalMoney(parsed.bankCash);
+          const parsedNavDate = normalizeNavDate(parsed.navDate);
           visionReview = {
-            navDate: parsed.navDate || vault.data.navDate,
-            yuebao: parsed.yuebao !== null && parsed.yuebao !== undefined ? { apply: true, amount: parseNum(parsed.yuebao, 0) } : null,
-            bankCash: parsed.bankCash !== null && parsed.bankCash !== undefined ? { apply: true, amount: parseNum(parsed.bankCash, 0) } : null,
+            navDate: parsedNavDate || '',
+            yuebao: parsedYb !== null ? { apply: true, amount: parsedYb } : null,
+            bankCash: parsedBk !== null ? { apply: true, amount: parsedBk } : null,
             funds: dedupedFunds
           };
-          setNavDateField('rv-nav-date', 'rv-nav-date-text', visionReview.navDate || '');
+          setNavDateField('rv-nav-date', 'rv-nav-date-text', visionReview.navDate || vault.data.navDate || '');
           renderVisionReview();
           $('vision-step-upload').classList.add('hidden');
           $('vision-step-review').classList.remove('hidden');
@@ -4347,49 +4554,83 @@
       });
       $('btn-vision-apply').addEventListener('click', async function () {
         if (!vault || !visionReview) return;
-        const d = vault.data;
-        if ($('rv-nav-date').value.trim()) d.navDate = $('rv-nav-date').value.trim();
-        if (visionReview.yuebao && visionReview.yuebao.apply) d.yuebao = visionReview.yuebao.amount;
-        if (visionReview.bankCash && visionReview.bankCash.apply) d.bankCash = visionReview.bankCash.amount;
-        const removeMissing = $('rv-remove-missing').checked;
-        const keep = {};
-        visionReview.funds.forEach(function (f) {
-          if (!f.apply) return;
-          const cleanCode = normalizeFundCode(f.code);
-          let target = null;
-          if (f.matchedId) {
-            target = d.funds.find(function (x) { return x.id === f.matchedId; }) || null;
-          }
-          if (!target && cleanCode) {
-            target = d.funds.find(function (x) { return normalizeFundCode(x.code) === cleanCode; }) || null;
-          }
-          if (target) {
-            keep[target.id] = true;
-            if (cleanCode) target.code = cleanCode;
-            target.amount = f.amount;
-            target.dailyPnl = f.dailyPnl;
-            target.dailyRate = f.dailyRate;
-            target.category = f.category;
-          } else {
-            const nid = uid('f');
-            keep[nid] = true;
-            d.funds.push({
-              id: nid,
-              code: cleanCode,
-              name: f.name,
-              category: f.category,
-              amount: f.amount,
-              dailyPnl: f.dailyPnl,
-              dailyRate: f.dailyRate
+        const btn = $('btn-vision-apply');
+        if (btn.disabled) return;
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        btn.disabled = true;
+        btn.textContent = '写入中...';
+
+        try {
+          const rvNavDate = $('rv-nav-date').value.trim();
+          const removeMissing = $('rv-remove-missing').checked;
+          const reviewSnap = JSON.parse(JSON.stringify(visionReview));
+
+          const ok = await atomicCommitVault(function (latestVault) {
+            const d = latestVault.data;
+            if (rvNavDate) d.navDate = rvNavDate;
+            // Strictly touch cash ONLY when user kept the cash checkbox checked
+            if (reviewSnap.yuebao && reviewSnap.yuebao.apply) d.yuebao = Math.abs(round2(reviewSnap.yuebao.amount));
+            if (reviewSnap.bankCash && reviewSnap.bankCash.apply) d.bankCash = Math.abs(round2(reviewSnap.bankCash.amount));
+
+            const keep = {};
+            (reviewSnap.funds || []).forEach(function (f) {
+              if (!f.apply) return;
+              const cleanCode = normalizeFundCode(f.code);
+              let target = null;
+              if (f.matchedId) {
+                target = d.funds.find(function (x) { return x.id === f.matchedId; }) || null;
+              }
+              if (!target && cleanCode) {
+                target = d.funds.find(function (x) { return normalizeFundCode(x.code) === cleanCode; }) || null;
+              }
+              if (!target && f.name) {
+                const fn = normalizeFundName(f.name);
+                if (fn) {
+                  target = d.funds.find(function (x) {
+                    const xfCode = normalizeFundCode(x.code);
+                    if (cleanCode && xfCode && xfCode !== cleanCode) return false;
+                    return normalizeFundName(x.name) === fn;
+                  }) || null;
+                }
+              }
+              if (target) {
+                keep[target.id] = true;
+                if (cleanCode) target.code = cleanCode;
+                target.amount = f.amount;
+                target.dailyPnl = f.dailyPnl;
+                target.dailyRate = f.dailyRate;
+                target.category = f.category;
+              } else {
+                const nid = uid('f');
+                keep[nid] = true;
+                d.funds.push({
+                  id: nid,
+                  code: cleanCode,
+                  name: f.name,
+                  category: f.category,
+                  amount: f.amount,
+                  dailyPnl: f.dailyPnl,
+                  dailyRate: f.dailyRate
+                });
+              }
             });
+            if (removeMissing) d.funds = d.funds.filter(function (f) { return !!keep[f.id]; });
+          });
+
+          if (!ok) {
+            showToast('写入保存失败，请重试');
+            return;
           }
-        });
-        if (removeMissing) d.funds = d.funds.filter(function (f) { return !!keep[f.id]; });
-        visionImages = [];
-        await persistVault();
-        renderAll();
-        closeSubpage('page-vision');
-        showToast('已写入并保存');
+          resetVisionState();
+          renderAll();
+          closeSubpage('page-vision');
+          showToast('已写入并保存');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '确认写入';
+        }
       });
 
       // Settings Subpage
@@ -4412,14 +4653,16 @@
       });
       $('btn-save-api').addEventListener('click', async function () {
         if (!vault) return;
-        vault.apiConfig = {
+        const nextCfg = {
           provider: $('set-provider').value,
           endpoint: $('set-endpoint').value.trim(),
           model: $('set-model').value.trim(),
           apiKey: $('set-apikey').value.trim()
         };
-        await persistVault();
-        showToast('API 配置已保存');
+        const ok = await atomicCommitVault(function (latestVault) {
+          latestVault.apiConfig = nextCfg;
+        });
+        showToast(ok ? 'API 配置已保存' : '保存失败，请重试');
       });
       $('btn-export-file').addEventListener('click', function () {
         if (!vault) return;
@@ -4532,11 +4775,11 @@
         }
       })();
 
-      // Bind static smart number inputs on Edit Subpage
-      bindSmartNumberInput($('ed-goal-amt'), { mode: 'money' });
-      bindSmartNumberInput($('ed-yuebao'), { mode: 'money' });
-      bindSmartNumberInput($('ed-bank-cash'), { mode: 'money' });
-      bindSmartNumberInput($('ed-transit'), { mode: 'money' });
+      // Bind static smart number inputs on Edit Subpage with dirty tracking
+      bindSmartNumberInput($('ed-goal-amt'), { mode: 'money', onChange: function () { editDirty.goalAmount = true; } });
+      bindSmartNumberInput($('ed-yuebao'), { mode: 'money', onChange: function () { editDirty.yuebao = true; } });
+      bindSmartNumberInput($('ed-bank-cash'), { mode: 'money', onChange: function () { editDirty.bankCash = true; } });
+      bindSmartNumberInput($('ed-transit'), { mode: 'money', onChange: function () { editDirty.inTransit = true; } });
 
       // Custom Liquid Glass 3-Column Date Scroll-Wheel Controller (Year | Month | Day)
       const DateWheel = (function () {
@@ -4704,6 +4947,7 @@
 
       $('btn-ed-nav-date').addEventListener('click', function () {
         DateWheel.open($('ed-nav-date').value, function (val) {
+          editDirty.navDate = true;
           setNavDateField('ed-nav-date', 'ed-nav-date-text', val);
         });
       });
