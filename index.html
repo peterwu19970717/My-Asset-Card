@@ -655,10 +655,66 @@
         0 8px 24px rgba(0, 0, 0, 0.40);
     }
 
+    /* Card 1 Precision Guilloche-Vault Dial Engraving (Tactile Minimalist · Light & Dark) */
+    .card-hero-vault {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-hero-vault > *:not(.vault-dial-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .vault-dial-art {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 188px;
+      height: 116px;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .vault-dial-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vault-dial-svg .vd-ink { stroke: #947B58; }
+    .vault-dial-svg .vd-hi { stroke: #FFFFFF; }
+    .vault-dial-svg .vd-glow-stop { stop-color: #A88D66; }
+    .vault-dial-svg .vd-fill-soft { fill: #A88D66; fill-opacity: 0.038; }
+    .vault-dial-svg .vd-rivet { fill: #A88D66; fill-opacity: 0.14; }
+    .vault-dial-svg .vd-txt { fill: #8D7452; fill-opacity: 0.46; }
+    .vault-dial-svg .vd-ptr { fill: #8D7452; fill-opacity: 0.48; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-ink { stroke: #D6B170; }
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-hi { stroke: #F5E6C8; stroke-opacity: 0.14; }
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-glow-stop { stop-color: #D4AA63; }
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-fill-soft { fill: #D4AA63; fill-opacity: 0.045; }
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-rivet { fill: #D4AA63; fill-opacity: 0.16; }
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-txt { fill: #D8B474; fill-opacity: 0.36; }
+      :root:not([data-theme="light"]) .vault-dial-svg .vd-ptr { fill: #D8B474; fill-opacity: 0.42; }
+    }
+
+    html[data-theme="dark"] .vault-dial-svg .vd-ink { stroke: #D6B170; }
+    html[data-theme="dark"] .vault-dial-svg .vd-hi { stroke: #F5E6C8; stroke-opacity: 0.14; }
+    html[data-theme="dark"] .vault-dial-svg .vd-glow-stop { stop-color: #D4AA63; }
+    html[data-theme="dark"] .vault-dial-svg .vd-fill-soft { fill: #D4AA63; fill-opacity: 0.045; }
+    html[data-theme="dark"] .vault-dial-svg .vd-rivet { fill: #D4AA63; fill-opacity: 0.16; }
+    html[data-theme="dark"] .vault-dial-svg .vd-txt { fill: #D8B474; fill-opacity: 0.36; }
+    html[data-theme="dark"] .vault-dial-svg .vd-ptr { fill: #D8B474; fill-opacity: 0.42; }
+
     .card-vault .inline-dates {
       appearance: none;
-      height: 25px;
-      padding: 0 10px;
+      height: 22px;
+      padding: 0 9px;
       border-radius: 999px;
       background: var(--surface-dim);
       border: 1px solid var(--hairline);
@@ -678,6 +734,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      min-height: 20px;
+    }
+
+    .eyebrow-hero-row {
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
     }
 
     .eyebrow {
@@ -685,7 +748,7 @@
       font-weight: 600;
       color: var(--text-strong);
       letter-spacing: -0.012em;
-      line-height: 1.25;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
     }
@@ -694,7 +757,7 @@
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text-sub);
-      line-height: 1.25;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
@@ -706,7 +769,7 @@
       justify-content: center;
       font-family: 'SF Pro Text', 'Helvetica Neue', -apple-system, sans-serif;
       font-variant-numeric: tabular-nums lining-nums;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--text-sub);
@@ -717,8 +780,8 @@
     .hero-total {
       display: flex;
       align-items: baseline;
-      padding: 2px 0 3px;
-      line-height: 1.06;
+      padding: 0;
+      line-height: 1.04;
       color: var(--text);
       cursor: pointer;
       user-select: none;
@@ -734,11 +797,11 @@
       font-size: 23px;
       font-weight: 500;
       color: var(--text-sub);
-      margin-right: 5px;
+      margin-right: 4px;
     }
 
     .hero-int {
-      font-size: 40px;
+      font-size: 39px;
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--text-strong);
@@ -750,19 +813,19 @@
       color: var(--text-muted);
     }
 
-    /* Tab 1: Unified Two-Card Flagship Architecture & Strict 16px Axis Lock */
+    /* Tab 1: Classic 3-Card Full-Screen Balance & Crisp Compact Card 1 Proportion */
     #tab-overview {
-      gap: 12px;
+      gap: 11px;
     }
 
-    #tab-overview .card {
-      padding: 18px 16px 15px;
-      gap: 13px;
+    #tab-overview .card-hero-vault {
+      padding: 17px 16px 16px;
+      gap: 10px;
     }
 
     #tab-overview .card-compact {
-      padding: 16px 16px;
-      gap: 12px;
+      padding: 15.5px 16px;
+      gap: 11.5px;
     }
 
     #tab-overview .alloc-list,
@@ -958,52 +1021,30 @@
       white-space: nowrap;
     }
 
-    /* Calibrated Fund P&L Header: Semi-Bold Title + Unbolded Meta Date Matching Right Counts */
-    .pnl-header-row {
-      align-items: baseline;
-    }
-
+    /* Card 3 P&L Header: Strict Single Horizontal Center Axis (Title + Unbolded Meta Date + Counts) */
     .eyebrow-pnl-group {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
       gap: 7px;
       min-width: 0;
       white-space: nowrap;
     }
 
     .pnl-date-sub {
-      display: inline-flex;
-      align-items: baseline;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text-sub);
-      line-height: 1.25;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
-    }
-
-    .pnl-date-num {
-      font-family: 'SF Pro Text', 'Helvetica Neue', -apple-system, sans-serif;
-      font-variant-numeric: tabular-nums lining-nums;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-    }
-
-    .pnl-date-unit {
-      font-size: 12.5px;
-      font-weight: 500;
-      margin: 0 1px 0 0.5px;
-    }
-
-    .pnl-date-unit:last-child {
-      margin-right: 0;
     }
 
     /* Statement-Grade Aligned P&L Total Footer Row (Exact 3-Column Lock · Refined Weight) */
     .pnl-total-row {
       border-top: 1px solid var(--hairline);
       padding: 10px 0 0;
-      align-items: baseline;
+      align-items: center;
     }
 
     .pnl-total-label {
@@ -1042,7 +1083,7 @@
     /* Unified Left Goal Title: 短期目标  ¥2,200,000 (Clean 8px Editorial Space, Zero Dot) */
     .goal-title-group {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       min-width: 0;
       white-space: nowrap;
@@ -1053,7 +1094,9 @@
       font-weight: 600;
       color: var(--gold-deep);
       letter-spacing: -0.01em;
-      line-height: 1.25;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
     }
 
@@ -2375,9 +2418,69 @@
          TAB 1: 资产总览
          ===================================================== -->
     <section id="tab-overview" class="tab-pane" role="tabpanel">
-      <!-- Flagship Unified Total Assets & Allocation Card (Calendar-Day Real-Time) -->
-      <div class="card card-vault">
-        <div class="eyebrow-row">
+      <!-- Card 1: Calendar-Day Total Assets + Inline Date + Precision Guilloche-Vault Dial -->
+      <div class="card card-vault card-hero-vault">
+        <div class="vault-dial-art" aria-hidden="true">
+          <svg class="vault-dial-svg" viewBox="0 0 188 116" width="188" height="116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="vdFadeGrad" x1="0" y1="0" x2="188" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+                <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+                <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+              </linearGradient>
+              <mask id="vdFadeMask">
+                <rect x="0" y="0" width="188" height="116" fill="url(#vdFadeGrad)"/>
+              </mask>
+              <radialGradient id="vdDiskGlow" cx="166" cy="58" r="106" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" class="vd-glow-stop" stop-opacity="0.11"/>
+                <stop offset="56%" class="vd-glow-stop" stop-opacity="0.055"/>
+                <stop offset="88%" class="vd-glow-stop" stop-opacity="0.015"/>
+                <stop offset="100%" class="vd-glow-stop" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g mask="url(#vdFadeMask)">
+              <circle cx="166.0" cy="58.0" r="105" fill="url(#vdDiskGlow)"/>
+              <circle cx="166.0" cy="58.0" r="65" class="vd-fill-soft"/>
+              <circle cx="166.0" cy="58.0" r="105.5" class="vd-ink" stroke-width="0.50" stroke-opacity="0.24"/>
+              <circle cx="166.55" cy="58.55" r="100.0" class="vd-hi" stroke-width="0.90" stroke-opacity="0.58"/>
+              <circle cx="166.0" cy="58.0" r="100.0" class="vd-ink" stroke-width="0.90" stroke-opacity="0.44"/>
+              <circle cx="166.0" cy="58.0" r="96.0" class="vd-ink" stroke-width="0.50" stroke-opacity="0.26"/>
+              <circle cx="166.55" cy="58.55" r="81.0" class="vd-hi" stroke-width="0.82" stroke-opacity="0.58"/>
+              <circle cx="166.0" cy="58.0" r="81.0" class="vd-ink" stroke-width="0.82" stroke-opacity="0.38"/>
+              <circle cx="166.0" cy="58.0" r="78.0" class="vd-ink" stroke-width="0.45" stroke-opacity="0.20"/>
+              <circle cx="166.55" cy="58.55" r="64.5" class="vd-hi" stroke-width="0.75" stroke-opacity="0.58"/>
+              <circle cx="166.0" cy="58.0" r="64.5" class="vd-ink" stroke-width="0.75" stroke-opacity="0.36"/>
+              <circle cx="166.55" cy="58.55" r="47.5" class="vd-hi" stroke-width="0.85" stroke-opacity="0.58"/>
+              <circle cx="166.0" cy="58.0" r="47.5" class="vd-ink" stroke-width="0.85" stroke-opacity="0.40"/>
+              <circle cx="166.0" cy="58.0" r="43.2" class="vd-ink" stroke-width="0.50" stroke-opacity="0.24"/>
+              <circle cx="166.55" cy="58.55" r="28.8" class="vd-hi" stroke-width="0.70" stroke-opacity="0.58"/>
+              <circle cx="166.0" cy="58.0" r="28.8" class="vd-ink" stroke-width="0.70" stroke-opacity="0.34"/>
+              <circle cx="166.0" cy="58.0" r="17.5" class="vd-ink" stroke-width="0.55" stroke-opacity="0.24"/>
+              <path d="M134.9,153.6L133.7,157.4M125.1,149.8L123.5,153.5M115.8,145.0L113.8,148.5M106.9,139.3L104.6,142.5M98.8,132.7L96.1,135.7M91.3,125.2L88.3,127.9M84.7,117.1L81.5,119.4M79.0,108.2L75.5,110.2M74.2,98.9L70.5,100.5M70.4,89.1L66.6,90.3M67.7,78.9L63.8,79.7M66.1,68.5L62.1,68.9M65.5,58.0L61.5,58.0M66.1,47.5L62.1,47.1M67.7,37.1L63.8,36.3M70.4,26.9L66.6,25.7M74.2,17.1L70.5,15.5M79.0,7.7L75.5,5.7M84.7,-1.1L81.5,-3.4M91.3,-9.2L88.3,-11.9M98.8,-16.7L96.1,-19.7M106.9,-23.3L104.6,-26.5M115.7,-29.0L113.7,-32.5M125.1,-33.8L123.5,-37.5M134.9,-37.6L133.7,-41.4" class="vd-ink" stroke-width="0.45" stroke-opacity="0.22"/>
+              <path d="M138.4,142.8L136.5,148.8M134.0,141.3L131.8,147.2M129.7,139.5L127.2,145.2M125.5,137.5L122.6,143.1M117.4,132.8L114.0,138.1M113.6,130.2L109.9,135.3M109.9,127.3L105.9,132.2M106.3,124.3L102.1,129.0M99.7,117.7L95.0,121.9M96.7,114.1L91.8,118.1M93.8,110.4L88.7,114.1M91.2,106.6L85.9,110.0M86.5,98.5L80.9,101.4M84.5,94.3L78.8,96.8M82.7,90.0L76.8,92.2M81.2,85.6L75.2,87.5M78.7,76.5L72.6,77.9M77.9,72.0L71.7,72.9M77.3,67.3L71.0,68.0M76.9,62.7L70.6,63.0M76.9,53.3L70.6,53.0M77.3,48.7L71.0,48.0M77.9,44.0L71.7,43.1M78.7,39.5L72.6,38.1M81.2,30.4L75.2,28.5M82.7,26.0L76.8,23.8M84.5,21.7L78.8,19.2M86.5,17.5L80.9,14.6M91.2,9.4L85.9,6.0M93.8,5.6L88.7,1.9M96.7,1.9L91.8,-2.1M99.7,-1.7L95.0,-5.9M106.3,-8.3L102.1,-13.0M109.9,-11.3L105.9,-16.2M113.6,-14.2L109.9,-19.3M117.4,-16.8L114.0,-22.1M125.5,-21.5L122.6,-27.1M129.7,-23.5L127.2,-29.2M134.0,-25.3L131.8,-31.2M138.4,-26.8L136.5,-32.8" class="vd-ink" stroke-width="0.48" stroke-opacity="0.28"/>
+              <path d="M143.9,140.3L141.3,150.2M105.8,118.2L98.5,125.5M83.7,80.1L73.8,82.7M83.7,35.9L73.8,33.3M105.8,-2.2L98.5,-9.5M143.9,-24.3L141.3,-34.2" class="vd-ink" stroke-width="0.72" stroke-opacity="0.40"/>
+              <path d="M125.3,128.6L118.3,140.7M95.4,98.8L83.3,105.8M84.5,58.0L70.5,58.0M95.4,17.2L83.3,10.2M125.2,-12.6L118.2,-24.7" class="vd-ink" stroke-width="1.05" stroke-opacity="0.52" stroke-linecap="round"/>
+              <path d="M153.7,116.0L151.4,117.4L149.5,117.3L148.1,115.5L147.2,112.4L146.6,108.9L146.0,105.9L145.1,104.0L143.6,103.6L141.3,104.5L138.5,106.2L135.4,107.9L132.6,108.8L130.6,108.4L129.6,106.6L129.6,103.6L130.1,100.2L130.8,96.9L130.8,94.5L129.8,93.3L127.7,93.2L124.6,93.7L121.1,94.3L118.0,94.5L115.9,93.7L115.1,91.9L115.8,89.3L117.4,86.2L119.1,83.3L120.3,80.9L120.2,79.2L118.7,78.1L115.8,77.5L112.4,77.0L109.2,76.2L107.0,74.9L106.5,73.0L107.6,70.9L109.9,68.5L112.6,66.3L114.8,64.4L115.8,62.7L115.1,61.2L113.0,59.6L110.0,58.0L107.1,56.2L105.1,54.2L104.7,52.3L106.0,50.5L108.7,49.1L112.1,47.9L115.1,46.8L117.0,45.6L117.3,44.1L116.2,42.1L114.0,39.6L111.8,36.9L110.3,34.3L110.1,32.1L111.5,30.7L114.3,30.1L117.8,30.0L121.1,30.1L123.7,29.8L124.9,28.7L124.8,26.7L123.8,23.8L122.6,20.5L121.8,17.4L122.0,15.1L123.5,13.9L126.1,13.9L129.3,14.8L132.6,16.1L135.3,16.9L137.1,16.7L137.9,15.2L138.1,12.4L138.0,9.0L138.2,5.6L139.0,3.1L140.6,2.0L142.9,2.5L145.5,4.3L148.2,6.6L150.6,8.5L152.5,9.4L153.9,8.6L155.0,6.4" class="vd-ink" stroke-width="0.52" stroke-opacity="0.25"/>
+              <path d="M153.4,117.2L152.2,114.4L151.2,111.0L150.4,107.9L149.4,105.8L148.0,105.3L145.9,106.2L143.3,108.1L140.4,110.1L137.6,111.4L135.5,111.5L134.1,110.0L133.7,107.2L133.9,103.8L134.3,100.4L134.2,97.8L133.3,96.4L131.4,96.3L128.5,97.0L125.1,98.0L121.9,98.5L119.5,98.1L118.3,96.6L118.5,94.1L119.7,90.9L121.3,87.8L122.4,85.2L122.4,83.3L121.0,82.3L118.3,81.9L114.9,81.6L111.5,81.2L109.0,80.2L108.0,78.5L108.6,76.3L110.6,73.8L113.1,71.4L115.3,69.2L116.4,67.3L115.9,65.8L113.8,64.5L110.8,63.1L107.6,61.6L105.3,59.9L104.4,58.0L105.3,56.1L107.6,54.4L110.8,52.9L113.8,51.5L115.9,50.2L116.4,48.7L115.3,46.8L113.1,44.6L110.6,42.2L108.6,39.7L108.0,37.5L109.0,35.8L111.5,34.8L114.9,34.4L118.3,34.1L121.0,33.7L122.4,32.7L122.4,30.8L121.3,28.2L119.7,25.1L118.5,21.9L118.3,19.4L119.5,17.9L121.9,17.5L125.1,18.0L128.5,19.0L131.4,19.7L133.3,19.6L134.2,18.2L134.3,15.6L133.9,12.2L133.7,8.8L134.1,6.0L135.5,4.5L137.6,4.6L140.4,5.9L143.3,7.9L145.9,9.8L148.0,10.7L149.4,10.2L150.4,8.1L151.2,5.0L152.2,1.6L153.4,-1.2" class="vd-ink" stroke-width="0.52" stroke-opacity="0.17"/>
+              <path d="M155.0,109.6L153.9,107.4L152.5,106.6L150.6,107.5L148.2,109.4L145.5,111.7L142.9,113.5L140.6,114.0L139.0,112.9L138.2,110.4L138.0,107.0L138.1,103.6L137.9,100.8L137.1,99.3L135.3,99.1L132.6,99.9L129.3,101.2L126.1,102.1L123.5,102.1L122.0,100.9L121.8,98.6L122.6,95.5L123.8,92.2L124.8,89.3L124.9,87.3L123.7,86.2L121.1,85.9L117.8,86.0L114.3,85.9L111.5,85.3L110.1,83.9L110.3,81.7L111.8,79.1L114.0,76.4L116.2,73.9L117.3,71.9L117.0,70.4L115.1,69.2L112.1,68.1L108.7,66.9L106.0,65.5L104.7,63.7L105.1,61.8L107.1,59.8L110.0,58.0L113.0,56.4L115.1,54.8L115.8,53.3L114.8,51.6L112.6,49.7L109.9,47.5L107.6,45.1L106.5,43.0L107.0,41.1L109.2,39.8L112.4,39.0L115.8,38.5L118.7,37.9L120.2,36.8L120.3,35.1L119.1,32.7L117.4,29.8L115.8,26.7L115.1,24.1L115.9,22.3L118.0,21.5L121.1,21.7L124.6,22.3L127.7,22.8L129.8,22.7L130.8,21.5L130.8,19.1L130.1,15.8L129.6,12.4L129.6,9.4L130.6,7.6L132.6,7.2L135.4,8.1L138.5,9.8L141.3,11.5L143.6,12.4L145.1,12.0L146.0,10.1L146.6,7.1L147.2,3.6L148.1,0.5L149.5,-1.3L151.4,-1.4L153.7,0.0" class="vd-ink" stroke-width="0.52" stroke-opacity="0.25"/>
+              <path d="M155.3,108.3L153.2,110.3L150.7,112.9L148.2,115.0L145.9,116.0L144.1,115.4L143.0,113.2L142.4,109.9L142.2,106.4L141.9,103.5L141.0,101.8L139.3,101.5L136.9,102.4L133.8,103.9L130.6,105.3L127.9,105.7L126.1,104.9L125.5,102.8L125.9,99.7L126.8,96.3L127.6,93.2L127.7,91.0L126.6,89.9L124.3,89.7L121.0,90.0L117.5,90.3L114.5,90.0L112.7,88.9L112.4,86.9L113.5,84.3L115.5,81.4L117.4,78.7L118.6,76.4L118.4,74.8L116.7,73.8L113.7,72.9L110.3,72.1L107.3,70.9L105.6,69.3L105.5,67.4L107.0,65.3L109.7,63.2L112.6,61.3L114.8,59.6L115.6,58.0L114.8,56.4L112.6,54.7L109.7,52.8L107.0,50.7L105.5,48.6L105.6,46.7L107.3,45.1L110.3,43.9L113.7,43.1L116.7,42.2L118.4,41.2L118.6,39.6L117.4,37.3L115.5,34.6L113.5,31.7L112.4,29.1L112.7,27.1L114.5,26.0L117.5,25.7L121.0,26.0L124.3,26.3L126.6,26.1L127.7,25.0L127.6,22.8L126.8,19.7L125.9,16.3L125.5,13.2L126.1,11.1L127.9,10.3L130.6,10.7L133.8,12.1L136.9,13.6L139.3,14.5L141.0,14.2L141.9,12.5L142.2,9.6L142.4,6.1L143.0,2.8L144.1,0.6L145.9,0.0L148.2,1.0L150.7,3.1L153.2,5.7L155.3,7.7" class="vd-ink" stroke-width="0.52" stroke-opacity="0.17"/>
+              <text x="130.2" y="-3.9" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(330 130.2 -3.9)">90</text>
+              <text x="104.1" y="22.2" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(300 104.1 22.2)">80</text>
+              <text x="94.5" y="58.0" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(270 94.5 58.0)">70</text>
+              <text x="104.1" y="93.8" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(240 104.1 93.8)">60</text>
+              <text x="130.2" y="119.9" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(210 130.2 119.9)">50</text>
+              <path d="M151.6,82.9L144.4,95.4M141.1,72.4L128.6,79.6M137.2,58.0L122.8,58.0M141.1,43.6L128.6,36.4M151.6,33.1L144.4,20.6" class="vd-ink" stroke-width="0.55" stroke-opacity="0.25"/>
+              <circle cx="140.5" cy="83.5" r="1.45" class="vd-ink vd-rivet" stroke-width="0.6" stroke-opacity="0.36"/>
+              <circle cx="131.2" cy="67.3" r="1.45" class="vd-ink vd-rivet" stroke-width="0.6" stroke-opacity="0.36"/>
+              <circle cx="131.2" cy="48.7" r="1.45" class="vd-ink vd-rivet" stroke-width="0.6" stroke-opacity="0.36"/>
+              <circle cx="140.5" cy="32.5" r="1.45" class="vd-ink vd-rivet" stroke-width="0.6" stroke-opacity="0.36"/>
+              <polygon points="66.0,58.0 69.4,55.9 69.4,60.1" class="vd-ptr"/>
+            </g>
+          </svg>
+        </div>
+        <div class="eyebrow-row eyebrow-hero-row">
           <span class="eyebrow">金融资产总计</span>
           <button type="button" class="inline-dates num" id="ov-nav-date" aria-label="修改净值截止日期">2026/12/25</button>
         </div>
@@ -2387,18 +2490,25 @@
           <span class="hero-int" id="ov-total-int">0</span>
           <span class="hero-dec" id="ov-total-dec">.00</span>
         </div>
+      </div>
 
+      <!-- Card 2: Asset Distribution -->
+      <div class="card card-compact">
+        <div class="eyebrow-row">
+          <span class="eyebrow">资产分布</span>
+          <span class="eyebrow-meta num" id="ov-alloc-total">0.00万</span>
+        </div>
         <div class="seg-bar" id="ov-alloc-bar"></div>
         <div class="alloc-list" id="ov-alloc-list"></div>
         <div class="cash-strip num" id="ov-cash-strip"></div>
       </div>
 
-      <!-- Fund Trading-Day P&L Statement (Strict 3-Column Alignment · Unbolded Date Sub-Label) -->
+      <!-- Card 3: Fund Trading-Day P&L Statement (Strict Horizontal Center-Axis Lock) -->
       <div class="card card-compact">
-        <div class="eyebrow-row pnl-header-row">
+        <div class="eyebrow-row">
           <span class="eyebrow-pnl-group">
             <span class="eyebrow">基金盈亏</span>
-            <span class="pnl-date-sub" id="ov-pnl-date">今日</span>
+            <span class="eyebrow-meta pnl-date-sub num" id="ov-pnl-date">今日</span>
           </span>
           <span class="eyebrow-meta num" id="ov-pnl-counts">0涨 · 0跌 · 0平</span>
         </div>
@@ -2908,17 +3018,14 @@
         };
       }
 
-      function buildFundPnlDateHtml(raw) {
+      function formatFundPnlDate(raw) {
         const td = resolveFundTradingDate(raw);
         const now = new Date();
         const isToday = td.year === now.getFullYear() && td.month === (now.getMonth() + 1) && td.day === now.getDate();
         if (isToday) {
           return '今日';
         }
-        return '<span class="pnl-date-num">' + td.month + '</span>' +
-          '<span class="pnl-date-unit">月</span>' +
-          '<span class="pnl-date-num">' + td.day + '</span>' +
-          '<span class="pnl-date-unit">日</span>';
+        return td.month + '月' + td.day + '日';
       }
 
 
@@ -3616,6 +3723,7 @@
         const pCash = m.totalAssets > 0 ? (m.cashTotal / m.totalAssets) * 100 : 0;
         const pTran = m.totalAssets > 0 ? (m.inTransit / m.totalAssets) * 100 : 0;
 
+        $('ov-alloc-total').textContent = hideAmt ? '****万' : fmtWan(m.totalAssets);
         const allocSegs = [
           { cls: 'seg-1', val: m.fundTotal },
           { cls: 'seg-2', val: m.cashTotal },
@@ -3638,8 +3746,8 @@
           '<span class="cash-item"><span class="cash-label">余额宝</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.yuebao)) + '</strong></span>' +
           '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.bankCash)) + '</strong></span>';
 
-        // Fund Trading-Day P&L Statement (Dynamic Light Trading Date + Aligned Total Footer)
-        $('ov-pnl-date').innerHTML = buildFundPnlDateHtml(d.navDate);
+        // Fund Trading-Day P&L Statement (Dynamic Trading Date + Aligned Total Footer)
+        $('ov-pnl-date').textContent = formatFundPnlDate(d.navDate);
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
         const pnlSegs = [
           { cls: 'pnl-seg-up', val: m.upCnt },
