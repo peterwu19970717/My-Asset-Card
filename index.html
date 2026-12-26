@@ -657,22 +657,21 @@
 
     .card-vault .inline-dates {
       appearance: none;
-      height: 26px;
-      padding: 0 11px;
+      height: 25px;
+      padding: 0 10px;
       border-radius: 999px;
       background: var(--surface-dim);
       border: 1px solid var(--hairline);
-      color: var(--text);
+      color: var(--text-sub);
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.12s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
     .card-vault .inline-dates:active {
       transform: scale(0.95);
       border-color: var(--taupe);
+      color: var(--text);
     }
-
-    /* Flat Hairline Daily Return Strip: Zero Nested Box Shadow */
 
     .eyebrow-row {
       display: flex;
@@ -683,7 +682,7 @@
 
     .eyebrow {
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-strong);
       letter-spacing: -0.012em;
       line-height: 1.25;
@@ -707,10 +706,10 @@
       justify-content: center;
       font-family: 'SF Pro Text', 'Helvetica Neue', -apple-system, sans-serif;
       font-variant-numeric: tabular-nums lining-nums;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
       letter-spacing: -0.01em;
-      color: var(--text);
+      color: var(--text-sub);
       line-height: 1;
       white-space: nowrap;
     }
@@ -718,7 +717,7 @@
     .hero-total {
       display: flex;
       align-items: baseline;
-      padding: 4px 0 2px;
+      padding: 2px 0 3px;
       line-height: 1.06;
       color: var(--text);
       cursor: pointer;
@@ -732,33 +731,33 @@
     }
 
     .hero-ccy {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 500;
       color: var(--text-sub);
       margin-right: 5px;
     }
 
     .hero-int {
-      font-size: 42px;
+      font-size: 40px;
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--text-strong);
     }
 
     .hero-dec {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 400;
       color: var(--text-muted);
     }
 
-    /* Tab 1: Exact Zero-Scroll Single-Screen Fit & Strict 16px Axis Lock */
+    /* Tab 1: Unified Two-Card Flagship Architecture & Strict 16px Axis Lock */
     #tab-overview {
-      gap: 11px;
+      gap: 12px;
     }
 
     #tab-overview .card {
-      padding: 18px 16px;
-      gap: 12px;
+      padding: 18px 16px 15px;
+      gap: 13px;
     }
 
     #tab-overview .card-compact {
@@ -959,40 +958,48 @@
       white-space: nowrap;
     }
 
-    /* Micro-Typographic Single-Line Trading Date + CJK Title Lock */
-    .eyebrow-pnl {
+    /* Calibrated Fund P&L Header: Semi-Bold Title + Unbolded Meta Date Matching Right Counts */
+    .pnl-header-row {
+      align-items: baseline;
+    }
+
+    .eyebrow-pnl-group {
       display: inline-flex;
       align-items: baseline;
-      gap: 5px;
+      gap: 7px;
+      min-width: 0;
       white-space: nowrap;
     }
 
-    .pnl-title-date {
+    .pnl-date-sub {
       display: inline-flex;
       align-items: baseline;
-      color: var(--text-strong);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
-    .pnl-title-num {
+    .pnl-date-num {
       font-family: 'SF Pro Text', 'Helvetica Neue', -apple-system, sans-serif;
       font-variant-numeric: tabular-nums lining-nums;
-      font-size: 13.75px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
     }
 
-    .pnl-title-unit {
-      font-size: 13.75px;
-      font-weight: 600;
-      margin: 0 1.5px 0 1px;
+    .pnl-date-unit {
+      font-size: 12.5px;
+      font-weight: 500;
+      margin: 0 1px 0 0.5px;
     }
 
-    .pnl-title-unit:last-child {
+    .pnl-date-unit:last-child {
       margin-right: 0;
     }
 
-    /* Plan 2: Statement-Grade Aligned P&L Total Footer Row (Exact 3-Column Lock) */
+    /* Statement-Grade Aligned P&L Total Footer Row (Exact 3-Column Lock · Refined Weight) */
     .pnl-total-row {
       border-top: 1px solid var(--hairline);
       padding: 10px 0 0;
@@ -1001,21 +1008,21 @@
 
     .pnl-total-label {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-strong);
       white-space: nowrap;
     }
 
     .pnl-total-rate {
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 500;
       text-align: right;
       white-space: nowrap;
     }
 
     .pnl-total-val {
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       text-align: right;
       white-space: nowrap;
     }
@@ -1043,7 +1050,7 @@
 
     .goal-target-val {
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--gold-deep);
       letter-spacing: -0.01em;
       line-height: 1.25;
@@ -2368,6 +2375,7 @@
          TAB 1: 资产总览
          ===================================================== -->
     <section id="tab-overview" class="tab-pane" role="tabpanel">
+      <!-- Flagship Unified Total Assets & Allocation Card (Calendar-Day Real-Time) -->
       <div class="card card-vault">
         <div class="eyebrow-row">
           <span class="eyebrow">金融资产总计</span>
@@ -2379,23 +2387,19 @@
           <span class="hero-int" id="ov-total-int">0</span>
           <span class="hero-dec" id="ov-total-dec">.00</span>
         </div>
-      </div>
 
-      <!-- Asset Distribution -->
-      <div class="card card-compact">
-        <div class="eyebrow-row">
-          <span class="eyebrow">资产分布</span>
-          <span class="eyebrow-meta num" id="ov-alloc-total">0.00万</span>
-        </div>
         <div class="seg-bar" id="ov-alloc-bar"></div>
         <div class="alloc-list" id="ov-alloc-list"></div>
         <div class="cash-strip num" id="ov-cash-strip"></div>
       </div>
 
-      <!-- Fund Trading-Day P&L Statement (Plan 2: Strict 3-Column Alignment) -->
+      <!-- Fund Trading-Day P&L Statement (Strict 3-Column Alignment · Unbolded Date Sub-Label) -->
       <div class="card card-compact">
-        <div class="eyebrow-row">
-          <span class="eyebrow eyebrow-pnl" id="ov-pnl-title">今日基金盈亏</span>
+        <div class="eyebrow-row pnl-header-row">
+          <span class="eyebrow-pnl-group">
+            <span class="eyebrow">基金盈亏</span>
+            <span class="pnl-date-sub" id="ov-pnl-date">今日</span>
+          </span>
           <span class="eyebrow-meta num" id="ov-pnl-counts">0涨 · 0跌 · 0平</span>
         </div>
         <div class="pnl-bar" id="ov-pnl-bar"></div>
@@ -2904,20 +2908,17 @@
         };
       }
 
-      function buildFundPnlTitleHtml(raw) {
+      function buildFundPnlDateHtml(raw) {
         const td = resolveFundTradingDate(raw);
         const now = new Date();
         const isToday = td.year === now.getFullYear() && td.month === (now.getMonth() + 1) && td.day === now.getDate();
         if (isToday) {
-          return '今日基金盈亏';
+          return '今日';
         }
-        return '<span class="pnl-title-date">' +
-          '<span class="pnl-title-num">' + td.month + '</span>' +
-          '<span class="pnl-title-unit">月</span>' +
-          '<span class="pnl-title-num">' + td.day + '</span>' +
-          '<span class="pnl-title-unit">日</span>' +
-          '</span>' +
-          '<span>基金盈亏</span>';
+        return '<span class="pnl-date-num">' + td.month + '</span>' +
+          '<span class="pnl-date-unit">月</span>' +
+          '<span class="pnl-date-num">' + td.day + '</span>' +
+          '<span class="pnl-date-unit">日</span>';
       }
 
 
@@ -3615,7 +3616,6 @@
         const pCash = m.totalAssets > 0 ? (m.cashTotal / m.totalAssets) * 100 : 0;
         const pTran = m.totalAssets > 0 ? (m.inTransit / m.totalAssets) * 100 : 0;
 
-        $('ov-alloc-total').textContent = hideAmt ? '****万' : fmtWan(m.totalAssets);
         const allocSegs = [
           { cls: 'seg-1', val: m.fundTotal },
           { cls: 'seg-2', val: m.cashTotal },
@@ -3638,8 +3638,8 @@
           '<span class="cash-item"><span class="cash-label">余额宝</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.yuebao)) + '</strong></span>' +
           '<span class="cash-item"><span class="cash-label">招行 0277</span><strong class="num">' + (hideAmt ? '****' : fmtMoney(m.bankCash)) + '</strong></span>';
 
-        // Fund Trading-Day P&L Statement (Dynamic Trading Date + Aligned Total Footer)
-        $('ov-pnl-title').innerHTML = buildFundPnlTitleHtml(d.navDate);
+        // Fund Trading-Day P&L Statement (Dynamic Light Trading Date + Aligned Total Footer)
+        $('ov-pnl-date').innerHTML = buildFundPnlDateHtml(d.navDate);
         $('ov-pnl-counts').textContent = m.upCnt + '涨 · ' + m.dnCnt + '跌 · ' + m.flatCnt + '平';
         const pnlSegs = [
           { cls: 'pnl-seg-up', val: m.upCnt },
