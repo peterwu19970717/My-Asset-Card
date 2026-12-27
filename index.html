@@ -71,15 +71,15 @@
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #161513;
-        --card: #211F1C;
-        --surface-dim: #2B2824;
+        --bg: #151515;
+        --card: #222120;
+        --surface-dim: #2D2B29;
         --border: rgba(200, 195, 185, 0.14);
         --hairline: rgba(200, 195, 185, 0.10);
-        --text-strong: #F7F4EE;
+        --text-strong: #F2EFE9;
         --text: #EAE6DF;
-        --text-sub: #A69F95;
-        --text-muted: #7C756C;
+        --text-sub: #B2ABA1;
+        --text-muted: #99958F;
         --charcoal: #DDD8CE;
         --taupe: #9C8E7E;
         --stone: #5E5B55;
@@ -101,29 +101,29 @@
         --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
         --shadow-btn: 0 2px 5px rgba(0, 0, 0, 0.34);
         --card-inner-hi: rgba(255, 255, 255, 0.065);
-        --btn-hi: #292622;
+        --btn-hi: #302F2D;
         --track-inset: inset 0 1px 3px rgba(0, 0, 0, 0.42);
 
-        --glass-sheet: rgba(36, 33, 30, 0.78);
+        --glass-sheet: rgba(36, 35, 34, 0.82);
         --glass-border: rgba(255, 255, 255, 0.14);
         --glass-inner-hi: rgba(255, 255, 255, 0.10);
         --glass-lens: rgba(234, 230, 223, 0.11);
         --glass-lens-border: rgba(234, 230, 223, 0.18);
-        --glass-pill: rgba(45, 42, 38, 0.72);
+        --glass-pill: rgba(47, 45, 43, 0.74);
         --glass-backdrop: rgba(0, 0, 0, 0.52);
       }
     }
 
     html[data-theme="dark"] {
-      --bg: #161513;
-      --card: #211F1C;
-      --surface-dim: #2B2824;
+      --bg: #151515;
+      --card: #222120;
+      --surface-dim: #2D2B29;
       --border: rgba(200, 195, 185, 0.14);
       --hairline: rgba(200, 195, 185, 0.10);
-      --text-strong: #F7F4EE;
+      --text-strong: #F2EFE9;
       --text: #EAE6DF;
-      --text-sub: #A69F95;
-      --text-muted: #7C756C;
+      --text-sub: #B2ABA1;
+      --text-muted: #99958F;
       --charcoal: #DDD8CE;
       --taupe: #9C8E7E;
       --stone: #5E5B55;
@@ -145,15 +145,15 @@
       --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
       --shadow-btn: 0 2px 5px rgba(0, 0, 0, 0.34);
       --card-inner-hi: rgba(255, 255, 255, 0.065);
-      --btn-hi: #292622;
+      --btn-hi: #302F2D;
       --track-inset: inset 0 1px 3px rgba(0, 0, 0, 0.42);
 
-      --glass-sheet: rgba(36, 33, 30, 0.78);
+      --glass-sheet: rgba(36, 35, 34, 0.82);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-inner-hi: rgba(255, 255, 255, 0.10);
       --glass-lens: rgba(234, 230, 223, 0.11);
       --glass-lens-border: rgba(234, 230, 223, 0.18);
-      --glass-pill: rgba(45, 42, 38, 0.72);
+      --glass-pill: rgba(47, 45, 43, 0.74);
       --glass-backdrop: rgba(0, 0, 0, 0.52);
     }
 
@@ -500,13 +500,13 @@
       overflow-x: hidden;
     }
 
-    /* Topbar: Editorial Private-Bank Harmony (22px Serif + 20.5px Uniform-Stroke Linear Icons) */
+    /* Topbar title and card content share the same left edge. */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 2px 7px 0 17px;
+      padding: 2px 9px 0 17px;
       min-height: 40px;
     }
 
@@ -550,6 +550,16 @@
       background: var(--surface-dim);
       color: var(--text-strong);
       transform: scale(0.92);
+    }
+
+    .topbar-actions #btn-toggle-theme { margin-left: 6px; }
+    .topbar-actions :is(#btn-toggle-theme, #btn-nav-settings):not(:active) {
+      color: var(--text-sub);
+    }
+    @media (max-width: 350px) {
+      .topbar { gap: 4px; }
+      .app-title { font-size: 20px; }
+      .topbar-actions { gap: 0; }
     }
 
     .icon-btn svg {
@@ -639,7 +649,7 @@
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .card-vault {
-        background: linear-gradient(180deg, #272522 0%, #211F1C 100%);
+        background: linear-gradient(180deg, #292827 0%, #222120 100%);
         border-color: rgba(200, 195, 185, 0.16);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -648,7 +658,7 @@
     }
 
     html[data-theme="dark"] .card-vault {
-      background: linear-gradient(180deg, #272522 0%, #211F1C 100%);
+      background: linear-gradient(180deg, #292827 0%, #222120 100%);
       border-color: rgba(200, 195, 185, 0.16);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -668,7 +678,7 @@
 
     .vault-dial-art {
       position: absolute;
-      right: 0;
+      right: -6px;
       top: 75%;
       opacity: .73;
       -webkit-mask-image: linear-gradient(transparent 11%, #000 52%);
@@ -693,7 +703,6 @@
     .vault-dial-svg .vd-glow-stop { stop-color: #A88D66; }
     .vault-dial-svg .vd-fill-soft { fill: #A88D66; fill-opacity: 0.038; }
     .vault-dial-svg .vd-rivet { fill: #A88D66; fill-opacity: 0.14; }
-    .vault-dial-svg .vd-txt { fill: #8D7452; fill-opacity: 0.46; }
     .vault-dial-svg .vd-ptr { fill: #8D7452; fill-opacity: 0.48; }
 
     @media (prefers-color-scheme: dark) {
@@ -702,7 +711,6 @@
       :root:not([data-theme="light"]) .vault-dial-svg .vd-glow-stop { stop-color: #D4AA63; }
       :root:not([data-theme="light"]) .vault-dial-svg .vd-fill-soft { fill: #D4AA63; fill-opacity: 0.045; }
       :root:not([data-theme="light"]) .vault-dial-svg .vd-rivet { fill: #D4AA63; fill-opacity: 0.16; }
-      :root:not([data-theme="light"]) .vault-dial-svg .vd-txt { fill: #D8B474; fill-opacity: 0.36; }
       :root:not([data-theme="light"]) .vault-dial-svg .vd-ptr { fill: #D8B474; fill-opacity: 0.42; }
     }
 
@@ -711,7 +719,6 @@
     html[data-theme="dark"] .vault-dial-svg .vd-glow-stop { stop-color: #D4AA63; }
     html[data-theme="dark"] .vault-dial-svg .vd-fill-soft { fill: #D4AA63; fill-opacity: 0.045; }
     html[data-theme="dark"] .vault-dial-svg .vd-rivet { fill: #D4AA63; fill-opacity: 0.16; }
-    html[data-theme="dark"] .vault-dial-svg .vd-txt { fill: #D8B474; fill-opacity: 0.36; }
     html[data-theme="dark"] .vault-dial-svg .vd-ptr { fill: #D8B474; fill-opacity: 0.42; }
 
     /* Date text shares the heading axis. Only its hit area extends into the padding. */
@@ -822,22 +829,23 @@
 
     /* Tab 1: Classic 3-Card Full-Screen Balance & Crisp Compact Card 1 Proportion */
     #tab-overview {
+      --overview-cols: minmax(0, 1fr) 64px 98px;
       gap: 11px;
     }
 
     #tab-overview .card-hero-vault {
-      padding: 17px 16px 16px;
-      gap: 10px;
+      padding: 19px 16px 20px;
+      gap: 12px;
     }
 
     #tab-overview .card-compact {
-      padding: 15.5px 16px;
-      gap: 11.5px;
+      padding: 16px;
+      gap: 11px;
     }
 
     #tab-overview .alloc-list,
     #tab-overview .pnl-list {
-      gap: 9.5px;
+      gap: 10px;
     }
 
     .kpi-label {
@@ -870,7 +878,7 @@
 
     .alloc-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 64px 98px;
+      grid-template-columns: var(--overview-cols);
       align-items: center;
       column-gap: 6px;
       font-size: 13.5px;
@@ -968,7 +976,7 @@
 
     .pnl-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 64px 98px;
+      grid-template-columns: var(--overview-cols);
       align-items: center;
       column-gap: 6px;
       font-size: 13.5px;
@@ -1041,7 +1049,7 @@
     }
     .pnl-date-sub:empty { display: none; }
     @media (max-width: 374px) {
-      .vault-dial-art { right: -31px; }
+      .vault-dial-art { right: -37px; }
       .hero-int { font-size: 34px; }
       .hero-dec { font-size: 20px; }
       .pnl-info { font-size: 12px; gap: 6px; }
@@ -1202,7 +1210,9 @@
       white-space: nowrap;
     }
 
+    .actual-ref-strip { flex-wrap: wrap; row-gap: 5px; }
     .actual-ref-strip strong {
+      margin-left: auto;
       color: var(--text);
       font-weight: 600;
     }
@@ -1229,7 +1239,7 @@
       font-weight: 700;
     }
 
-    .flow-name { color: var(--text-sub); font-weight: 500; }
+    .flow-name { color: var(--text-sub); font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
     .flow-row.is-total .flow-name { color: var(--text-strong); font-weight: 700; }
     .flow-val { font-weight: 600; text-align: right; white-space: nowrap; color: var(--text-strong); }
     .flow-val.is-out { color: var(--text-sub); font-weight: 500; }
@@ -1246,6 +1256,8 @@
       gap: 10px;
     }
 
+    .sim-readout, .goal-hero-row, .goal-title-group { flex-wrap: wrap; }
+    .sim-right, .goal-gap-box { margin-left: auto; }
     .sim-right {
       display: flex;
       flex-direction: column;
@@ -1481,6 +1493,7 @@
     .sort-th.is-desc .sort-tri-dn { opacity: 1; }
 
     .fund-row {
+      min-height: 41px;
       padding-top: 8px;
       padding-bottom: 8px;
       border-top: 1px solid var(--hairline);
@@ -1497,6 +1510,7 @@
     }
 
     .f-name {
+      min-width: 0;
       font-size: 13px;
       font-weight: 500;
       line-height: 1.3;
@@ -1549,6 +1563,32 @@
       color: var(--dn);
     }
 
+    /* Keep the same gutters on the three main pages and the same column
+       boundaries in the ledger header, individual rows and overview totals. */
+    @media (max-width: 389px) {
+      .fund-grid { grid-template-columns: minmax(0, 1fr) 56px 62px 58px; column-gap: 4px; }
+      .f-pct { width: 100%; }
+      .f-name { font-size: 12.5px; }
+      .sim-big { font-size: 26px; }
+      .sim-diff { font-size: 15px; }
+      .sim-readout { gap: 7px; }
+      .actual-ref-strip { font-size: 12px; }
+    }
+    @media (max-width: 359px) {
+      #tab-overview { --overview-cols: minmax(0, 1fr) 54px 92px; }
+      .alloc-row, .pnl-row { column-gap: 4px; }
+      .alloc-name, .pnl-cat-wrap { gap: 5px; }
+      .alloc-name, .pnl-cat-name, .alloc-amt, .pnl-cat-val { font-size: 12.5px; }
+      .fund-grid { grid-template-columns: minmax(0, 1fr) 52px 58px 54px; }
+      .f-name { white-space: normal; overflow-wrap: anywhere;
+        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .f-hold, .f-pnl, .f-pct { font-size: 11.5px; }
+      .chip-btn { padding-inline: 3px; font-size: 12px; }
+      .sim-big { font-size: 24px; }
+      .goal-pct { font-size: 30px; }
+      .goal-gap-v { font-size: 15px; }
+    }
+
     /* =========================================================
        7. Opaque Full-Screen Subpages (Zero Dark Backdrops!)
        ========================================================= */
@@ -1566,7 +1606,7 @@
 
     .subpage-inner {
       width: 100%;
-      max-width: 402px;
+      max-width: 426px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -1687,6 +1727,31 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
+    }
+
+    #page-edit .input-ctrl:not(:focus), #page-vision .input-ctrl:not(:focus),
+    #page-edit .select-ctrl:not(:focus) { border-color: var(--hairline); }
+    .edit-fund-body .field-label { justify-content: flex-start; }
+    .alias-line {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 12px;
+    }
+    .alias-line .input-ctrl { min-width: 0; }
+    .edit-fund-acc, .edit-row-card { min-width: 0; }
+    #rv-funds-card .review-name {
+      min-width: 0;
+      font-weight: 500;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    #rv-funds-card .edit-row-top { gap: 6px; }
+    #rv-funds-card .status-pill { flex-shrink: 0; padding: 0; color: var(--text-sub); }
+    #rv-funds-card .status-pill.is-new { color: var(--gold-deep); }
+    @media (max-width: 359px) {
+      .edit-fund-body .edit-row-top { flex-wrap: wrap; gap: 6px; }
+      .edit-fund-body .grid-2 .input-ctrl, .edit-row-card .grid-2 .input-ctrl { padding-inline: 6px; font-size: 13px; }
     }
 
     .select-ctrl-mini {
@@ -2439,9 +2504,9 @@
             <defs>
               <linearGradient id="vdFadeGrad" x1="0" y1="0" x2="188" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-                <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-                <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.74"/>
-                <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+                <stop offset="51%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+                <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.92"/>
                 <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
               </linearGradient>
               <mask id="vdFadeMask">
@@ -2480,11 +2545,6 @@
               <path d="M153.4,117.2L152.2,114.4L151.2,111.0L150.4,107.9L149.4,105.8L148.0,105.3L145.9,106.2L143.3,108.1L140.4,110.1L137.6,111.4L135.5,111.5L134.1,110.0L133.7,107.2L133.9,103.8L134.3,100.4L134.2,97.8L133.3,96.4L131.4,96.3L128.5,97.0L125.1,98.0L121.9,98.5L119.5,98.1L118.3,96.6L118.5,94.1L119.7,90.9L121.3,87.8L122.4,85.2L122.4,83.3L121.0,82.3L118.3,81.9L114.9,81.6L111.5,81.2L109.0,80.2L108.0,78.5L108.6,76.3L110.6,73.8L113.1,71.4L115.3,69.2L116.4,67.3L115.9,65.8L113.8,64.5L110.8,63.1L107.6,61.6L105.3,59.9L104.4,58.0L105.3,56.1L107.6,54.4L110.8,52.9L113.8,51.5L115.9,50.2L116.4,48.7L115.3,46.8L113.1,44.6L110.6,42.2L108.6,39.7L108.0,37.5L109.0,35.8L111.5,34.8L114.9,34.4L118.3,34.1L121.0,33.7L122.4,32.7L122.4,30.8L121.3,28.2L119.7,25.1L118.5,21.9L118.3,19.4L119.5,17.9L121.9,17.5L125.1,18.0L128.5,19.0L131.4,19.7L133.3,19.6L134.2,18.2L134.3,15.6L133.9,12.2L133.7,8.8L134.1,6.0L135.5,4.5L137.6,4.6L140.4,5.9L143.3,7.9L145.9,9.8L148.0,10.7L149.4,10.2L150.4,8.1L151.2,5.0L152.2,1.6L153.4,-1.2" class="vd-ink" stroke-width="0.52" stroke-opacity="0.17"/>
               <path d="M155.0,109.6L153.9,107.4L152.5,106.6L150.6,107.5L148.2,109.4L145.5,111.7L142.9,113.5L140.6,114.0L139.0,112.9L138.2,110.4L138.0,107.0L138.1,103.6L137.9,100.8L137.1,99.3L135.3,99.1L132.6,99.9L129.3,101.2L126.1,102.1L123.5,102.1L122.0,100.9L121.8,98.6L122.6,95.5L123.8,92.2L124.8,89.3L124.9,87.3L123.7,86.2L121.1,85.9L117.8,86.0L114.3,85.9L111.5,85.3L110.1,83.9L110.3,81.7L111.8,79.1L114.0,76.4L116.2,73.9L117.3,71.9L117.0,70.4L115.1,69.2L112.1,68.1L108.7,66.9L106.0,65.5L104.7,63.7L105.1,61.8L107.1,59.8L110.0,58.0L113.0,56.4L115.1,54.8L115.8,53.3L114.8,51.6L112.6,49.7L109.9,47.5L107.6,45.1L106.5,43.0L107.0,41.1L109.2,39.8L112.4,39.0L115.8,38.5L118.7,37.9L120.2,36.8L120.3,35.1L119.1,32.7L117.4,29.8L115.8,26.7L115.1,24.1L115.9,22.3L118.0,21.5L121.1,21.7L124.6,22.3L127.7,22.8L129.8,22.7L130.8,21.5L130.8,19.1L130.1,15.8L129.6,12.4L129.6,9.4L130.6,7.6L132.6,7.2L135.4,8.1L138.5,9.8L141.3,11.5L143.6,12.4L145.1,12.0L146.0,10.1L146.6,7.1L147.2,3.6L148.1,0.5L149.5,-1.3L151.4,-1.4L153.7,0.0" class="vd-ink" stroke-width="0.52" stroke-opacity="0.25"/>
               <path d="M155.3,108.3L153.2,110.3L150.7,112.9L148.2,115.0L145.9,116.0L144.1,115.4L143.0,113.2L142.4,109.9L142.2,106.4L141.9,103.5L141.0,101.8L139.3,101.5L136.9,102.4L133.8,103.9L130.6,105.3L127.9,105.7L126.1,104.9L125.5,102.8L125.9,99.7L126.8,96.3L127.6,93.2L127.7,91.0L126.6,89.9L124.3,89.7L121.0,90.0L117.5,90.3L114.5,90.0L112.7,88.9L112.4,86.9L113.5,84.3L115.5,81.4L117.4,78.7L118.6,76.4L118.4,74.8L116.7,73.8L113.7,72.9L110.3,72.1L107.3,70.9L105.6,69.3L105.5,67.4L107.0,65.3L109.7,63.2L112.6,61.3L114.8,59.6L115.6,58.0L114.8,56.4L112.6,54.7L109.7,52.8L107.0,50.7L105.5,48.6L105.6,46.7L107.3,45.1L110.3,43.9L113.7,43.1L116.7,42.2L118.4,41.2L118.6,39.6L117.4,37.3L115.5,34.6L113.5,31.7L112.4,29.1L112.7,27.1L114.5,26.0L117.5,25.7L121.0,26.0L124.3,26.3L126.6,26.1L127.7,25.0L127.6,22.8L126.8,19.7L125.9,16.3L125.5,13.2L126.1,11.1L127.9,10.3L130.6,10.7L133.8,12.1L136.9,13.6L139.3,14.5L141.0,14.2L141.9,12.5L142.2,9.6L142.4,6.1L143.0,2.8L144.1,0.6L145.9,0.0L148.2,1.0L150.7,3.1L153.2,5.7L155.3,7.7" class="vd-ink" stroke-width="0.52" stroke-opacity="0.17"/>
-              <text x="130.2" y="-3.9" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(330 130.2 -3.9)">90</text>
-              <text x="104.1" y="22.2" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(300 104.1 22.2)">80</text>
-              <text x="94.5" y="58.0" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(270 94.5 58.0)">70</text>
-              <text x="104.1" y="93.8" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(240 104.1 93.8)">60</text>
-              <text x="130.2" y="119.9" class="vd-txt" font-family="ui-serif, Georgia, serif" font-size="6.8" font-weight="500" text-anchor="middle" dominant-baseline="central" transform="rotate(210 130.2 119.9)">50</text>
               <path d="M151.6,82.9L144.4,95.4M141.1,72.4L128.6,79.6M137.2,58.0L122.8,58.0M141.1,43.6L128.6,36.4M151.6,33.1L144.4,20.6" class="vd-ink" stroke-width="0.55" stroke-opacity="0.25"/>
               <circle cx="140.5" cy="83.5" r="1.45" class="vd-ink vd-rivet" stroke-width="0.6" stroke-opacity="0.36"/>
               <circle cx="131.2" cy="67.3" r="1.45" class="vd-ink vd-rivet" stroke-width="0.6" stroke-opacity="0.36"/>
@@ -2510,7 +2570,6 @@
       <div class="card card-compact">
         <div class="eyebrow-row">
           <span class="eyebrow">资产分布</span>
-          <span class="eyebrow-meta num" id="ov-alloc-total">0.00万</span>
         </div>
         <div class="seg-bar" id="ov-alloc-bar"></div>
         <div class="alloc-list" id="ov-alloc-list"></div>
@@ -2911,6 +2970,31 @@
           .toLowerCase();
       }
 
+      const presetShortNames = new Map([
+        ['中银国有企业债债券A', '中银国企债A'],
+        ['浦银6个月持有期债券A', '浦银6个月债A'],
+        ['平安0-3年期政策性金融债', '平安政金债'],
+        ['东方添益债券', '东方添益'],
+        ['东方臻宝纯债债券C', '东方臻宝C'],
+        ['东方臻裕债券C', '东方臻裕C'],
+        ['华夏鼎茂债券C', '华夏鼎茂C'],
+        ['安信新价值灵活配置混合C', '安信新价值C'],
+        ['易方达瑞锦灵活配置混合C', '易方达瑞锦C'],
+        ['鹏华弘利灵活配置混合C', '鹏华弘利C'],
+        ['兴业中证港股通互联网ETF联接', '兴业港股通互联网'],
+        ['博时黄金ETF联接C', '博时黄金C']
+      ]);
+
+      function fundShortName(f) {
+        // An explicitly empty field requests the full name, even for presets.
+        if (typeof f.shortName === 'string') return f.shortName.trim();
+        return presetShortNames.get(String(f.name || '').trim()) || '';
+      }
+
+      function fundDisplayName(f) {
+        return fundShortName(f) || String(f.name || '').trim() || '未命名基金';
+      }
+
       function buildVisionPrompt() {
         const existingList = (vault && vault.data && Array.isArray(vault.data.funds) && vault.data.funds.length)
           ? vault.data.funds.map(function (f) {
@@ -3263,7 +3347,7 @@
       function syncThemeMeta() {
         const dark = isDark();
         const meta = $('meta-theme-color');
-        if (meta) meta.setAttribute('content', dark ? '#161513' : '#F4F2EC');
+        if (meta) meta.setAttribute('content', dark ? '#151515' : '#F4F2EC');
         const btn = $('btn-toggle-theme');
         if (btn) btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
       }
@@ -3786,7 +3870,6 @@
         const pCash = m.totalAssets > 0 ? (m.cashTotal / m.totalAssets) * 100 : 0;
         const pTran = m.totalAssets > 0 ? (m.inTransit / m.totalAssets) * 100 : 0;
 
-        $('ov-alloc-total').textContent = hideAmt ? '****万' : fmtWan(m.totalAssets);
         const allocSegs = [
           { cls: 'seg-1', val: m.fundTotal },
           { cls: 'seg-2', val: m.cashTotal },
@@ -3898,12 +3981,18 @@
           row.setAttribute('role', 'button');
           row.setAttribute('tabindex', '0');
           row.innerHTML =
-            '<span class="f-name">' + esc(f.name) + '</span>' +
+            '<span class="f-name" title="' + esc(f.name) + '" aria-label="' + esc(f.name) + '">' + esc(fundDisplayName(f)) + '</span>' +
             '<span class="f-hold num">' + (hideAmt ? '****' : fmtWan(f.amount)) + '</span>' +
             '<span class="f-pnl num ' + toneCls(pnl) + '">' + (hideAmt ? '****' : fmtSigned(pnl)) + '</span>' +
             '<span class="f-pct num' + pctCls + '">' + fmtRate(rate) + '</span>';
           row.addEventListener('click', function () {
             openEditSubpage('fund', f.id);
+          });
+          row.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              row.click();
+            }
           });
           root.appendChild(row);
         });
@@ -4043,7 +4132,7 @@
             '<button type="button" class="edit-fund-head" data-f-toggle="' + esc(f.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
               '<span class="edit-fund-head-left">' +
                 '<span class="edit-fund-cat-tag" data-sum-cat="' + idx + '">' + esc(f.category || '纯债') + '</span>' +
-                '<span class="edit-fund-title" data-sum-name="' + idx + '">' + esc(f.name && f.name.trim() ? f.name : '未命名基金') + '</span>' +
+                '<span class="edit-fund-title" data-sum-name="' + idx + '">' + esc(fundDisplayName(f)) + '</span>' +
               '</span>' +
               '<span class="edit-fund-head-right">' +
                 '<span class="edit-fund-sum-amt num" data-sum-amt="' + idx + '">' + fmtWan(f.amount) + '</span>' +
@@ -4067,8 +4156,12 @@
                   '<button type="button" class="del-mini" data-f-del="' + idx + '">删除</button>' +
                 '</div>' +
                 '<div class="field-group">' +
-                  '<label class="field-label">基金名称</label>' +
-                  '<input type="text" class="input-ctrl" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="输入基金名称">' +
+                  '<label class="field-label" for="ed-name-' + idx + '">基金全名</label>' +
+                  '<input type="text" class="input-ctrl" id="ed-name-' + idx + '" data-f-name="' + idx + '" value="' + esc(f.name) + '" placeholder="输入基金名称">' +
+                '</div>' +
+                '<div class="alias-line">' +
+                  '<label class="field-label" for="ed-short-' + idx + '">显示简称</label>' +
+                  '<input id="ed-short-' + idx + '" class="input-ctrl" type="text" autocomplete="off" maxlength="24" data-f-short="' + idx + '" value="' + esc(fundShortName(f)) + '" placeholder="留空显示全名">' +
                 '</div>' +
                 '<div class="grid-2">' +
                   '<div class="field-group"><label class="field-label">持仓金额 (元)</label><div class="num-wrap"><input type="text" inputmode="decimal" class="input-ctrl num" data-f-amt="' + idx + '" value="' + Math.abs(round2(f.amount)).toFixed(2) + '" placeholder="0"><button type="button" class="num-clear" tabindex="-1" aria-label="清空">×</button></div></div>' +
@@ -4128,7 +4221,20 @@
             editDirty.funds = true;
             editDraft.funds[idx].name = el.value;
             const titleEl = root.querySelector('[data-sum-name="' + idx + '"]');
-            if (titleEl) titleEl.textContent = el.value.trim() || '未命名基金';
+            const f = editDraft.funds[idx];
+            const alias = root.querySelector('[data-f-short="' + idx + '"]');
+            if (alias && typeof f.shortName !== 'string') alias.value = fundShortName(f);
+            if (titleEl) titleEl.textContent = fundDisplayName(f);
+          });
+        });
+        root.querySelectorAll('[data-f-short]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const idx = Number(el.dataset.fShort);
+            editDirty.funds = true;
+            const f = editDraft.funds[idx];
+            f.shortName = el.value.trim();
+            const title = root.querySelector('[data-sum-name="' + idx + '"]');
+            if (title) title.textContent = fundDisplayName(f);
           });
         });
         root.querySelectorAll('[data-f-code]').forEach(function (el) {
@@ -4407,9 +4513,8 @@
             d.className = 'edit-row-card';
             d.innerHTML =
               '<div class="edit-row-top">' +
-                '<label class="check-row" style="min-width:0;flex:1;"><input type="checkbox" data-rvc="' + idx + '"' + (f.apply ? ' checked' : '') + '><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;">' + esc(f.name) + '</span></label>' +
-                (f.code ? '<span class="code-badge num">' + esc(f.code) + '</span>' : '') +
-                '<span class="status-pill">' + (f.matchedId ? '更新' : '新增') + '</span>' +
+                '<label class="check-row" style="min-width:0;flex:1;"><input type="checkbox" data-rvc="' + idx + '"' + (f.apply ? ' checked' : '') + '><span class="review-name" data-review-name="' + idx + '">' + esc(f.name) + '</span></label>' +
+                '<span data-review-match="' + idx + '" class="status-pill' + (f.matchedId ? '' : ' is-new') + '">' + (f.matchedId ? '更新' : '新增') + '</span>' +
               '</div>' +
               '<div style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;">' +
                 '<input type="text" inputmode="numeric" maxlength="6" class="input-ctrl num" data-rvcode="' + idx + '" value="' + esc(f.code || '') + '" placeholder="6位代码" style="min-height:34px;font-size:12.5px;padding:4px 8px;">' +
@@ -4436,6 +4541,11 @@
               const matched = matchFund(cleaned, visionReview.funds[idx].name);
               visionReview.funds[idx].matchedId = matched ? matched.id : null;
               if (matched) visionReview.funds[idx].name = matched.name;
+              const label = fundsCard.querySelector('[data-review-name="' + idx + '"]');
+              const state = fundsCard.querySelector('[data-review-match="' + idx + '"]');
+              label.textContent = visionReview.funds[idx].name;
+              state.textContent = matched ? '更新' : '新增';
+              state.classList.toggle('is-new', !matched);
             });
           });
           fundsCard.querySelectorAll('[data-rvsign]').forEach(function (b) {
